@@ -3064,6 +3064,7 @@ Object.assign(window.STORY_SCENES, {
   // ---------------------------------------------------------------------------
   ostap_ch_1: {
     bg: "barracks",
+    item: "samizdat_book",
     music: "comedy",
     clearStage: true,
     note: "slovo_renaissance",

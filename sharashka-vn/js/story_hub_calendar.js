@@ -419,7 +419,7 @@
         const p = isUk() ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
         return [
           {
-            item: "ribs",
+            item: "venik",
             stage: { center: { char: pid, mood: isUk() ? "Після легкої пари" : "Rosy After Steam", emote: "💗" } },
             text: isUk()
               ? `У духмяному кедровому передбаннику після березового віника ми з ${p.shortName} цокаємося склянками гарячого чаю у срібних підсклянниках, доки евкаліптова пара клубочиться біля ліхтаря.`
@@ -438,10 +438,11 @@
         const p = isUk() ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
         return [
           {
+            item: "plombir",
             stage: { center: { char: pid, mood: isUk() ? "Постійні гості" : "Cozy Regulars", emote: "💗" } },
             text: isUk()
-              ? `За нашим улюбленим кутовим мармуровим столиком у кафе «Морозиво» буфетниця вже без слів несе нам із ${p.shortName} свіжі заварні тістечка та гарячий чай.`
-              : `Back at our favorite corner marble table in Café 'Morozhenoye', the waitress brings warm éclairs and steaming tea for ${p.shortName} and me without even needing to ask.`
+              ? `За нашим улюбленим кутовим мармуровим столиком у кафе «Морозиво» буфетниця вже без слів несе нам із ${p.shortName} вершковий пломбір у срібних креманках, еклери та гарячий чай.`
+              : `Back at our favorite corner marble table in Café 'Morozhenoye', the waitress brings silver coupes of plombir, warm éclairs, and steaming tea for ${p.shortName} and me without even needing to ask.`
           }
         ];
       },
@@ -467,7 +468,7 @@
     },
 
     revisit_town: {
-      bg: "town",
+      bg: "tram",
       music: "jazz",
       lines: (st) => {
         const pid = st.selectedDatePartner;
@@ -485,13 +486,14 @@
     },
 
     revisit_park: {
-      bg: "courtyard",
+      bg: "skating",
       music: "tender",
       lines: (st) => {
         const pid = st.selectedDatePartner;
         const p = isUk() ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
         return [
           {
+            bg: st.week >= 21 ? "river" : "skating",
             stage: { center: { char: pid, mood: isUk() ? "Під зорями" : "Evening Stroll", emote: "💗" } },
             text: isUk()
               ? `Крокуючи попідруки під гірляндами ліхтарів та уральськими соснами, ${p.shortName} пригортається до мого плеча, аж доки вечірній дзвін не кличе нас назад.`

@@ -901,7 +901,7 @@
     el.endingKicker.textContent = `${tUI("endingUnlocked")} • ${meta.heroine.toUpperCase()}`;
     el.endingTitle.textContent = meta.title;
     el.endingDesc.textContent = meta.summary;
-    el.endingStats.textContent = `${isUk() ? "Позивний" : "Callsign"}: ${getCallsign()} | ${tUI("hudBimba")}: ${state.bimba}% ${state.phaseKeyInstalled ? "(🔑)" : ""} | ${isUk() ? "Квести" : "Quests"}: ${state.completedQuests.length} | CG: ${getList("cgs").length}/4 | ${isUk() ? "Страви" : "Items"}: ${getList("items").length}/4`;
+    el.endingStats.textContent = `${isUk() ? "Позивний" : "Callsign"}: ${getCallsign()} | ${tUI("hudBimba")}: ${state.bimba}% ${state.phaseKeyInstalled ? "(🔑)" : ""} | ${isUk() ? "Квести" : "Quests"}: ${state.completedQuests.length} | CG: ${getList("cgs").length}/${Object.keys(window.CG_CATALOG).length} | ${isUk() ? "Страви" : "Items"}: ${getList("items").length}/${Object.keys(window.ITEMS_CATALOG).length}`;
     el.endingModal.classList.remove("hidden");
   }
 

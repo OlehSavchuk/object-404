@@ -343,10 +343,12 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Alas, Citizen Academician, municipal fire-safety regulations mandate immediate combustion of seasonal effigies. Light her up, Prisoner Bolbochan!\""
       },
       {
+        cg: "cg_maslianytsia",
+        clearStage: true,
         flash: "rgba(255, 165, 60, 0.75)",
         protagMood: "Pyrotechnic Satisfaction",
         protagEmote: "🔥",
-        text: "*WHOOSH!* A joyous column of golden flame roars skyward, turning six months of Ural gloom—and Krutov's pink triplicate bureaucracy—into harmless confetti of dancing sparks while four hundred voices cheer!"
+        text: "*WHOOSH!* A joyous column of golden flame roars skyward, turning six months of Ural gloom—and Krutov's pink triplicate bureaucracy—into harmless confetti of dancing sparks while four hundred voices cheer over steaming plates of buttered *varenyky* and *blini*!"
       }
     ],
     choicePrompt: "How does bachelor Bolbochan ransom the five ribbons tied to his sleeves?",
@@ -1653,6 +1655,7 @@ Object.assign(window.STORY_SCENES, {
   // --- VALERIA × PRIVATE CEDAR BANYA ---
   date_valeria_banya: {
     bg: "banya",
+    item: "venik",
     music: "tender",
     clearStage: true,
     lines: [
@@ -1837,6 +1840,7 @@ Object.assign(window.STORY_SCENES, {
   // --- SOFIYA × PRIVATE CEDAR BANYA ---
   date_sofiya_banya: {
     bg: "banya",
+    item: "venik",
     music: "tender",
     clearStage: true,
     lines: [
@@ -2018,6 +2022,7 @@ Object.assign(window.STORY_SCENES, {
   // --- DARYA × PRIVATE CEDAR BANYA ---
   date_darya_banya: {
     bg: "banya",
+    item: "venik",
     music: "comedy",
     clearStage: true,
     lines: [
@@ -2201,6 +2206,7 @@ Object.assign(window.STORY_SCENES, {
   // --- MARTA × PRIVATE CEDAR BANYA ---
   date_marta_banya: {
     bg: "banya",
+    item: "venik",
     music: "comedy",
     clearStage: true,
     lines: [
@@ -2381,6 +2387,7 @@ Object.assign(window.STORY_SCENES, {
   // --- KLAVA × PRIVATE CEDAR BANYA ---
   date_klava_banya: {
     bg: "banya",
+    item: "venik",
     music: "jazz",
     clearStage: true,
     lines: [

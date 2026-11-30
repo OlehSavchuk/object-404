@@ -348,10 +348,12 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Aha! Barometric pressure dropping! Look at those carved stone drainage flues in the ceiling—when an outside blizzard gust hits the belfry louvers above, air rushes down through three hundred meters of hollow limestone pipes!\""
       },
       {
+        cg: "cg_catacombs_ghost",
+        clearStage: true,
         music: "crisis",
         flash: "rgba(56, 217, 245, 0.7)",
         shake: true,
-        text: "Right on cue, an Arctic gale slams the monastery spire overhead. A freezing downdraft screams through the ancient acoustic stone organ-flues, swirling luminous blue calcite dust into a hovering pillar—and letting out a subterranean, bone-vibrating groan:"
+        text: "Right on cue, an Arctic gale slams the monastery spire overhead. A freezing downdraft screams through the ancient acoustic stone organ-flues, swirling luminous blue calcite dust into a hovering spectral apparition while Valeria and Marta cling tightly to my lab-coat sleeves:"
       },
       {
         speakerName: "The Ossuary Flues",
@@ -386,6 +388,7 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Remarkable. Dialectical materialism has achieved full levitation—and smells distinctly of lilac hair-oil.\""
       },
       {
+        cg: null,
         flash: "rgba(255, 245, 210, 0.85)",
         stage: {
           left: { char: "valeria", mood: "Caught Red-Handed!!", emote: "🍅" },
@@ -604,10 +607,11 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Left wall, Sergeant Gromova. Isaac Newton himself just stood up and applauded.\""
       },
       {
+        item: "cossack_relic",
         flash: "rgba(216, 178, 110, 0.55)",
         music: "jazz",
         effects: { rubles: 30, samizdat: 3 },
-        text: "With the slab set aside, the oak door swings inward into a bone-dry cedar-lined vault untouched since the reign of Alexander III. Inside rest wax-sealed amphorae of 1898 Crimean Cahors wine, amber jars of crystallized linden honey, a velvet coffer of silver Hetmanate *taliary* worth thirty black-market rubles, and three leather-bound Zaporozhian Cossack regimental chronicles!"
+        text: "With the slab set aside, the oak door swings inward into a bone-dry cedar-lined vault untouched since the reign of Alexander III. Inside rest wax-sealed amphorae of 1898 Crimean Cahors wine, a silver 1775 Zaporozhian Cossack cross pendant, crimson-sealed Sich regimental scrolls, and silver Hetmanate *taliary* worth thirty black-market rubles!"
       },
       {
         speaker: "bolbochan",
@@ -1041,6 +1045,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         cg: "cg_banya_boys",
+        item: "venik",
         flash: "rgba(255, 220, 175, 0.65)",
         shake: true,
         text: "*FSHHHHHH!* Starshina Taras Chumak hurls a full brass ladle of birch-infused water onto two tons of cherry-red Ural river peridotite boulders—unleashing a roaring, fragrant **105°C wall of silver-birch steam** across the tiered cedar benches!"
@@ -1318,11 +1323,9 @@ Object.assign(window.STORY_SCENES, {
         text: "At that exact instant, an icy draft sucks down the stove chimney flue—parting the dense white steam curtain right down the middle like the Red Sea for **two catastrophic seconds**!"
       },
       {
-        stage: {
-          left: { char: "valeria", mood: "Towel-Clad Shock!!", emote: "😱" },
-          right: { char: "darya", mood: "Blinking Through Fog!", emote: "😳" }
-        },
-        text: "Two meters away stand Major Valeria Voronova—golden twin braids unpinned over rosy bare shoulders, clutching a white linen bath-towel—and Sergeant Darya Gromova, sculpted collarbones glistening with steam droplets, holding half a bar of lavender soap."
+        cg: "cg_banya_mashup",
+        clearStage: true,
+        text: "Two meters away stand Major Valeria Voronova—golden twin braids unpinned over a thick white bathrobe, clutching a wooden wash-bucket—and Sergeant Darya Gromova wrapped in a linen bath-sheet, blinking in shock as I freeze in my felt banya hat holding a green birch venik."
       },
       {
         speaker: "bolbochan",
@@ -1330,6 +1333,7 @@ Object.assign(window.STORY_SCENES, {
         text: "\"...Good evening, Citizen Major. Sergeant. Lovely humidity we're having.\""
       },
       {
+        cg: null,
         shake: true,
         sfx: "heart",
         stage: {

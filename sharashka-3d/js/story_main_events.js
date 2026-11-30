@@ -285,11 +285,10 @@ Object.assign(window.STORY_SCENES, {
       {
         stage: {
           left: { char: "sofiya", mood: "Poised at Glycerol Valve", emote: "🧪" },
-          center: { char: "valeria", mood: "Snapping Salute", emote: "📋" },
-          right: { char: "darya", mood: "Holding Iron Anvil Behind Curtain", emote: "💪" }
+          center: { char: "zubov", mood: "Inspecting With Pocket Watch!", emote: "🎖️" },
+          right: { char: "valeria", mood: "Snapping Salute", emote: "📋" }
         },
-        speakerName: "General-Lieutenant Zubov",
-        speakerTitle: "Special Atomic Committee (Moscow)",
+        speaker: "zubov",
         text: "\"SO! This is Object-404's cylindrical *Yadriona Bimba*! Hmph! Prisoner Bolbochan—suspiciously neat mustache! Tell me: my nephew in artillery says an atom is too tiny to see with a magnifying glass. WHY ARE WE SPLITTING TINY ATOMS?! Build me a Soviet atom the size of a pumpkin and split THAT with a pickaxe!\""
       },
       {
@@ -324,8 +323,8 @@ Object.assign(window.STORY_SCENES, {
         text: "When Zubov lunges for the red switch, all five heroines fire our synchronized spectacle: Sofiya swirls luminescent barium-glycerol inside the cyan cylinder, Marta arcs harmless violet lightning across the monastery frescoes, Klava pumps the submarine gauge pedal, and Darya drops a 200-pound anvil onto an oil drum behind the altar curtain!"
       },
       {
-        speakerName: "General-Lieutenant Zubov",
-        speakerTitle: "Special Atomic Committee (Moscow)",
+        stage: { center: { char: "zubov", mood: "Dazzled & Humming!", emote: "🤩" } },
+        speaker: "zubov",
         text: "\"MOTHER OF—MY DENTAL FILLINGS ARE HUMMING THE INTERNATIONALE! MAGNIFICENT! Major Voronova—double chocolate rations and Sunday town privileges approved through winter! Carry on until the January Academy Audit!\""
       }
     ],
@@ -602,6 +601,7 @@ Object.assign(window.STORY_SCENES, {
 
       steps.push({
         bg: "lab",
+        cg: "cg_krutov_showdown",
         clearStage: true,
         protagMood: uk ? "Година розплати" : "Showdown Hour",
         text: uk
@@ -644,12 +644,9 @@ Object.assign(window.STORY_SCENES, {
     music: "comedy",
     lines: [
       {
+        cg: "cg_krutov_showdown",
         shake: true,
         sfx: "stamp",
-        stage: {
-          left: { char: "krutov", mood: "Spy Tubes Falling Out of Coat!", emote: "😱" },
-          right: { char: "taras", mood: "Holding Contraband!", emote: "🤣" }
-        },
         speaker: "taras",
         text: "\"Comrade Commission Stenographer—write this down! Three American RCA radio tubes just fell out of Academician Krutov's astrakhan coat lining, matching the nitric-acid burn on his cuff!\""
       },
@@ -859,8 +856,10 @@ Object.assign(window.STORY_SCENES, {
         text: "\"You insufferable, noble, impossible Kyiv stubbornness... Before we board: I already signed civilian meteorological transfers sending Sofiya, Marta, Darya, Klava, and Prof. Ostap's poetry trunks to a sunny Georgian valley where Krutov's tribunal will never find them—and slipped your father Mykola's Irkutsk file into an amnesty medical train.\""
       },
       {
-        bg: "town",
-        text: "Before dawn breaks, Valeria tosses her NKVD shoulder boards into the snow outside Zarechny-404. As the Tehran-bound diplomatic express thunders south past the Caspian Sea, my 'strictly operational wife' rests her braided head on my shoulder, sharing custard éclairs and reading Chapter Twelve of *Le Sabre et la Rose* aloud—still threatening me with Arctic exile every time I kiss her forehead."
+        cg: "cg_valeria_romance",
+        clearStage: true,
+        sfx: "heart",
+        text: "Before dawn breaks, Valeria tosses her NKVD shoulder boards into the snow outside Zarechny-404. As the Tehran-bound diplomatic express thunders south past the Caspian Sea, my 'strictly operational wife' clinks steaming tea glasses with me across our sunlit table, sharing custard éclairs and reading Chapter Twelve of *Le Sabre et la Rose* aloud—still threatening me with Arctic exile every time I kiss her forehead."
       }
     ],
     ending: "valeria_end"
@@ -909,9 +908,10 @@ Object.assign(window.STORY_SCENES, {
         text: "At noon on March 19th, the most spectacular—and completely harmless—emerald Cherenkov plume in Ural history billows from St. Nicholas Monastery. Watching through binoculars two miles back, Moscow's commissioners cross themselves in superstitious terror and quarantine Object-404 for fifty years."
       },
       {
-        bg: "cafe",
-        stage: { center: { char: "sofiya", mood: "Tears of Joy", emote: "💗" } },
-        text: "Months later, carrying rural schoolteacher papers far beyond reach in a sunlit Carpathian orchard—with Prof. Ostap's *Executed Renaissance* samizdat safely hidden in our beehive—Sofiya and I plant three sour-cherry pits from my mother's 1933 jar beside our whitewashed porch."
+        cg: "cg_sofiya_romance",
+        clearStage: true,
+        sfx: "heart",
+        text: "Months later, carrying rural schoolteacher papers far beyond reach in a sunlit Carpathian orchard—with Prof. Ostap's *Executed Renaissance* samizdat safely hidden in our beehive—Sofiya weaves a wildflower crown beside me beneath blooming sour-cherry and chestnut trees."
       },
       {
         speaker: "sofiya",
@@ -955,11 +955,12 @@ Object.assign(window.STORY_SCENES, {
     music: "comedy",
     lines: [
       {
-        stage: { center: { char: "darya", mood: "Emerald Ribbon & Big Grin", emote: "💗" } },
-        text: "Plumes of silver snow roar past the locomotive cab as we burst past Zarechny-404's timber barrier into moonlit pine forest, Dasha laughing louder than the steam whistle with her emerald silk ribbon fluttering in her auburn hair."
+        cg: "cg_darya_romance",
+        clearStage: true,
+        sfx: "heart",
+        text: "Plumes of silver snow roar past the locomotive cab as we burst past Zarechny-404's timber barrier into moonlit pine forest—Dasha grinning ear-to-ear while effortlessly bridal-carrying me (slide rule and steaming teacup still perfectly level!) onto the footplate."
       },
       {
-        bg: "kitchen",
         speaker: "darya",
         text: "\"Listen to the plan, Pani-Professor Gromova-Bolbochan! Once we cross south through Samarkand with Klava's papers, you teach village kids geometry upstairs, and downstairs I'm kneading fifty kilos of cinnamon *bulochki* dough barehanded! Kiss me again—we need more steam pressure!\""
       }
@@ -1004,13 +1005,13 @@ Object.assign(window.STORY_SCENES, {
     music: "jazz",
     lines: [
       {
+        cg: "cg_marta_romance",
+        clearStage: true,
         flash: "rgba(162, 155, 254, 0.92)",
         sfx: "geiger",
-        stage: { center: { char: "marta", mood: "Victorious Sparkle", emote: "✨" } },
-        text: "For thirty breathtaking minutes, the Ural night sky ripples with emerald and violet curtains of harmless ionized light while Bimba-1's weapon coils fuse peacefully into abstract art—and Marta's espresso percolator whistles triumphant A-flat steam chords!"
+        text: "For thirty breathtaking minutes, the Ural night sky ripples with emerald and violet curtains of harmless ionized light above Bimba-1's glowing glass tower while Marta clings joyously to my sleeve—and her espresso percolator whistles triumphant A-flat steam chords!"
       },
       {
-        bg: "cafe",
         text: "Terrified of 'antimatter trousers,' the Moscow commissioners rubber-stamp every neutral-corridor evacuation pass on the spot. Two weeks later aboard a Swedish steamer, Marta sleeps fourteen peaceful hours on my shoulder—waking only to kiss my mustache, order real Vienna coffee, and dedicate our first free physics paper to Kyiv and Prague."
       }
     ],
@@ -1053,8 +1054,11 @@ Object.assign(window.STORY_SCENES, {
         text: "Armed with two crates of requisitioned cognac and Klava's unstoppable Odessa bluff, the freezing convoy sergeant at Junction 19 hands Prisoner-Mechanic #8814 straight into our 'Special Kremlin Repair Car.' When the boxcar slides open and a gaunt, silver-mustachioed railwayman blinks into my lantern light whispering *'Petryk...?'*, even Klava blames coal dust for her tears."
       },
       {
+        cg: "cg_klava_romance",
+        clearStage: true,
+        sfx: "heart",
         speaker: "klava",
-        text: "\"Two Bolbochan mustaches in one compartment—heaven help the Mediterranean! Pour the cherry cordial, boys: next stop warm Black Sea air, six X-ray swing records, and zero barbed wire forever!\""
+        text: "\"Two Bolbochan mustaches in one compartment—heaven help the Mediterranean! Pour the cherry cordial, boys: next stop warm Black Sea sunrise, six X-ray swing records spinning on deck, and zero barbed wire forever!\""
       }
     ],
     ending: "klava_end"
@@ -1091,6 +1095,8 @@ Object.assign(window.STORY_SCENES, {
         text: "\"AND REGARDING YOUR WEEKLY DATE ROSTER IN ZARECHNY-404, BOLBOCHAN—I have drafted a strictly classified Five-Department Rotation! Why did I give myself Friday cinema AND Sunday éclairs?! RANK PRIVILEGE, SHUT UP!\""
       },
       {
+        cg: "cover_art",
+        clearStage: true,
         text: "Every six months thereafter, Moscow receives a dazzling cyan photograph of our aquarium-heated monastery cylinder with a solemn telegram: *'Bimba-1 at 99.6% readiness. Send more chocolate, saxophones, and sour cherries. Glory to Thermodynamics.'*"
       }
     ],

@@ -1028,8 +1028,8 @@
     if (bgKey === "lab") return "lab";
     if (bgKey === "office" || bgKey === "cafeteria" || bgKey === "kitchen") return "wing";
     if (bgKey === "boiler" || bgKey === "catacombs") return "catacombs";
-    if (bgKey === "courtyard" || bgKey === "barracks" || bgKey === "banya") return "courtyard";
-    if (bgKey === "town" || bgKey === "cafe" || bgKey === "cinema" || bgKey === "parade") return "town";
+    if (bgKey === "courtyard" || bgKey === "barracks" || bgKey === "banya" || bgKey === "skating") return "courtyard";
+    if (bgKey === "town" || bgKey === "cafe" || bgKey === "cinema" || bgKey === "parade" || bgKey === "tram") return "town";
     if (bgKey === "river" || bgKey === "kupala_bg") return "river";
     return null;
   }
@@ -1376,8 +1376,8 @@
   }
 
   function refreshPortalStats() {
-    document.getElementById("stat-cgs").textContent = `${getList("cgs").length}/5`;
-    document.getElementById("stat-items").textContent = `${getList("items").length}/4`;
+    document.getElementById("stat-cgs").textContent = `${getList("cgs").length}/13`;
+    document.getElementById("stat-items").textContent = `${getList("items").length}/8`;
     document.getElementById("stat-notes").textContent = `${getList("notes").length}/16`;
     document.getElementById("stat-ends").textContent = `${getList("endings").length}/7`;
   }

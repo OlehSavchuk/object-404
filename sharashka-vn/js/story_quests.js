@@ -1227,6 +1227,7 @@ Object.assign(window.STORY_SCENES, {
   // =========================================================================
   quest_samizdat: {
     bg: "barracks",
+    item: "samizdat_book",
     music: "tender",
     clearStage: true,
     note: ["samizdat_history", "slovo_renaissance"],
@@ -2900,7 +2901,7 @@ Object.assign(window.STORY_SCENES, {
   // QUEST 14: RUNAWAY STREETCAR ON LENIN PROSPECT
   // =========================================================================
   quest_tram: {
-    bg: "town",
+    bg: "tram",
     music: "crisis",
     clearStage: true,
     note: "closed_towns",
@@ -2984,7 +2985,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   quest_tram_marta: {
-    bg: "town",
+    bg: "tram",
     music: "lab",
     lines: [
       {
@@ -3026,7 +3027,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   quest_tram_klava: {
-    bg: "town",
+    bg: "tram",
     music: "comedy",
     lines: [
       {
@@ -3067,7 +3068,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   quest_tram_style: {
-    bg: "town",
+    bg: "tram",
     music: "jazz",
     lines: [
       {

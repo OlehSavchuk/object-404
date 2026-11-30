@@ -75,6 +75,16 @@ window.BACKGROUNDS = {
     url: "assets/bg/kupala_bg.jpg",
     title: "Ivana Kupala Midsummer Riverbank",
     particles: "embers"
+  },
+  skating: {
+    url: "assets/bg/skating.jpg",
+    title: "Frozen Millpond Skating Rink & Lantern Pines",
+    particles: "snow"
+  },
+  tram: {
+    url: "assets/bg/tram.jpg",
+    title: "Zarechny-404 Crimson Streetcar No. 4",
+    particles: "snow"
   }
 };
 
@@ -102,6 +112,30 @@ window.ITEMS_CATALOG = {
     title: "X-Ray 'Bone Music', Slide Rule & Tea",
     img: "assets/items/ribs.jpg",
     desc: "Petro Bolbochan's signature sharashka toolkit: a 78-RPM jazz record etched onto a clinic chest X-ray, Kravchuk's brass slide rule, and hot tea in a silver podstakannik."
+  },
+  plombir: {
+    id: "plombir",
+    title: "Café 'Morozhenoye' Plombir & Custard Éclairs",
+    img: "assets/items/plombir.jpg",
+    desc: "Chilled silver coupes of creamy vanilla plombir drizzled with sour-cherry preserves, chocolate-glazed éclairs, and steaming tea beside a frosted café window."
+  },
+  samizdat_book: {
+    id: "samizdat_book",
+    title: "Samizdat Onion-Skin Poetry & Kravchuk Notebook",
+    img: "assets/items/samizdat_book.jpg",
+    desc: "Seven carbon-copied onion-skin sheets of forbidden Kharkiv 'Slovo' poetry alongside Academician Mykhailo Kravchuk's leather-bound Kyiv mathematics notebook."
+  },
+  venik: {
+    id: "venik",
+    title: "Cedar Banya Birch Venik & Frosted Kvass",
+    img: "assets/items/venik.jpg",
+    desc: "Fragrant emerald-green birch leaves glistening with steam droplets, a copper-hooped cedar bucket, foaming dark bread kvass, and an embroidered rushnyk towel."
+  },
+  cossack_relic: {
+    id: "cossack_relic",
+    title: "1775 Zaporozhian Cossack Cross & Crypt Scroll",
+    img: "assets/items/cossack_relic.jpg",
+    desc: "An antique silver Zaporozhian Cossack cross pendant, crimson-wax-sealed 1775 Kushchivka Kurin parchment, and engraved brass spyglass hidden beneath the altar."
   }
 };
 
@@ -124,11 +158,65 @@ window.CG_CATALOG = {
     img: "assets/cg/cg_banya_boys.jpg",
     desc: "105°C cedar steam, green birch veniki, tin mugs of cold kvass, and unshakeable mustache dignity with Starshina Chumak and Prof. Ostap."
   },
+  cg_banya_mashup: {
+    id: "cg_banya_mashup",
+    title: "Fog of War: Banya Schedule Mix-Up!",
+    img: "assets/cg/cg_banya_mashup.jpg",
+    desc: "Klava's sabotaged schedule clock parts the thick birch steam to reveal flustered Valeria, Darya, and a politely frozen Petro in his felt banya hat."
+  },
+  cg_catacombs_ghost: {
+    id: "cg_catacombs_ghost",
+    title: "Blue Phantom of the 1775 Catacombs",
+    img: "assets/cg/cg_catacombs_ghost.jpg",
+    desc: "Holding up a brass oil lantern beneath glowing cyan crypt arches while Valeria and Marta cling to Petro's sleeves before the spectral 1775 apparition."
+  },
+  cg_krutov_showdown: {
+    id: "cg_krutov_showdown",
+    title: "Loyal Hearts Against Moscow's Audit",
+    img: "assets/cg/cg_krutov_showdown.jpg",
+    desc: "Petro stands unbroken before Bimba-1 flanked by all five loyal heroines as Academician Krutov's sabotage plot collapses in front of the Commission."
+  },
+  cg_maslianytsia: {
+    id: "cg_maslianytsia",
+    title: "Maslianytsia Bonfire & Buttered Varenyky",
+    img: "assets/cg/cg_maslianytsia.jpg",
+    desc: "Burning Old Winter's straw effigy (stuffed with Krutov's triplicate ledgers!) over steaming plates of buttered cheese varenyky and blini."
+  },
   cg_kupala: {
     id: "cg_kupala",
     title: "Ivana Kupala Bonfire & River Wreaths",
     img: "assets/cg/cg_kupala.jpg",
     desc: "Midsummer night along the Ural river—wildflower vinky crowns, candlelit wreaths on moonlit water, and sparks rising to the stars."
+  },
+  cg_valeria_romance: {
+    id: "cg_valeria_romance",
+    title: "Valeria Finale: Protocol of Mutual Defection",
+    img: "assets/cg/cg_valeria_romance.jpg",
+    desc: "Clinking silver podstakannik tea glasses with your blushing ex-NKVD Major aboard a sunlit southbound express with two diplomatic passports."
+  },
+  cg_sofiya_romance: {
+    id: "cg_sofiya_romance",
+    title: "Sofiya Finale: Cherry Blossoms & Starlight",
+    img: "assets/cg/cg_sofiya_romance.jpg",
+    desc: "Wildflower crowns, saved samizdat poetry, and quiet twilight beneath blooming sour-cherry and chestnut trees beside Sofiya."
+  },
+  cg_darya_romance: {
+    id: "cg_darya_romance",
+    title: "Darya Finale: Bridal-Carried Across the Urals",
+    img: "assets/cg/cg_darya_romance.jpg",
+    desc: "Grinning, blushing Dasha effortlessly bridal-carrying Petro—slide rule and steaming teacup still perfectly level!—onto a steaming Ural locomotive."
+  },
+  cg_marta_romance: {
+    id: "cg_marta_romance",
+    title: "Marta Finale: The Fifty-Mile Cherenkov Aurora",
+    img: "assets/cg/cg_marta_romance.jpg",
+    desc: "Gazing up from the snow-dusted monastery roof with Marta as your harmless emerald-and-violet artificial aurora lights up the starry night sky."
+  },
+  cg_klava_romance: {
+    id: "cg_klava_romance",
+    title: "Klava Finale: Odessa Jazz & Black Sea Dawn",
+    img: "assets/cg/cg_klava_romance.jpg",
+    desc: "Sailing out into a golden Black Sea sunrise with Klava while a portable brass gramophone spins a glowing blue X-ray swing record."
   }
 };
 
@@ -240,6 +328,18 @@ window.CHARACTERS = {
     img: "assets/chars/krutov.jpg",
     romanceable: false,
     bio: "A venomous Moscow careerist who arrives in January 1944 to sabotage Bimba-1 and turn neglected staff against Bolbochan—only to get haunted in the church catacombs and steamed out of the boys' banya."
+  },
+  zubov: {
+    id: "zubov",
+    name: "General-Lieutenant Zubov",
+    shortName: "Gen. Zubov",
+    title: "Special Atomic Committee (Moscow)",
+    archetype: "Booming Artillery Inspector",
+    color: "#e2b055",
+    glow: "rgba(226, 176, 85, 0.48)",
+    img: "assets/chars/zubov.jpg",
+    romanceable: false,
+    bio: "A barrel-chested 55-year-old artillery general who demands pumpkin-sized proletarian atoms, judges scientific progress by whether his dental fillings hum the Internationale, and approves double chocolate rations when sufficiently dazzled."
   }
 };
 

@@ -11,6 +11,7 @@ Object.assign(window.STORY_SCENES, {
   // --- VALERIA × CAFÉ ---
   date_valeria_cafe: {
     bg: "cafe",
+    item: "plombir",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -209,6 +210,7 @@ Object.assign(window.STORY_SCENES, {
   // --- SOFIYA × CAFÉ ---
   date_sofiya_cafe: {
     bg: "cafe",
+    item: "plombir",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -405,6 +407,7 @@ Object.assign(window.STORY_SCENES, {
   // --- DARYA × CAFÉ ---
   date_darya_cafe: {
     bg: "cafe",
+    item: "plombir",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -597,6 +600,7 @@ Object.assign(window.STORY_SCENES, {
   // --- MARTA × CAFÉ ---
   date_marta_cafe: {
     bg: "cafe",
+    item: "plombir",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -785,6 +789,7 @@ Object.assign(window.STORY_SCENES, {
   // --- KLAVA × CAFÉ ---
   date_klava_cafe: {
     bg: "cafe",
+    item: "plombir",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -1924,7 +1929,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- VALERIA × TOWN ---
   date_valeria_town: {
-    bg: "town",
+    bg: "tram",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -2118,7 +2123,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- SOFIYA × TOWN ---
   date_sofiya_town: {
-    bg: "town",
+    bg: "tram",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -2304,7 +2309,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- DARYA × TOWN ---
   date_darya_town: {
-    bg: "town",
+    bg: "tram",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -2490,7 +2495,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- MARTA × TOWN ---
   date_marta_town: {
-    bg: "town",
+    bg: "tram",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -2675,7 +2680,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- KLAVA × TOWN ---
   date_klava_town: {
-    bg: "town",
+    bg: "tram",
     music: "jazz",
     clearStage: true,
     lines: [
@@ -2860,7 +2865,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- VALERIA × PARK ---
   date_valeria_park: {
-    bg: "courtyard",
+    bg: "skating",
     music: "comedy",
     clearStage: true,
     lines: [
@@ -2952,7 +2957,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_valeria_park_a: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -2987,7 +2992,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_valeria_park_b: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3021,7 +3026,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_valeria_park_c: {
-    bg: "courtyard",
+    bg: "skating",
     music: "jazz",
     lines: [
       {
@@ -3056,7 +3061,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- SOFIYA × PARK ---
   date_sofiya_park: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     clearStage: true,
     lines: [
@@ -3141,7 +3146,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_sofiya_park_a: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3174,7 +3179,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_sofiya_park_b: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3208,7 +3213,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_sofiya_park_c: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3244,7 +3249,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- DARYA × PARK ---
   date_darya_park: {
-    bg: "courtyard",
+    bg: "skating",
     music: "comedy",
     clearStage: true,
     lines: [
@@ -3337,7 +3342,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_darya_park_a: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3371,7 +3376,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_darya_park_b: {
-    bg: "courtyard",
+    bg: "skating",
     music: "comedy",
     lines: [
       {
@@ -3405,7 +3410,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_darya_park_c: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3440,7 +3445,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- MARTA × PARK ---
   date_marta_park: {
-    bg: "courtyard",
+    bg: "skating",
     music: "comedy",
     clearStage: true,
     lines: [
@@ -3527,7 +3532,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_marta_park_a: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3561,7 +3566,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_marta_park_b: {
-    bg: "courtyard",
+    bg: "skating",
     music: "comedy",
     lines: [
       {
@@ -3595,7 +3600,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_marta_park_c: {
-    bg: "courtyard",
+    bg: "skating",
     music: "jazz",
     lines: [
       {
@@ -3630,7 +3635,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- KLAVA × PARK ---
   date_klava_park: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     clearStage: true,
     lines: [
@@ -3707,7 +3712,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_klava_park_a: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3740,7 +3745,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_klava_park_b: {
-    bg: "courtyard",
+    bg: "skating",
     music: "tender",
     lines: [
       {
@@ -3774,7 +3779,7 @@ Object.assign(window.STORY_SCENES, {
   },
 
   date_klava_park_c: {
-    bg: "courtyard",
+    bg: "skating",
     music: "jazz",
     lines: [
       {
