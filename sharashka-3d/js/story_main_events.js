@@ -393,7 +393,7 @@ Object.assign(window.STORY_SCENES, {
 
   milestone_nov_parade_end: {
     bg: "barracks",
-    music: "tender",
+    music: "hymn",
     clearStage: true,
     lines: [
       {
@@ -416,7 +416,7 @@ Object.assign(window.STORY_SCENES, {
   milestone_dec_newyear: {
     chapter: "DEC FINALE • NEW YEAR'S EVE 1944",
     bg: "lab",
-    music: "tender",
+    music: "carol_inst",
     clearStage: true,
     note: "kravchuk_math",
     lines: [

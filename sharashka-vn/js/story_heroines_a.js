@@ -3065,7 +3065,7 @@ Object.assign(window.STORY_SCENES, {
   ostap_ch_1: {
     bg: "barracks",
     item: "samizdat_book",
-    music: "comedy",
+    music: "lullaby",
     clearStage: true,
     note: "slovo_renaissance",
     lines: [
@@ -3316,7 +3316,7 @@ Object.assign(window.STORY_SCENES, {
   // ---------------------------------------------------------------------------
   ostap_ch_2: {
     bg: "barracks",
-    music: "comedy",
+    music: "lullaby",
     clearStage: true,
     note: "dnipro_blackcoats",
     lines: [
@@ -3558,7 +3558,7 @@ Object.assign(window.STORY_SCENES, {
   // ---------------------------------------------------------------------------
   ostap_ch_3: {
     bg: "barracks",
-    music: "comedy",
+    music: "lullaby",
     clearStage: true,
     note: "kravchuk_math",
     lines: [
@@ -3800,7 +3800,7 @@ Object.assign(window.STORY_SCENES, {
   // ---------------------------------------------------------------------------
   ostap_ch_4: {
     bg: "courtyard",
-    music: "tango",
+    music: "lullaby",
     clearStage: true,
     note: "bolbochan_history",
     lines: [
@@ -4046,7 +4046,7 @@ Object.assign(window.STORY_SCENES, {
   // ---------------------------------------------------------------------------
   ostap_ch_5: {
     bg: "barracks",
-    music: "tender",
+    music: "lullaby",
     clearStage: true,
     note: "samizdat_history",
     lines: [
@@ -4296,7 +4296,7 @@ Object.assign(window.STORY_SCENES, {
   // ---------------------------------------------------------------------------
   ostap_ch_6: {
     bg: "barracks",
-    music: "tender",
+    music: "lullaby",
     clearStage: true,
     note: "sixtiers_legacy",
     lines: [

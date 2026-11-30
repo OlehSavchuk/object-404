@@ -2902,7 +2902,7 @@ Object.assign(window.STORY_SCENES, {
   // =========================================================================
   quest_tram: {
     bg: "tram",
-    music: "crisis",
+    music: "troika",
     clearStage: true,
     note: "closed_towns",
     lines: [

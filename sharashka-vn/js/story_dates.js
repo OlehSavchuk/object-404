@@ -1930,7 +1930,7 @@ Object.assign(window.STORY_SCENES, {
   // --- VALERIA × TOWN ---
   date_valeria_town: {
     bg: "tram",
-    music: "jazz",
+    music: "comedy",
     clearStage: true,
     lines: [
       {
@@ -2124,7 +2124,7 @@ Object.assign(window.STORY_SCENES, {
   // --- SOFIYA × TOWN ---
   date_sofiya_town: {
     bg: "tram",
-    music: "jazz",
+    music: "comedy",
     clearStage: true,
     lines: [
       {
@@ -2310,7 +2310,7 @@ Object.assign(window.STORY_SCENES, {
   // --- DARYA × TOWN ---
   date_darya_town: {
     bg: "tram",
-    music: "jazz",
+    music: "comedy",
     clearStage: true,
     lines: [
       {
@@ -2496,7 +2496,7 @@ Object.assign(window.STORY_SCENES, {
   // --- MARTA × TOWN ---
   date_marta_town: {
     bg: "tram",
-    music: "jazz",
+    music: "comedy",
     clearStage: true,
     lines: [
       {
@@ -2681,7 +2681,7 @@ Object.assign(window.STORY_SCENES, {
   // --- KLAVA × TOWN ---
   date_klava_town: {
     bg: "tram",
-    music: "jazz",
+    music: "comedy",
     clearStage: true,
     lines: [
       {

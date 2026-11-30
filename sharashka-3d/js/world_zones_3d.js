@@ -57,7 +57,7 @@
       id: "town",
       nameEn: "Closed Town 'Zarechny-404' (Tram, Café & Cinema)",
       nameUk: "Закрите місто «Зарічний-404» (Трамвай, Кафе, Кіно)",
-      music: "jazz",
+      music: "comedy",
       sky: 0x1a2234,
       fogColor: 0x222b40,
       fogDensity: 0.015,
