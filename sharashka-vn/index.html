@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBJECT-404: Моя ядерна Бімба не може бути такою милою! / My Nuclear Bimba Can't Be This Cute!</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Background & Event CG Layers -->
+    <div id="bg-layer-a" class="bg-layer"></div>
+    <div id="bg-layer-b" class="bg-layer"></div>
+    <div id="cg-layer" class="cg-layer hidden"></div>
+    <div id="bg-tint" class="bg-tint"></div>
+    <canvas id="fx-canvas"></canvas>
+    <div id="flash-overlay"></div>
+
+    <!-- CINEMATIC LOGIN & KEY ART TITLE SCREEN -->
+    <section id="title-screen" class="screen active">
+      <div class="login-portal">
+        <!-- Left Half: Game Key Visual Artwork Showcase -->
+        <div class="portal-art-pane">
+          <img src="assets/cg/cover_art.jpg" alt="OBJECT-404 Key Art" class="portal-cover-img" onerror="this.src='assets/bg/lab.jpg'" />
+          <div class="portal-art-gradient"></div>
+          <div class="portal-art-overlay">
+            <div id="ui-stamp-top" class="stamp-secret">ЦІЛКОМ ТАЄМНО • ПОВНЕ ВИДАННЯ (4 СЕЗОНИ)</div>
+            <h1 class="portal-title">
+              <span class="title-code">OBJECT-404</span>
+              <span id="ui-portal-title" class="title-main">Моя ядерна <em>Бімба</em> не може бути такою милою!</span>
+            </h1>
+            <p id="ui-portal-tagline" class="portal-tagline">
+              Осінь 1943 – Літо 1944 • Монастирські катакомби • Святвечір і Купала • Побачення у місті • Літня річка та баня
+            </p>
+            <div class="portal-badges">
+              <span id="ui-badge-scenes">☢️ 428 нелінійних сцен</span>
+              <span id="ui-badge-routes">💗 6 романтичних рутів</span>
+              <span id="ui-badge-gallery">🖼️ Арти подій і смаколики</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Half: NKVD Specialist Clearance Login & Launch Console -->
+        <div class="portal-login-pane">
+          <div class="terminal-top-bar">
+            <span class="tube-dot"></span>
+            <span id="ui-terminal-bar" style="flex:1;">4-Й СПЕЦВІДДІЛ НКВС • ТЕРМІНАЛ №0404-УРАЛ</span>
+            <div class="lang-switch-group" role="group" aria-label="Language Switcher">
+              <button id="btn-lang-uk" class="lang-pill active">🇺🇦 УКР</button>
+              <button id="btn-lang-en" class="lang-pill">🇬🇧 ENG</button>
+            </div>
+          </div>
+
+          <!-- Clearance Sign-In Box -->
+          <div class="clearance-card">
+            <div class="clearance-header">
+              <img src="assets/chars/bolbochan.jpg" alt="Bolbochan" class="clearance-avatar" />
+              <div>
+                <div id="ui-clearance-kicker" class="clearance-kicker">ПЕРЕПУСТКА ФАХІВЦЯ / ЧИТАЧА</div>
+                <div id="clearance-status-text" class="clearance-name">Перепустка дійсна: Bolbochan_0404</div>
+              </div>
+              <span id="clearance-stamp-pill" class="clearance-pill">ДІЙСНА ✓</span>
+            </div>
+
+            <div class="clearance-form">
+              <label id="ui-callsign-label" for="reader-callsign-input">Позивний особової справи (окремі збереження):</label>
+              <div class="clearance-input-row">
+                <input type="text" id="reader-callsign-input" maxlength="24" placeholder="напр. Hetman_Kyiv або Oleh" value="Bolbochan_0404" />
+                <button id="btn-stamp-login" class="stamp-login-btn" title="Stamp Clearance Pass">🔏 Штамп</button>
+              </div>
+            </div>
+
+            <div id="profile-progress-strip" class="profile-strip">
+              <span>🖼️ CG: <strong id="stat-cgs">0/4</strong></span>
+              <span>🥟 Страви: <strong id="stat-items">0/4</strong></span>
+              <span>📖 Кодекс: <strong id="stat-notes">0/15</strong></span>
+              <span>🎖️ Фінали: <strong id="stat-ends">0/7</strong></span>
+            </div>
+          </div>
+
+          <!-- Launch Controls -->
+          <div class="portal-actions">
+            <button id="btn-new-game" class="menu-btn primary">☢️ Прибути на Об'єкт-404 (Нова гра)</button>
+            <button id="btn-continue" class="menu-btn" disabled>📂 Продовжити активну справу</button>
+            <div class="portal-sub-grid">
+              <button id="btn-open-gallery" class="menu-btn">🖼️ Галерея артів і страв</button>
+              <button id="btn-open-load" class="menu-btn">🗄️ Збереження / Етапи</button>
+              <button id="btn-open-codex" class="menu-btn" style="grid-column: span 2;">📖 Самвидав-енциклопедія та досьє</button>
+            </div>
+          </div>
+
+          <div id="ui-title-footer" class="title-footer">
+            Клавіші: Пробіл/Enter Далі • 1–6 Вибір • L Мова (УКР/ENG) • H Лог • S Швидке збереження
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME STAGE -->
+    <section id="game-screen" class="screen">
+      <!-- Top Status HUD -->
+      <header id="hud-bar">
+        <div class="hud-left">
+          <span id="hud-chapter" class="hud-badge chapter-badge">ПРОЛОГ • ЖОВТЕНЬ 1943</span>
+          <span id="hud-location" class="hud-location">Монастирська зала «Бімба-1»</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-pill bimba" title="Bimba-1 Reactor Readiness &amp; Plausibility">
+            <span class="stat-icon">☢️</span>
+            <span id="ui-hud-bimba" class="stat-label">БІМБА</span>
+            <div class="stat-bar"><div id="bar-bimba" class="stat-fill" style="width: 25%"></div></div>
+            <span id="val-bimba" class="stat-num">25%</span>
+          </div>
+          <div class="stat-pill suspicion" title="NKVD Suspicion">
+            <span class="stat-icon">👁️</span>
+            <span id="ui-hud-nkvd" class="stat-label">НКВС</span>
+            <div class="stat-bar"><div id="bar-suspicion" class="stat-fill" style="width: 15%"></div></div>
+            <span id="val-suspicion" class="stat-num">15%</span>
+          </div>
+          <div class="stat-pill rubles" title="Ration Coupons &amp; Contraband Rubles">
+            <span class="stat-icon">🎟️</span>
+            <span id="ui-hud-rubles" class="stat-label">РУБЛІ</span>
+            <span id="val-rubles" class="stat-num">24</span>
+          </div>
+          <div class="stat-pill samizdat" title="Samizdat Notebooks &amp; 312th Battalion Respect">
+            <span class="stat-icon">📕</span>
+            <span id="val-samizdat" class="stat-num">1</span>
+            <span class="stat-icon" style="margin-left:4px;">🎖️</span>
+            <span id="val-battalion" class="stat-num">20</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-lang-hud" class="hud-btn lang-hud-btn" title="Перемкнути мову / Switch Language (L)">🇺🇦 УКР</button>
+          <button id="btn-hearts" class="hud-btn" title="Heroine Affection &amp; Loyalty Meters">💗 Серця</button>
+          <button id="btn-gallery-hud" class="hud-btn" title="Event CGs &amp; Delicacies Gallery (G)">🖼️ Арти</button>
+          <button id="btn-notes" class="hud-btn" title="Historical Samizdat Notes, Cast &amp; Endings">📖 Кодекс</button>
+          <button id="btn-history" class="hud-btn" title="Dialogue Transcript (H)">📜 Лог</button>
+          <button id="btn-auto" class="hud-btn" title="Auto-Advance">▶ Авто</button>
+          <button id="btn-skip" class="hud-btn" title="Fast Forward">⏩ Пропуск</button>
+          <button id="btn-save-menu" class="hud-btn" title="Save / Load Dossier">💾 Архів</button>
+          <button id="btn-audio" class="hud-btn" title="Toggle Music &amp; SFX">🔊 Звук</button>
+          <button id="btn-title" class="hud-btn" title="Return to Login Portal">🏠</button>
+        </div>
+      </header>
+
+      <!-- Collapsible Affection Drawer -->
+      <aside id="affection-drawer" class="hidden">
+        <div id="ui-drawer-title" class="drawer-title">ДОСЬЄ СИМПАТІЙ ТА ВІРНОСТІ</div>
+        <div id="ui-drawer-hint" class="drawer-hint">Наберіть 45💗 до січневої комісії з Москви, щоб героїні дали відсіч саботажу академіка Крутова!</div>
+        <div id="affection-list"></div>
+      </aside>
+
+      <!-- Toast Notifications -->
+      <div id="toast-container"></div>
+
+      <!-- Important Item / Food Prop Showcase Card -->
+      <div id="item-showcase" class="item-showcase hidden">
+        <button id="btn-close-item" class="item-close-btn" title="Hide card">✕</button>
+        <div id="ui-item-badge" class="item-card-badge">РЕЛІКВІЯ / НАЇДОК ШАРАШКИ</div>
+        <img id="item-showcase-img" src="" alt="" title="Click to enlarge" />
+        <div id="item-showcase-title" class="item-card-title"></div>
+        <div id="item-showcase-desc" class="item-card-desc"></div>
+      </div>
+
+      <!-- Character Stage -->
+      <div id="stage-characters">
+        <div id="slot-left" class="char-slot pos-left hidden">
+          <div class="char-emote"></div>
+          <div class="char-portrait-wrap">
+            <img src="" alt="" class="char-img" />
+          </div>
+          <div class="char-caption"></div>
+        </div>
+        <div id="slot-center" class="char-slot pos-center hidden">
+          <div class="char-emote"></div>
+          <div class="char-portrait-wrap">
+            <img src="" alt="" class="char-img" />
+          </div>
+          <div class="char-caption"></div>
+        </div>
+        <div id="slot-right" class="char-slot pos-right hidden">
+          <div class="char-emote"></div>
+          <div class="char-portrait-wrap">
+            <img src="" alt="" class="char-img" />
+          </div>
+          <div class="char-caption"></div>
+        </div>
+      </div>
+
+      <!-- Choice / Map Overlay -->
+      <div id="choice-overlay" class="hidden">
+        <div id="choice-prompt" class="choice-prompt"></div>
+        <div id="choice-list" class="choice-list"></div>
+      </div>
+
+      <!-- Bottom Dialogue Area with Bolbochan Live Portrait -->
+      <footer id="dialogue-dock">
+        <div id="protag-box" title="Dr. Petro Bolbochan — Chief Prisoner-Physicist">
+          <div class="protag-frame">
+            <img src="assets/chars/bolbochan.jpg" alt="Bolbochan" id="protag-img" />
+            <div id="protag-emote" class="protag-emote hidden"></div>
+          </div>
+          <div class="protag-label">
+            <span id="ui-protag-name" class="protag-name">БОЛБОЧАН</span>
+            <span id="protag-mood" class="protag-mood">Стоїчні вуса</span>
+          </div>
+        </div>
+
+        <div id="dialogue-box">
+          <div id="speaker-banner" class="hidden">
+            <span id="speaker-name"></span>
+            <span id="speaker-title"></span>
+          </div>
+          <div id="dialogue-text"></div>
+          <div id="next-indicator" class="blink">▼</div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ENDING CARD MODAL -->
+    <div id="ending-modal" class="modal-backdrop hidden">
+      <div class="modal-card ending-card">
+        <div class="stamp-secret" id="ending-stamp">ЧОТИРИСЕЗОННУ СПРАВУ ЗАКРИТО</div>
+        <div id="ending-kicker" class="ending-kicker">КІНЦІВКУ ВІДКРИТО</div>
+        <h2 id="ending-title"></h2>
+        <p id="ending-desc"></p>
+        <div id="ending-stats-summary" class="ending-stats"></div>
+        <div class="ending-actions">
+          <button id="btn-ending-load" class="menu-btn">🗄️ Завантажити збереження / сезон</button>
+          <button id="btn-ending-title" class="menu-btn primary">🏠 До порталу входу</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVE / LOAD MODAL -->
+    <div id="save-modal" class="modal-backdrop hidden">
+      <div class="modal-card wide-modal">
+        <div class="modal-header">
+          <h2 id="save-modal-title">🗄️ АРХІВИ НКВС ТА СЕЗОННІ КОНТРОЛЬНІ ТОЧКИ</h2>
+          <button class="close-modal-btn" data-close="save-modal">✕</button>
+        </div>
+        <div id="save-slots-grid" class="save-grid"></div>
+      </div>
+    </div>
+
+    <!-- ART & RELICS GALLERY MODAL -->
+    <div id="gallery-modal" class="modal-backdrop hidden">
+      <div class="modal-card wide-modal">
+        <div class="modal-header">
+          <h2 id="gallery-modal-title">🖼️ ГАЛЕРЕЯ ПОДІЙ, КЛЮЧОВОГО АРТУ ТА НАЇДКІВ</h2>
+          <button class="close-modal-btn" data-close="gallery-modal">✕</button>
+        </div>
+        <div id="gallery-content" class="codex-body"></div>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN IMAGE LIGHTBOX -->
+    <div id="lightbox-modal" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
+      <img id="lightbox-img" src="" alt="Full Artwork" style="max-width:92vw;max-height:88vh;border:2px solid var(--gold);border-radius:10px;box-shadow:0 20px 60px #000;" />
+    </div>
+
+    <!-- HISTORY / BACKLOG MODAL -->
+    <div id="history-modal" class="modal-backdrop hidden">
+      <div class="modal-card wide-modal">
+        <div class="modal-header">
+          <h2 id="history-modal-title">📜 СТЕНОГРАМА ПРОСЛУХОВУВАННЯ (ІСТОРІЯ РЕПЛІК)</h2>
+          <button class="close-modal-btn" data-close="history-modal">✕</button>
+        </div>
+        <div id="history-content" class="history-list"></div>
+      </div>
+    </div>
+
+    <!-- PERSONNEL CODEX, HISTORICAL SAMIZDAT & ENDINGS MODAL -->
+    <div id="codex-modal" class="modal-backdrop hidden">
+      <div class="modal-card wide-modal">
+        <div class="modal-header">
+          <h2 id="codex-modal-title">📖 САМВИДАВ-ЕНЦИКЛОПЕДІЯ, ПЕРСОНАЖІ ТА КІНЦІВКИ</h2>
+          <button class="close-modal-btn" data-close="codex-modal">✕</button>
+        </div>
+        <div id="codex-content" class="codex-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core, English & Ukrainian Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/history_notes.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/i18n_ui.js"></script>
+  <script src="js/story_heroines_a.js"></script>
+  <script src="js/story_heroines_b.js"></script>
+  <script src="js/story_quests.js"></script>
+  <script src="js/story_catacombs_banya.js"></script>
+  <script src="js/story_dates.js"></script>
+  <script src="js/story_summer_festivals.js"></script>
+  <script src="js/story_hub_calendar.js"></script>
+  <script src="js/story_main_events.js"></script>
+  <!-- Ukrainian Literary Translation Packs -->
+  <script src="js/uk_main_events.js"></script>
+  <script src="js/uk_heroines_a1.js"></script>
+  <script src="js/uk_heroines_a2.js"></script>
+  <script src="js/uk_heroines_b.js"></script>
+  <script src="js/uk_quests_cb.js"></script>
+  <script src="js/uk_dates.js"></script>
+  <script src="js/uk_summer_festivals.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>

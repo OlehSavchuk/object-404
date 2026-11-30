@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBJECT-404 • Моя ядерна Бімба не може бути такою милою! (2D & 3D Editions)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #17233b 0%, #0b0e17 75%);
+      color: #f4eee1;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .wrap {
+      max-width: 960px;
+      width: 100%;
+      background: rgba(14, 18, 30, 0.9);
+      border: 1.5px solid rgba(216, 178, 110, 0.48);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+      text-align: center;
+    }
+    .kicker {
+      display: inline-block;
+      color: #ff9f9f;
+      border: 1px solid #e05257;
+      background: rgba(184, 41, 47, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 42px); margin-bottom: 8px; }
+    h1 em { color: #38d9f5; font-style: normal; }
+    .sub { color: #bfb7a8; font-size: 15px; margin-bottom: 20px; line-height: 1.5; }
+    .cover {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 14px;
+      border: 1.5px solid rgba(56, 217, 245, 0.45);
+      margin-bottom: 24px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(24, 31, 48, 0.92);
+      border: 1.5px solid rgba(216, 178, 110, 0.42);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #38d9f5;
+      box-shadow: 0 12px 32px rgba(56, 217, 245, 0.25);
+    }
+    .card h2 { color: #ffd166; font-size: 21px; margin-bottom: 8px; }
+    .card p { color: #d3cbbd; font-size: 13.5px; line-height: 1.5; margin-bottom: 16px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0fbcf9, #1f7ae0);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="kicker">ОБ'ЄКТ-404 / OBJECT-404 • BILINGUAL UKRAINIAN & ENGLISH</span>
+    <h1>Моя ядерна <em>Бімба</em> не може бути такою милою!</h1>
+    <p class="sub">My Nuclear <em>Bimba</em> Can't Be This Cute! — Four-Season Romantic Comedy-Thriller Visual Novel & Walkable 3D Edition (1943–1944)</p>
+    <img class="cover" src="sharashka-vn/assets/cg/cover_art.jpg" alt="OBJECT-404 Key Art" />
+    <div class="cards">
+      <a class="card" href="sharashka-vn/">
+        <div>
+          <h2>📖 2D Visual Novel Edition</h2>
+          <p>Classic illustrated visual novel experience across 28 weeks & 4 seasons: 428 branching scenes, daily heroine talks, Saturday catacombs & kitchen quests, Sunday town/river/banya dates, Event CGs, and 7 endings.</p>
+        </div>
+        <span class="btn">▶ Play 2D Edition (УКР / ENG)</span>
+      </a>
+      <a class="card" href="sharashka-3d/">
+        <div>
+          <h2>🧊 3D WebGL Edition (Three.js)</h2>
+          <p>Walk, sprint, and jump in 1st or 3rd person as Dr. Petro Bolbochan across 6 interconnected 3D zones, invite heroines to walk beside you, defend the Bimba-1 consoles, and leap over the 3D Ivana Kupala bonfire!</p>
+        </div>
+        <span class="btn">▶ Play 3D Edition (УКР / ENG)</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

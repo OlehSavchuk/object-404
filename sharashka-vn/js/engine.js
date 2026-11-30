@@ -1,0 +1,1368 @@
+// Bilingual (UK / EN) Core Visual Novel, 28-Week 4-Season Calendar, Checkpoints & Gallery Engine
+
+(function () {
+  const CALLSIGN_KEY = "object404_active_callsign";
+  const LANG_KEY = "object404_active_lang";
+
+  window.LANG = localStorage.getItem(LANG_KEY) || "uk";
+  const isUk = () => window.LANG === "uk";
+  const tUI = (k) => (window.I18N && window.I18N[window.LANG] && window.I18N[window.LANG][k]) || k;
+
+  function getCallsign() {
+    return (localStorage.getItem(CALLSIGN_KEY) || "Bolbochan_0404").replace(/[^a-zA-Z0-9_-]/g, "_");
+  }
+
+  function storagePrefix() {
+    return `obj404_p_${getCallsign()}_`;
+  }
+
+  function getCharMeta(id) {
+    const base = window.CHARACTERS[id];
+    if (!base) return null;
+    if (isUk() && window.CHARACTERS_UK && window.CHARACTERS_UK[id]) {
+      return Object.assign({}, base, window.CHARACTERS_UK[id]);
+    }
+    return base;
+  }
+
+  function getBgTitle(bgKey) {
+    if (isUk() && window.BACKGROUNDS_UK && window.BACKGROUNDS_UK[bgKey]) {
+      return window.BACKGROUNDS_UK[bgKey];
+    }
+    const info = window.BACKGROUNDS[bgKey] || window.BACKGROUNDS.lab;
+    return info.title;
+  }
+
+  function getItemMeta(itemKey) {
+    const base = window.ITEMS_CATALOG[itemKey];
+    if (!base) return null;
+    if (isUk() && window.ITEMS_UK && window.ITEMS_UK[itemKey]) {
+      return Object.assign({}, base, window.ITEMS_UK[itemKey]);
+    }
+    return base;
+  }
+
+  function getCgMeta(cgKey) {
+    const base = window.CG_CATALOG[cgKey];
+    if (!base) return null;
+    if (isUk() && window.CG_UK && window.CG_UK[cgKey]) {
+      return Object.assign({}, base, window.CG_UK[cgKey]);
+    }
+    return base;
+  }
+
+  const defaultState = () => ({
+    sceneId: "prologue_start",
+    lineIndex: 0,
+    chapter: isUk() ? "ПРОЛОГ • ЖОВТЕНЬ 1943" : "PROLOGUE • OCT 1943",
+    location: getBgTitle("lab"),
+    bg: "lab",
+    cg: null,
+    item: null,
+    music: "lab",
+    protagMood: isUk() ? "Стоїчні вуса" : "Stoic Mustache",
+    protagEmote: "",
+    week: 1,
+    bimba: 25,
+    suspicion: 15,
+    rubles: 24,
+    samizdat: 1,
+    battalion: 20,
+    dignity: 100,
+    phaseKeyInstalled: false,
+    selectedDatePartner: "valeria",
+    loyalCount: 0,
+    alliesList: [],
+    saboteursList: [],
+    charChapter: {
+      valeria: 1,
+      sofiya: 1,
+      darya: 1,
+      marta: 1,
+      klava: 1,
+      ostap: 1
+    },
+    completedQuests: [],
+    completedDates: {},
+    flags: {},
+    affection: {
+      valeria: 15,
+      sofiya: 18,
+      darya: 16,
+      marta: 15,
+      klava: 15
+    },
+    stage: {
+      left: null,
+      center: null,
+      right: null
+    }
+  });
+
+  let state = defaultState();
+  let historyLog = [];
+  let isTyping = false;
+  let fullLineText = "";
+  let typeTimer = null;
+  let autoMode = false;
+  let skipMode = false;
+  let autoTimer = null;
+  let activeBgSlot = "a";
+  let particleType = "cherenkov";
+  let activeChoiceButtons = [];
+
+  const el = {
+    titleScreen: document.getElementById("title-screen"),
+    gameScreen: document.getElementById("game-screen"),
+    bgA: document.getElementById("bg-layer-a"),
+    bgB: document.getElementById("bg-layer-b"),
+    cgLayer: document.getElementById("cg-layer"),
+    flash: document.getElementById("flash-overlay"),
+    hudChapter: document.getElementById("hud-chapter"),
+    hudLocation: document.getElementById("hud-location"),
+    barBimba: document.getElementById("bar-bimba"),
+    valBimba: document.getElementById("val-bimba"),
+    barSuspicion: document.getElementById("bar-suspicion"),
+    valSuspicion: document.getElementById("val-suspicion"),
+    valRubles: document.getElementById("val-rubles"),
+    valSamizdat: document.getElementById("val-samizdat"),
+    valBattalion: document.getElementById("val-battalion"),
+    affDrawer: document.getElementById("affection-drawer"),
+    affList: document.getElementById("affection-list"),
+    toasts: document.getElementById("toast-container"),
+    itemShowcase: document.getElementById("item-showcase"),
+    itemImg: document.getElementById("item-showcase-img"),
+    itemTitle: document.getElementById("item-showcase-title"),
+    itemDesc: document.getElementById("item-showcase-desc"),
+    stageWrap: document.getElementById("stage-characters"),
+    slots: {
+      left: document.getElementById("slot-left"),
+      center: document.getElementById("slot-center"),
+      right: document.getElementById("slot-right")
+    },
+    choiceOverlay: document.getElementById("choice-overlay"),
+    choicePrompt: document.getElementById("choice-prompt"),
+    choiceList: document.getElementById("choice-list"),
+    protagMood: document.getElementById("protag-mood"),
+    protagEmote: document.getElementById("protag-emote"),
+    dialogueBox: document.getElementById("dialogue-box"),
+    speakerBanner: document.getElementById("speaker-banner"),
+    speakerName: document.getElementById("speaker-name"),
+    speakerTitle: document.getElementById("speaker-title"),
+    dialogueText: document.getElementById("dialogue-text"),
+    nextIndicator: document.getElementById("next-indicator"),
+    endingModal: document.getElementById("ending-modal"),
+    endingTitle: document.getElementById("ending-title"),
+    endingDesc: document.getElementById("ending-desc"),
+    endingKicker: document.getElementById("ending-kicker"),
+    endingStats: document.getElementById("ending-stats-summary"),
+    saveModal: document.getElementById("save-modal"),
+    saveGrid: document.getElementById("save-slots-grid"),
+    galleryModal: document.getElementById("gallery-modal"),
+    galleryContent: document.getElementById("gallery-content"),
+    lightboxModal: document.getElementById("lightbox-modal"),
+    lightboxImg: document.getElementById("lightbox-img"),
+    historyModal: document.getElementById("history-modal"),
+    historyContent: document.getElementById("history-content"),
+    codexModal: document.getElementById("codex-modal"),
+    codexContent: document.getElementById("codex-content"),
+    callsignInput: document.getElementById("reader-callsign-input"),
+    clearanceText: document.getElementById("clearance-status-text"),
+    clearancePill: document.getElementById("clearance-stamp-pill"),
+    statCgs: document.getElementById("stat-cgs"),
+    statItems: document.getElementById("stat-items"),
+    statNotes: document.getElementById("stat-notes"),
+    statEnds: document.getElementById("stat-ends"),
+    btnLangUk: document.getElementById("btn-lang-uk"),
+    btnLangEn: document.getElementById("btn-lang-en"),
+    btnLangHud: document.getElementById("btn-lang-hud")
+  };
+
+  // Particle Canvas
+  const canvas = document.getElementById("fx-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function initParticles() {
+    particles = Array.from({ length: 50 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1.2 + Math.random() * 2.8,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      alpha: 0.2 + Math.random() * 0.55
+    }));
+  }
+  initParticles();
+
+  function renderParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      if (particleType === "snow") {
+        p.x += Math.sin(Date.now() * 0.001 + p.r) * 0.45 + 0.25;
+        p.y += 0.9 + p.r * 0.35;
+        ctx.fillStyle = `rgba(235, 244, 255, ${p.alpha})`;
+      } else if (particleType === "embers") {
+        p.x += Math.sin(Date.now() * 0.002 + p.y * 0.02) * 0.35;
+        p.y -= 0.6 + p.r * 0.22;
+        ctx.fillStyle = `rgba(255, 168, 76, ${p.alpha * 0.85})`;
+      } else if (particleType === "cherenkov") {
+        p.x += p.vx;
+        p.y -= 0.28 + Math.abs(p.vy) * 0.3;
+        ctx.fillStyle = `rgba(56, 217, 245, ${p.alpha * 0.65})`;
+      } else {
+        p.x += p.vx * 0.4;
+        p.y += p.vy * 0.4;
+        ctx.fillStyle = `rgba(235, 215, 165, ${p.alpha * 0.38})`;
+      }
+
+      if (p.y > canvas.height + 10) p.y = -10;
+      if (p.y < -10) p.y = canvas.height + 10;
+      if (p.x > canvas.width + 10) p.x = -10;
+      if (p.x < -10) p.x = canvas.width + 10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(renderParticles);
+  }
+  renderParticles();
+
+  function getList(suffix) {
+    try {
+      return JSON.parse(localStorage.getItem(storagePrefix() + suffix) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function addUnique(suffix, id) {
+    const arr = getList(suffix);
+    if (!arr.includes(id)) {
+      arr.push(id);
+      localStorage.setItem(storagePrefix() + suffix, JSON.stringify(arr));
+      refreshPortalProfile();
+      return true;
+    }
+    return false;
+  }
+
+  function applyLanguageUI() {
+    document.documentElement.lang = window.LANG;
+    el.btnLangUk.classList.toggle("active", isUk());
+    el.btnLangEn.classList.toggle("active", !isUk());
+    el.btnLangHud.textContent = isUk() ? "🇺🇦 УКР" : "🇬🇧 ENG";
+
+    const setTxt = (id, key, html = false) => {
+      const node = document.getElementById(id);
+      if (!node) return;
+      if (html) node.innerHTML = tUI(key);
+      else node.textContent = tUI(key);
+    };
+
+    setTxt("ui-stamp-top", "stampTop");
+    setTxt("ui-portal-title", "portalTitleMain", true);
+    setTxt("ui-portal-tagline", "portalTagline");
+    setTxt("ui-badge-scenes", "badgeScenes");
+    setTxt("ui-badge-routes", "badgeRoutes");
+    setTxt("ui-badge-gallery", "badgeGallery");
+    setTxt("ui-terminal-bar", "terminalBar");
+    setTxt("ui-clearance-kicker", "clearanceKicker");
+    setTxt("ui-callsign-label", "callsignLabel");
+    setTxt("btn-stamp-login", "stampBtn");
+    setTxt("btn-new-game", "btnNewGame");
+    setTxt("btn-continue", "btnContinue");
+    setTxt("btn-open-gallery", "btnGallery");
+    setTxt("btn-open-load", "btnLoad");
+    setTxt("btn-open-codex", "btnCodex");
+    setTxt("ui-title-footer", "titleFooter");
+    setTxt("ui-hud-bimba", "hudBimba");
+    setTxt("ui-hud-nkvd", "hudNkvd");
+    setTxt("ui-hud-rubles", "hudRubles");
+    setTxt("btn-hearts", "hudHearts");
+    setTxt("btn-gallery-hud", "hudArt");
+    setTxt("btn-notes", "hudCodex");
+    setTxt("btn-history", "hudLog");
+    setTxt("btn-auto", "hudAuto");
+    setTxt("btn-skip", "hudSkip");
+    setTxt("btn-save-menu", "hudSave");
+    document.getElementById("btn-audio").textContent = window.audio.enabled ? tUI("hudAudioOn") : tUI("hudAudioOff");
+    setTxt("ui-drawer-title", "drawerTitle");
+    setTxt("ui-drawer-hint", "drawerHint");
+    setTxt("ui-item-badge", "itemBadge");
+    setTxt("ui-protag-name", "protagName");
+    setTxt("ending-stamp", "endingClosed");
+    setTxt("btn-ending-load", "btnEndingLoad");
+    setTxt("btn-ending-title", "btnEndingTitle");
+    setTxt("save-modal-title", "saveModalTitle");
+    setTxt("gallery-modal-title", "galleryModalTitle");
+    setTxt("history-modal-title", "historyModalTitle");
+    setTxt("codex-modal-title", "codexModalTitle");
+
+    state.location = getBgTitle(state.bg || "lab");
+    if (state.item) setItemShowcase(state.item, true);
+    refreshPortalProfile();
+    updateHUD();
+
+    // If actively in game, re-render current line or choice prompt in the newly selected language without re-applying stat effects!
+    if (el.gameScreen.classList.contains("active")) {
+      rerenderCurrentViewInPlace();
+    }
+  }
+
+  function setLanguage(lang) {
+    window.LANG = lang === "en" ? "en" : "uk";
+    localStorage.setItem(LANG_KEY, window.LANG);
+    window.audio.init();
+    window.audio.sfxChoice();
+    applyLanguageUI();
+    showToast(isUk() ? "🇺🇦 Мову змінено: Українська" : "🇬🇧 Language switched: English", "#ffd166");
+  }
+
+  function setBackground(bgKey) {
+    const info = window.BACKGROUNDS[bgKey] || window.BACKGROUNDS.lab;
+    state.bg = bgKey;
+    state.location = getBgTitle(bgKey);
+    particleType = info.particles || "dust";
+
+    const nextSlot = activeBgSlot === "a" ? el.bgB : el.bgA;
+    const prevSlot = activeBgSlot === "a" ? el.bgA : el.bgB;
+
+    nextSlot.style.backgroundImage = `url('${info.url}')`;
+    nextSlot.classList.add("visible");
+    prevSlot.classList.remove("visible");
+    activeBgSlot = activeBgSlot === "a" ? "b" : "a";
+    updateHUD();
+  }
+
+  function setEventCG(cgKey) {
+    state.cg = cgKey || null;
+    if (cgKey && window.CG_CATALOG[cgKey]) {
+      const info = getCgMeta(cgKey);
+      el.cgLayer.style.backgroundImage = `url('${info.img}')`;
+      el.cgLayer.classList.remove("hidden");
+      el.stageWrap.style.opacity = "0";
+      if (addUnique("cgs", cgKey)) {
+        showToast(`🖼️ ${isUk() ? "Відкрито арт події" : "Event CG Unlocked"}: ${info.title}`, "#ffd166");
+      }
+    } else {
+      el.cgLayer.classList.add("hidden");
+      el.stageWrap.style.opacity = "1";
+    }
+  }
+
+  function setItemShowcase(itemKey, silent = false) {
+    state.item = itemKey || null;
+    if (itemKey && window.ITEMS_CATALOG[itemKey]) {
+      const info = getItemMeta(itemKey);
+      el.itemImg.src = info.img;
+      el.itemImg.alt = info.title;
+      el.itemTitle.textContent = info.title;
+      el.itemDesc.textContent = info.desc;
+      el.itemShowcase.classList.remove("hidden");
+      if (!silent && addUnique("items", itemKey)) {
+        showToast(`🥟 ${isUk() ? "Відкрито реліквію" : "Relic Unlocked"}: ${info.title}`, "#f4c095");
+      }
+    } else {
+      el.itemShowcase.classList.add("hidden");
+    }
+  }
+
+  function showToast(msg, color = "#d8b26e") {
+    const div = document.createElement("div");
+    div.className = "stat-toast";
+    div.style.borderLeftColor = color;
+    div.textContent = msg;
+    el.toasts.appendChild(div);
+    setTimeout(() => div.remove(), 3100);
+  }
+
+  function flashScreen(color = "rgba(255,255,255,0.75)") {
+    el.flash.style.background = color;
+    el.flash.style.opacity = "1";
+    setTimeout(() => {
+      el.flash.style.opacity = "0";
+    }, 180);
+  }
+
+  function shakeScreen() {
+    el.gameScreen.classList.remove("anim-shake");
+    void el.gameScreen.offsetWidth;
+    el.gameScreen.classList.add("anim-shake");
+  }
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function unlockNote(noteId) {
+    if (!window.HISTORICAL_NOTES || !window.HISTORICAL_NOTES[noteId]) return;
+    if (addUnique("notes", noteId)) {
+      const title =
+        isUk() && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[noteId]
+          ? window.HISTORICAL_NOTES_UK[noteId].title
+          : window.HISTORICAL_NOTES[noteId].title;
+      showToast(`📖 ${isUk() ? "Історична довідка" : "Historical Note"}: ${title}`, "#82ccdd");
+    }
+  }
+
+  function applyEffects(effects) {
+    if (!effects) return;
+    const uk = isUk();
+    if (typeof effects.bimba === "number" && effects.bimba !== 0) {
+      state.bimba = clamp(state.bimba + effects.bimba, 0, 100);
+      showToast(`☢️ ${uk ? "Готовність Бімби" : "Bimba Readiness"} ${effects.bimba > 0 ? "+" : ""}${effects.bimba}%`, "#38d9f5");
+      window.audio.sfxGeiger();
+    }
+    if (typeof effects.suspicion === "number" && effects.suspicion !== 0) {
+      state.suspicion = clamp(state.suspicion + effects.suspicion, 0, 100);
+      showToast(`👁️ ${uk ? "Підозра НКВС" : "NKVD Suspicion"} ${effects.suspicion > 0 ? "+" : ""}${effects.suspicion}%`, effects.suspicion > 0 ? "#e63946" : "#2ed573");
+    }
+    if (typeof effects.rubles === "number" && effects.rubles !== 0) {
+      state.rubles = Math.max(0, state.rubles + effects.rubles);
+      showToast(`🎟️ ${uk ? "Талони й рублі" : "Coupons & Rubles"} ${effects.rubles > 0 ? "+" : ""}${effects.rubles}`, "#ffd166");
+    }
+    if (typeof effects.samizdat === "number" && effects.samizdat !== 0) {
+      state.samizdat = Math.max(0, state.samizdat + effects.samizdat);
+      showToast(`📕 ${uk ? "Самвидав" : "Samizdat"} ${effects.samizdat > 0 ? "+" : ""}${effects.samizdat}`, "#82ccdd");
+    }
+    if (typeof effects.battalion === "number" && effects.battalion !== 0) {
+      state.battalion = clamp(state.battalion + effects.battalion, 0, 100);
+      showToast(`🎖️ ${uk ? "312-й батальйон" : "312th Battalion"} ${effects.battalion > 0 ? "+" : ""}${effects.battalion}`, "#e58e26");
+    }
+    if (typeof effects.dignity === "number" && effects.dignity !== 0) {
+      state.dignity = clamp((state.dignity || 100) + effects.dignity, 0, 200);
+      showToast(`〰️ ${uk ? "Честь вусів" : "Mustache Dignity"} ${effects.dignity > 0 ? "+" : ""}${effects.dignity}%`, "#d8b26e");
+    }
+    if (effects.phaseKey) {
+      state.phaseKeyInstalled = true;
+      showToast(uk ? "🔑 Таємний київський ключ Кравчука встановлено!" : "🔑 Secret Kravchuk-Kyiv Phase-Key Installed!", "#38d9f5");
+    }
+    if (effects.note) {
+      if (Array.isArray(effects.note)) effects.note.forEach(unlockNote);
+      else unlockNote(effects.note);
+    }
+    if (effects.affection) {
+      for (const [charId, delta] of Object.entries(effects.affection)) {
+        if (delta === 0) continue;
+        state.affection[charId] = clamp((state.affection[charId] || 0) + delta, 0, 100);
+        const c = getCharMeta(charId);
+        if (delta > 0) {
+          showToast(`💗 ${c ? c.shortName : charId} +${delta}`, c ? c.color : "#ff6b8b");
+          window.audio.sfxHeart();
+        } else {
+          showToast(`💔 ${c ? c.shortName : charId} ${delta}`, "#999");
+        }
+      }
+    }
+    if (effects.flags) {
+      Object.assign(state.flags, effects.flags);
+    }
+    updateHUD();
+  }
+
+  function updateHUD() {
+    el.hudChapter.textContent = state.chapter;
+    el.hudLocation.textContent = state.location;
+    el.barBimba.style.width = `${state.bimba}%`;
+    el.valBimba.textContent = `${state.bimba}%${state.phaseKeyInstalled ? "🔑" : ""}`;
+    el.barSuspicion.style.width = `${state.suspicion}%`;
+    el.valSuspicion.textContent = `${state.suspicion}%`;
+    el.valRubles.textContent = `${state.rubles}`;
+    el.valSamizdat.textContent = `${state.samizdat}`;
+    el.valBattalion.textContent = `${state.battalion}`;
+    el.protagMood.textContent = state.protagMood || (isUk() ? "Стоїчні вуса" : "Stoic Mustache");
+
+    if (state.protagEmote) {
+      el.protagEmote.textContent = state.protagEmote;
+      el.protagEmote.classList.remove("hidden");
+    } else {
+      el.protagEmote.classList.add("hidden");
+    }
+
+    el.affList.innerHTML = "";
+    Object.values(window.CHARACTERS)
+      .filter((c) => c.romanceable)
+      .forEach((baseChar) => {
+        const c = getCharMeta(baseChar.id);
+        const val = state.affection[c.id] || 0;
+        const ch = Math.min(6, (state.charChapter && state.charChapter[c.id]) || 1);
+        const loyal = val >= 45;
+        const row = document.createElement("div");
+        row.className = "aff-row";
+        row.innerHTML = `
+          <img src="${c.img}" class="aff-avatar" alt="${c.shortName}" />
+          <div class="aff-info">
+            <div class="aff-name-line">
+              <span style="color:${c.color}">${c.shortName} <small style="color:#b5aa99">(${isUk() ? "Розд." : "Ch."}${ch}/6)</small></span>
+              <span class="loyalty-tag ${loyal ? "loyal" : "risk"}">${loyal ? tUI("loyalTag") : "<45💗"}</span>
+              <span>💗 ${val}</span>
+            </div>
+            <div class="aff-role">${c.archetype}</div>
+            <div class="aff-bar"><div class="aff-bar-fill" style="width:${val}%"></div></div>
+          </div>
+        `;
+        el.affList.appendChild(row);
+      });
+  }
+
+  function renderStage(activeSpeakerId) {
+    ["left", "center", "right"].forEach((pos) => {
+      const slotEl = el.slots[pos];
+      const slotData = state.stage[pos];
+      if (!slotData || !slotData.char) {
+        slotEl.classList.add("hidden");
+        return;
+      }
+      const charInfo = getCharMeta(slotData.char);
+      if (!charInfo) {
+        slotEl.classList.add("hidden");
+        return;
+      }
+      slotEl.classList.remove("hidden");
+      const img = slotEl.querySelector(".char-img");
+      if (img.getAttribute("src") !== charInfo.img) {
+        img.setAttribute("src", charInfo.img);
+      }
+      img.setAttribute("alt", charInfo.name);
+      slotEl.querySelector(".char-caption").textContent = slotData.mood
+        ? `${charInfo.shortName} • ${slotData.mood}`
+        : charInfo.shortName;
+
+      const emoteEl = slotEl.querySelector(".char-emote");
+      if (slotData.emote) {
+        emoteEl.textContent = slotData.emote;
+        emoteEl.style.display = "block";
+      } else {
+        emoteEl.textContent = "";
+        emoteEl.style.display = "none";
+      }
+
+      slotEl.style.setProperty("--speaker-glow", charInfo.glow);
+      if (activeSpeakerId && activeSpeakerId === slotData.char) {
+        slotEl.classList.add("speaking");
+        slotEl.classList.remove("dimmed");
+      } else if (activeSpeakerId && activeSpeakerId !== "bolbochan" && activeSpeakerId !== "narrator") {
+        slotEl.classList.remove("speaking");
+        slotEl.classList.add("dimmed");
+      } else {
+        slotEl.classList.remove("speaking", "dimmed");
+      }
+    });
+  }
+
+  function interpolateText(raw) {
+    if (typeof raw === "function") return raw(state);
+    return raw;
+  }
+
+  function getUkSceneOverlay(sceneId) {
+    if (!isUk() || !window.STORY_UK) return null;
+    return window.STORY_UK[sceneId] || null;
+  }
+
+  function getResolvedLineText(sceneId, lineIdx, step) {
+    const ukOverlay = getUkSceneOverlay(sceneId);
+    if (ukOverlay && Array.isArray(ukOverlay.lines) && ukOverlay.lines[lineIdx] !== undefined) {
+      const entry = ukOverlay.lines[lineIdx];
+      if (typeof entry === "string") return entry;
+      if (entry && typeof entry.text === "string") return entry.text;
+    }
+    return interpolateText(step.text || "");
+  }
+
+  function getResolvedChoices(sceneId, scene) {
+    const rawChoices = typeof scene.choices === "function" ? scene.choices(state) : scene.choices;
+    if (!rawChoices) return null;
+    const ukOverlay = getUkSceneOverlay(sceneId);
+    if (!ukOverlay || !Array.isArray(ukOverlay.choices)) return rawChoices;
+
+    return rawChoices.map((ch, idx) => {
+      const ukCh = ukOverlay.choices[idx];
+      if (!ukCh) return ch;
+      return Object.assign({}, ch, {
+        label: ukCh.label || ch.label,
+        tag: ukCh.tag !== undefined ? ukCh.tag : ch.tag
+      });
+    });
+  }
+
+  function getResolvedPrompt(sceneId, scene) {
+    const ukOverlay = getUkSceneOverlay(sceneId);
+    if (ukOverlay && ukOverlay.choicePrompt) return ukOverlay.choicePrompt;
+    return scene.choicePrompt ? interpolateText(scene.choicePrompt) : tUI("chooseDefault");
+  }
+
+  function rerenderCurrentViewInPlace() {
+    const scene = window.STORY_SCENES[state.sceneId];
+    if (!scene) return;
+    const ukOverlay = getUkSceneOverlay(state.sceneId);
+    if (ukOverlay && ukOverlay.chapter) {
+      state.chapter = ukOverlay.chapter;
+    } else if (scene.chapter) {
+      state.chapter = interpolateText(scene.chapter);
+    }
+
+    const lines = typeof scene.lines === "function" ? scene.lines(state) : scene.lines;
+    if (!lines || state.lineIndex >= lines.length) {
+      if (scene.choices) {
+        presentChoices(getResolvedPrompt(state.sceneId, scene), getResolvedChoices(state.sceneId, scene));
+      }
+      updateHUD();
+      return;
+    }
+
+    const step = lines[state.lineIndex];
+    const speakerId = step.speaker || "narrator";
+    renderSpeakerBanner(speakerId, step);
+    renderStage(speakerId);
+    fullLineText = getResolvedLineText(state.sceneId, state.lineIndex, step);
+    finishTyping();
+    updateHUD();
+  }
+
+  function renderSpeakerBanner(speakerId, step) {
+    if (speakerId === "narrator") {
+      el.speakerBanner.classList.add("hidden");
+      el.dialogueText.classList.add("narration");
+    } else {
+      el.speakerBanner.classList.remove("hidden");
+      el.dialogueText.classList.remove("narration");
+      const c = getCharMeta(speakerId);
+      if (c) {
+        el.speakerName.textContent = c.name;
+        el.speakerName.style.color = c.color;
+        el.speakerTitle.textContent = c.title;
+      } else {
+        const ukGeneral = isUk() && step.speakerName === "General-Lieutenant Zubov";
+        el.speakerName.textContent = ukGeneral
+          ? "Генерал-лейтенант Зубов"
+          : step.speakerName || speakerId;
+        el.speakerName.style.color = "#f3dca8";
+        el.speakerTitle.textContent = ukGeneral
+          ? "Спеціальний атомний комітет (Москва)"
+          : step.speakerTitle || "";
+      }
+    }
+  }
+
+  function runCurrentStep() {
+    clearTimeout(autoTimer);
+    const scene = window.STORY_SCENES[state.sceneId];
+    if (!scene) {
+      console.error("Missing scene:", state.sceneId);
+      if (state.sceneId !== "week_weekday_hub" && window.STORY_SCENES["week_weekday_hub"]) {
+        jumpToScene("week_weekday_hub");
+      }
+      return;
+    }
+
+    const ukOverlay = getUkSceneOverlay(state.sceneId);
+
+    if (state.lineIndex === 0) {
+      setEventCG(scene.cg || null);
+      setItemShowcase(scene.item || null);
+      if (ukOverlay && ukOverlay.chapter) {
+        state.chapter = ukOverlay.chapter;
+      } else if (scene.chapter) {
+        state.chapter = interpolateText(scene.chapter);
+      }
+      if (scene.bg) setBackground(scene.bg);
+      if (scene.music) {
+        state.music = scene.music;
+        window.audio.playMood(scene.music);
+      }
+      if (scene.clearStage) {
+        state.stage = { left: null, center: null, right: null };
+      }
+      if (scene.note) {
+        if (Array.isArray(scene.note)) scene.note.forEach(unlockNote);
+        else unlockNote(scene.note);
+      }
+      if (scene.effects) applyEffects(scene.effects);
+      if (scene.onEnter) scene.onEnter(state);
+      updateHUD();
+    }
+
+    if (state.suspicion >= 100 && state.sceneId !== "ending_bad_kolyma") {
+      jumpToScene("ending_bad_kolyma");
+      return;
+    }
+
+    const lines = typeof scene.lines === "function" ? scene.lines(state) : scene.lines;
+    if (!lines || state.lineIndex >= lines.length) {
+      if (scene.choices) {
+        presentChoices(getResolvedPrompt(state.sceneId, scene), getResolvedChoices(state.sceneId, scene));
+        return;
+      }
+      if (scene.ending) {
+        triggerEnding(scene.ending);
+        return;
+      }
+      if (scene.next) {
+        const nextId = typeof scene.next === "function" ? scene.next(state) : scene.next;
+        jumpToScene(nextId);
+        return;
+      }
+      return;
+    }
+
+    const step = lines[state.lineIndex];
+
+    if (step.bg) setBackground(step.bg);
+    if (step.cg !== undefined) setEventCG(step.cg);
+    if (step.item !== undefined) setItemShowcase(step.item);
+    if (step.music) {
+      state.music = step.music;
+      window.audio.playMood(step.music);
+    }
+    if (step.chapter) state.chapter = interpolateText(step.chapter);
+    if (step.clearStage) state.stage = { left: null, center: null, right: null };
+    if (step.stage) {
+      for (const [pos, val] of Object.entries(step.stage)) {
+        state.stage[pos] = val;
+      }
+    }
+    if (step.protagMood) state.protagMood = step.protagMood;
+    if (step.protagEmote !== undefined) state.protagEmote = step.protagEmote;
+    if (step.flash) flashScreen(step.flash === true ? undefined : step.flash);
+    if (step.shake) shakeScreen();
+    if (step.sfx === "stamp") window.audio.sfxStamp();
+    if (step.sfx === "geiger") window.audio.sfxGeiger();
+    if (step.sfx === "heart") window.audio.sfxHeart();
+    if (step.note) {
+      if (Array.isArray(step.note)) step.note.forEach(unlockNote);
+      else unlockNote(step.note);
+    }
+    if (step.effects) applyEffects(step.effects);
+
+    updateHUD();
+
+    const speakerId = step.speaker || "narrator";
+    renderStage(speakerId);
+    renderSpeakerBanner(speakerId, step);
+
+    fullLineText = getResolvedLineText(state.sceneId, state.lineIndex, step);
+    const charMeta = getCharMeta(speakerId);
+    historyLog.push({
+      speaker:
+        speakerId === "narrator"
+          ? tUI("narrationSpeaker")
+          : (charMeta && charMeta.shortName) || step.speakerName || speakerId,
+      text: fullLineText
+    });
+    if (historyLog.length > 260) historyLog.shift();
+
+    startTypewriter(fullLineText);
+  }
+
+  function startTypewriter(text) {
+    clearInterval(typeTimer);
+    el.choiceOverlay.classList.add("hidden");
+    activeChoiceButtons = [];
+
+    if (skipMode) {
+      el.dialogueText.textContent = text;
+      isTyping = false;
+      el.nextIndicator.style.visibility = "visible";
+      autoTimer = setTimeout(advanceDialogue, 110);
+      return;
+    }
+
+    isTyping = true;
+    el.dialogueText.textContent = "";
+    el.nextIndicator.style.visibility = "hidden";
+    let idx = 0;
+
+    typeTimer = setInterval(() => {
+      idx += 2;
+      if (idx >= text.length) {
+        el.dialogueText.textContent = text;
+        finishTyping();
+      } else {
+        el.dialogueText.textContent = text.slice(0, idx);
+        if (idx % 6 === 0) window.audio.sfxTick();
+      }
+    }, 16);
+  }
+
+  function finishTyping() {
+    clearInterval(typeTimer);
+    isTyping = false;
+    el.dialogueText.textContent = fullLineText;
+    el.nextIndicator.style.visibility = "visible";
+
+    if (autoMode) {
+      const delay = clamp(fullLineText.length * 34, 1500, 4800);
+      autoTimer = setTimeout(advanceDialogue, delay);
+    }
+  }
+
+  function advanceDialogue() {
+    window.audio.init();
+    if (!el.choiceOverlay.classList.contains("hidden")) return;
+    if (isTyping) {
+      finishTyping();
+      return;
+    }
+    state.lineIndex++;
+    saveSlot("autosave", true);
+    runCurrentStep();
+  }
+
+  function presentChoices(promptText, choices) {
+    skipMode = false;
+    document.getElementById("btn-skip").classList.remove("active");
+    el.choicePrompt.textContent = interpolateText(promptText);
+    el.choiceList.innerHTML = "";
+    el.choiceOverlay.classList.remove("hidden");
+    el.nextIndicator.style.visibility = "hidden";
+    activeChoiceButtons = [];
+
+    (choices || [])
+      .filter((ch) => !ch.condition || ch.condition(state))
+      .forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+
+        const leftWrap = document.createElement("span");
+        leftWrap.style.display = "flex";
+        leftWrap.style.alignItems = "center";
+
+        if (idx < 9) {
+          const numBadge = document.createElement("span");
+          numBadge.className = "choice-num-key";
+          numBadge.textContent = `${idx + 1}`;
+          leftWrap.appendChild(numBadge);
+        }
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = interpolateText(ch.label);
+        leftWrap.appendChild(labelSpan);
+        btn.appendChild(leftWrap);
+
+        if (ch.tag) {
+          const tagSpan = document.createElement("span");
+          tagSpan.className = "choice-tag";
+          tagSpan.textContent = interpolateText(ch.tag);
+          btn.appendChild(tagSpan);
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          window.audio.sfxChoice();
+          el.choiceOverlay.classList.add("hidden");
+          activeChoiceButtons = [];
+          if (ch.effects) applyEffects(ch.effects);
+          if (ch.onSelect) ch.onSelect(state);
+          const target = typeof ch.next === "function" ? ch.next(state) : ch.next;
+          if (target) {
+            jumpToScene(target);
+          } else {
+            state.lineIndex++;
+            runCurrentStep();
+          }
+        });
+
+        activeChoiceButtons.push(btn);
+        el.choiceList.appendChild(btn);
+      });
+  }
+
+  function jumpToScene(sceneId) {
+    state.sceneId = sceneId;
+    state.lineIndex = 0;
+    saveSlot("autosave", true);
+    runCurrentStep();
+  }
+
+  function triggerEnding(endingId) {
+    window.audio.sfxStamp();
+    addUnique("endings", endingId);
+
+    const baseMeta = window.ENDINGS_CATALOG[endingId] || {
+      title: "Classified Dossier Closed",
+      heroine: "Object-404",
+      summary: "Your four seasons in Object-404 enter secret legend."
+    };
+    const meta =
+      isUk() && window.ENDINGS_UK && window.ENDINGS_UK[endingId]
+        ? window.ENDINGS_UK[endingId]
+        : baseMeta;
+
+    el.endingKicker.textContent = `${tUI("endingUnlocked")} • ${meta.heroine.toUpperCase()}`;
+    el.endingTitle.textContent = meta.title;
+    el.endingDesc.textContent = meta.summary;
+    el.endingStats.textContent = `${isUk() ? "Позивний" : "Callsign"}: ${getCallsign()} | ${tUI("hudBimba")}: ${state.bimba}% ${state.phaseKeyInstalled ? "(🔑)" : ""} | ${isUk() ? "Квести" : "Quests"}: ${state.completedQuests.length} | CG: ${getList("cgs").length}/4 | ${isUk() ? "Страви" : "Items"}: ${getList("items").length}/4`;
+    el.endingModal.classList.remove("hidden");
+  }
+
+  // Automatic Season Checkpoints so players can replay any route easily!
+  window.saveSeasonCheckpoint = function (cpId, label) {
+    const payload = {
+      savedAt: new Date().toLocaleString(),
+      label,
+      state: JSON.parse(JSON.stringify(state)),
+      preview: fullLineText.slice(0, 72) + (fullLineText.length > 72 ? "…" : "")
+    };
+    localStorage.setItem(storagePrefix() + "save_" + cpId, JSON.stringify(payload));
+  };
+
+  function saveSlot(slotId, silent = false) {
+    const payload = {
+      savedAt: new Date().toLocaleString(),
+      state: JSON.parse(JSON.stringify(state)),
+      preview: fullLineText.slice(0, 78) + (fullLineText.length > 78 ? "…" : "")
+    };
+    localStorage.setItem(storagePrefix() + "save_" + slotId, JSON.stringify(payload));
+    refreshPortalProfile();
+    if (!silent) {
+      window.audio.sfxStamp();
+      showToast(`💾 ${isUk() ? "Збережено у слот" : "Saved to Slot"} ${slotId.toUpperCase()}`, "#2ed573");
+    }
+  }
+
+  function loadSlot(slotId) {
+    const raw = localStorage.getItem(storagePrefix() + "save_" + slotId);
+    if (!raw) return false;
+    try {
+      const parsed = JSON.parse(raw);
+      state = parsed.state;
+      el.titleScreen.classList.remove("active");
+      el.gameScreen.classList.add("active");
+      el.saveModal.classList.add("hidden");
+      el.endingModal.classList.add("hidden");
+      setBackground(state.bg || "lab");
+      setEventCG(state.cg || null);
+      setItemShowcase(state.item || null, true);
+      window.audio.playMood(state.music || "lab");
+      runCurrentStep();
+      showToast(`📂 ${isUk() ? "Завантажено" : "Loaded"} (${slotId.toUpperCase()})`, "#38d9f5");
+      return true;
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  }
+
+  function renderSaveModal() {
+    el.saveGrid.innerHTML = "";
+    const uk = isUk();
+    const slots = [
+      { id: "autosave", title: uk ? "⚡ АВТОЗБЕРЕЖЕННЯ" : "⚡ AUTO-ARCHIVE", manual: false },
+      { id: "1", title: uk ? "📁 АРХІВНИЙ СЛОТ №01" : "📁 DOSSIER SLOT #01", manual: true },
+      { id: "2", title: uk ? "📁 АРХІВНИЙ СЛОТ №02" : "📁 DOSSIER SLOT #02", manual: true },
+      { id: "3", title: uk ? "📁 АРХІВНИЙ СЛОТ №03" : "📁 DOSSIER SLOT #03", manual: true },
+      { id: "4", title: uk ? "📁 АРХІВНИЙ СЛОТ №04" : "📁 DOSSIER SLOT #04", manual: true },
+      { id: "5", title: uk ? "📁 АРХІВНИЙ СЛОТ №05" : "📁 DOSSIER SLOT #05", manual: true },
+      { id: "cp_winter", title: uk ? "❄️ ЕТАП: ЗИМА (СІЧЕНЬ)" : "❄️ CHECKPOINT: WINTER", manual: false },
+      { id: "cp_jan", title: uk ? "🐍 ЕТАП: РЕВІЗІЯ КРУТОВА" : "🐍 CHECKPOINT: JAN AUDIT", manual: false },
+      { id: "cp_summer", title: uk ? "🌻 ЕТАП: ЛІТНЯ РІЧКА" : "🌻 CHECKPOINT: SUMMER ARC", manual: false },
+      { id: "cp_kupala", title: uk ? "🔥 ЕТАП: ВИБІР НА КУПАЛА" : "🔥 CHECKPOINT: KUPALA FINALE", manual: false }
+    ];
+    const inGame = el.gameScreen.classList.contains("active");
+
+    slots.forEach((slot) => {
+      const raw = localStorage.getItem(storagePrefix() + "save_" + slot.id);
+      const data = raw ? JSON.parse(raw) : null;
+      const card = document.createElement("div");
+      card.className = "save-slot-card";
+      card.innerHTML = `
+        <div class="save-slot-title">${slot.title}</div>
+        <div class="save-slot-meta">${
+          data
+            ? `<strong>${data.state.chapter}</strong><br/>${data.savedAt}<br/><em>"${data.preview}"</em>`
+            : uk ? "Порожня тека (відкриється автоматично або збережіть вручну)" : "Empty Folder"
+        }</div>
+        <div class="save-slot-actions">
+          ${slot.manual ? `<button data-save="${slot.id}" ${!inGame ? "disabled" : ""}>${uk ? "Зберегти" : "Save"}</button>` : ""}
+          <button data-load="${slot.id}" ${!data ? "disabled" : ""}>${uk ? "Завантажити" : "Load"}</button>
+        </div>
+      `;
+      el.saveGrid.appendChild(card);
+    });
+
+    el.saveGrid.querySelectorAll("[data-save]").forEach((b) =>
+      b.addEventListener("click", () => {
+        saveSlot(b.dataset.save);
+        renderSaveModal();
+      })
+    );
+    el.saveGrid.querySelectorAll("[data-load]").forEach((b) =>
+      b.addEventListener("click", () => loadSlot(b.dataset.load))
+    );
+  }
+
+  function renderGalleryModal() {
+    addUniqueSafeCover();
+    const uk = isUk();
+    const cgsSeen = getList("cgs");
+    const itemsSeen = getList("items");
+
+    let html = `<h3 style="color:#ffd166;font-family:var(--font-mono);font-size:0.9rem;">🖼️ ${
+      uk ? "АРТИ ПОДІЙ ТА КЛЮЧОВИЙ АРТ (НАТИСНІТЬ ДЛЯ ЗБІЛЬШЕННЯ)" : "EVENT CGs & KEY ART (CLICK ANY IMAGE TO ENLARGE)"
+    }</h3><div class="gallery-grid">`;
+    for (const id of Object.keys(window.CG_CATALOG)) {
+      const cg = getCgMeta(id);
+      const unlocked = cgsSeen.includes(id) || id === "cover_art";
+      html += `
+        <div class="gallery-tile" data-zoom="${cg.img}">
+          <img src="${cg.img}" alt="${cg.title}" />
+          <div style="font-weight:700;color:var(--gold-light);font-size:0.9rem;">${cg.title}</div>
+          <div style="font-size:0.75rem;color:#82ccdd;margin:2px 0 4px;">${
+            unlocked ? (uk ? "✓ Відкрито у сюжеті" : "✓ Witnessed in Story") : uk ? "Перегляд доступний" : "Preview Available"
+          }</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">${cg.desc}</div>
+        </div>
+      `;
+    }
+
+    html += `</div><h3 style="color:#f4c095;font-family:var(--font-mono);font-size:0.9rem;margin-top:18px;">🥟 ${
+      uk ? "НАЇДКИ ТА РЕЛІКВІЇ ШАРАШКИ" : "SHARASHKA DELICACIES & CONTRABAND RELICS"
+    }</h3><div class="gallery-grid">`;
+    for (const id of Object.keys(window.ITEMS_CATALOG)) {
+      const item = getItemMeta(id);
+      const unlocked = itemsSeen.includes(id);
+      html += `
+        <div class="gallery-tile" data-zoom="${item.img}">
+          <img src="${item.img}" alt="${item.title}" style="height:180px;" />
+          <div style="font-weight:700;color:var(--gold-light);font-size:0.9rem;">${item.title}</div>
+          <div style="font-size:0.75rem;color:#2ed573;margin:2px 0 4px;">${
+            unlocked ? (uk ? "✓ Здобуто у кампанії" : "✓ Collected in Campaign") : uk ? "Перегляд артефакту" : "Artifact Preview"
+          }</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">${item.desc}</div>
+        </div>
+      `;
+    }
+    html += `</div>`;
+    el.galleryContent.innerHTML = html;
+
+    el.galleryContent.querySelectorAll("[data-zoom]").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        el.lightboxImg.src = tile.dataset.zoom;
+        el.lightboxModal.classList.remove("hidden");
+      });
+    });
+  }
+
+  function renderHistoryModal() {
+    el.historyContent.innerHTML = historyLog.length
+      ? ""
+      : `<p style='color:#b5aa99'>${isUk() ? "Записів прослуховування ще немає." : "No wiretap lines recorded yet."}</p>`;
+    historyLog.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "history-entry";
+      div.innerHTML = `<div class="history-speaker">${item.speaker}</div><div class="history-line">${item.text}</div>`;
+      el.historyContent.appendChild(div);
+    });
+    setTimeout(() => {
+      el.historyContent.scrollTop = el.historyContent.scrollHeight;
+    }, 20);
+  }
+
+  function renderCodexModal() {
+    const uk = isUk();
+    const unlockedNotes = getList("notes");
+    const unlockedEnds = getList("endings");
+
+    let html = `<h3 style="color:#82ccdd;font-family:var(--font-mono);font-size:0.9rem;">📖 ${
+      uk
+        ? `САМВИДАВ-ЕНЦИКЛОПЕДІЯ (${unlockedNotes.length}/${Object.keys(window.HISTORICAL_NOTES).length} ЗНАЙДЕНО У СЮЖЕТІ — УСІ ДОСТУПНІ)`
+        : `SAMIZDAT HISTORICAL ENCYCLOPEDIA (${unlockedNotes.length}/${Object.keys(window.HISTORICAL_NOTES).length} ENCOUNTERED — ALL READABLE)`
+    }</h3><div class="codex-grid">`;
+
+    for (const [id, baseNote] of Object.entries(window.HISTORICAL_NOTES)) {
+      const note = uk && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[id]
+        ? window.HISTORICAL_NOTES_UK[id]
+        : baseNote;
+      const seen = unlockedNotes.includes(id);
+      html += `
+        <div class="codex-card" style="border-color:${seen ? "rgba(130,204,221,0.65)" : "rgba(216,178,110,0.25)"}">
+          <div style="font-size:1.55rem;padding:2px 4px;">${seen ? "📕" : "📜"}</div>
+          <div>
+            <h3>${note.title}</h3>
+            <div class="codex-archetype">${note.category} ${
+        seen ? (uk ? "• Відкрито у грі" : "• Encountered in Story") : uk ? "• Історична довідка" : "• Historical Reference"
+      }</div>
+            <div class="codex-bio">${note.summary}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `</div><h3 style="color:#f3dca8;font-family:var(--font-mono);font-size:0.9rem;margin-top:16px;">👥 ${
+      uk ? "ОСОБОВІ СПРАВИ ОБ'ЄКТА-404 ТА ЗАРІЧНОГО-404" : "OBJECT-404 & ZARECHNY-404 PERSONNEL"
+    }</h3><div class="codex-grid">`;
+
+    Object.keys(window.CHARACTERS).forEach((id) => {
+      const c = getCharMeta(id);
+      html += `
+        <div class="codex-card">
+          <img src="${c.img}" alt="${c.name}" />
+          <div>
+            <h3>${c.name}</h3>
+            <div class="codex-archetype">${c.archetype} • ${c.title}</div>
+            <div class="codex-bio">${c.bio}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div><h3 style="color:#f3dca8;font-family:var(--font-mono);font-size:0.9rem;margin-top:16px;">🎖️ ${
+      uk ? `АРХІВ КІНЦІВОК (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length} ВІДКРИТО)` : `ENDINGS ARCHIVE (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length} UNLOCKED)`
+    }</h3><div class="codex-grid">`;
+
+    for (const [id, baseInfo] of Object.entries(window.ENDINGS_CATALOG)) {
+      const info = uk && window.ENDINGS_UK && window.ENDINGS_UK[id] ? window.ENDINGS_UK[id] : baseInfo;
+      const isOpen = unlockedEnds.includes(id);
+      html += `
+        <div class="codex-card" style="opacity:${isOpen ? 1 : 0.55}">
+          <div style="font-size:1.8rem;display:flex;align-items:center;padding:0 6px;">${isOpen ? "🎖️" : "🔒"}</div>
+          <div>
+            <h3>${isOpen ? info.title : uk ? "ЗАСЕКРЕЧЕНА КІНЦІВКА" : "REDACTED ENDING"}</h3>
+            <div class="codex-archetype">${uk ? "Маршрут" : "Route"}: ${info.heroine}</div>
+            <div class="codex-bio">${
+              isOpen ? info.summary : uk ? "Пройдіть цей маршрут у грі, щоб розсекретити архів." : "Complete this route in Object-404 to declassify."
+            }</div>
+          </div>
+        </div>
+      `;
+    }
+    html += `</div>`;
+    el.codexContent.innerHTML = html;
+  }
+
+  function refreshPortalProfile() {
+    const cs = getCallsign();
+    if (el.callsignInput && document.activeElement !== el.callsignInput) el.callsignInput.value = cs;
+    if (el.clearanceText) el.clearanceText.textContent = `${tUI("clearanceLogged")}: ${cs}`;
+    addUniqueSafeCover();
+    const hasAuto = !!localStorage.getItem(storagePrefix() + "save_autosave");
+    document.getElementById("btn-continue").disabled = !hasAuto;
+
+    if (el.statCgs) el.statCgs.textContent = `${getList("cgs").length}/${Object.keys(window.CG_CATALOG).length}`;
+    if (el.statItems) el.statItems.textContent = `${getList("items").length}/${Object.keys(window.ITEMS_CATALOG).length}`;
+    if (el.statNotes) el.statNotes.textContent = `${getList("notes").length}/${Object.keys(window.HISTORICAL_NOTES).length}`;
+    if (el.statEnds) el.statEnds.textContent = `${getList("endings").length}/${Object.keys(window.ENDINGS_CATALOG).length}`;
+  }
+
+  function addUniqueSafeCover() {
+    const arr = getList("cgs");
+    if (!arr.includes("cover_art")) {
+      arr.push("cover_art");
+      localStorage.setItem(storagePrefix() + "cgs", JSON.stringify(arr));
+    }
+  }
+
+  function startNewGame() {
+    window.audio.init();
+    window.audio.sfxStamp();
+    state = defaultState();
+    historyLog = [];
+    el.titleScreen.classList.remove("active");
+    el.gameScreen.classList.add("active");
+    setBackground("lab");
+    setEventCG(null);
+    setItemShowcase(null);
+    runCurrentStep();
+  }
+
+  // Event Listeners
+  el.btnLangUk.addEventListener("click", () => setLanguage("uk"));
+  el.btnLangEn.addEventListener("click", () => setLanguage("en"));
+  el.btnLangHud.addEventListener("click", () => setLanguage(isUk() ? "en" : "uk"));
+
+  document.getElementById("btn-close-item").addEventListener("click", (e) => {
+    e.stopPropagation();
+    el.itemShowcase.classList.add("hidden");
+  });
+
+  el.itemImg.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (el.itemImg.src) {
+      el.lightboxImg.src = el.itemImg.src;
+      el.lightboxModal.classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("btn-stamp-login").addEventListener("click", () => {
+    window.audio.init();
+    window.audio.sfxStamp();
+    const val = (el.callsignInput.value || "").trim() || "Bolbochan_0404";
+    localStorage.setItem(CALLSIGN_KEY, val);
+    el.clearancePill.textContent = isUk() ? "ШТАМП ✓" : "STAMPED ✓";
+    el.clearancePill.style.transform = "scale(1.18) rotate(-6deg)";
+    setTimeout(() => {
+      el.clearancePill.style.transform = "rotate(-4deg)";
+    }, 240);
+    refreshPortalProfile();
+  });
+
+  document.getElementById("btn-new-game").addEventListener("click", startNewGame);
+  document.getElementById("btn-continue").addEventListener("click", () => loadSlot("autosave"));
+  document.getElementById("btn-open-load").addEventListener("click", () => {
+    renderSaveModal();
+    el.saveModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-open-gallery").addEventListener("click", () => {
+    renderGalleryModal();
+    el.galleryModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-gallery-hud").addEventListener("click", () => {
+    renderGalleryModal();
+    el.galleryModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-open-codex").addEventListener("click", () => {
+    renderCodexModal();
+    el.codexModal.classList.remove("hidden");
+  });
+
+  el.dialogueBox.addEventListener("click", advanceDialogue);
+
+  // Allow clicking anywhere on the open stage/CG area (outside HUD/drawers/choices) to advance dialogue smoothly
+  el.gameScreen.addEventListener("click", (e) => {
+    if (
+      e.target.closest("#hud-bar") ||
+      e.target.closest("#affection-drawer") ||
+      e.target.closest("#item-showcase") ||
+      e.target.closest("#choice-overlay") ||
+      e.target.closest("#dialogue-box") ||
+      e.target.closest("#protag-box")
+    ) {
+      return;
+    }
+    advanceDialogue();
+  });
+
+  document.getElementById("btn-hearts").addEventListener("click", () => {
+    updateHUD();
+    el.affDrawer.classList.toggle("hidden");
+  });
+
+  document.getElementById("btn-notes").addEventListener("click", () => {
+    renderCodexModal();
+    el.codexModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-history").addEventListener("click", () => {
+    renderHistoryModal();
+    el.historyModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-save-menu").addEventListener("click", () => {
+    renderSaveModal();
+    el.saveModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-auto").addEventListener("click", (e) => {
+    autoMode = !autoMode;
+    e.currentTarget.classList.toggle("active", autoMode);
+    if (autoMode && !isTyping) advanceDialogue();
+  });
+
+  document.getElementById("btn-skip").addEventListener("click", (e) => {
+    skipMode = !skipMode;
+    e.currentTarget.classList.toggle("active", skipMode);
+    if (skipMode) advanceDialogue();
+  });
+
+  document.getElementById("btn-audio").addEventListener("click", (e) => {
+    const on = window.audio.toggle();
+    e.currentTarget.textContent = on ? tUI("hudAudioOn") : tUI("hudAudioOff");
+  });
+
+  document.getElementById("btn-title").addEventListener("click", () => {
+    window.audio.stopMusic();
+    setEventCG(null);
+    setItemShowcase(null, true);
+    el.gameScreen.classList.remove("active");
+    el.titleScreen.classList.add("active");
+    refreshPortalProfile();
+  });
+
+  document.getElementById("btn-ending-load").addEventListener("click", () => {
+    el.endingModal.classList.add("hidden");
+    renderSaveModal();
+    el.saveModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-ending-title").addEventListener("click", () => {
+    setEventCG(null);
+    setItemShowcase(null, true);
+    el.endingModal.classList.add("hidden");
+    el.gameScreen.classList.remove("active");
+    el.titleScreen.classList.add("active");
+    refreshPortalProfile();
+  });
+
+  document.querySelectorAll(".close-modal-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.close).classList.add("hidden");
+    });
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (document.activeElement === el.callsignInput) return;
+
+    if (e.key.toLowerCase() === "l" || e.key.toLowerCase() === "д") {
+      setLanguage(isUk() ? "en" : "uk");
+      return;
+    }
+
+    const anyModalOpen =
+      !el.saveModal.classList.contains("hidden") ||
+      !el.galleryModal.classList.contains("hidden") ||
+      !el.lightboxModal.classList.contains("hidden") ||
+      !el.historyModal.classList.contains("hidden") ||
+      !el.codexModal.classList.contains("hidden") ||
+      !el.endingModal.classList.contains("hidden");
+    if (anyModalOpen) {
+      if (e.key === "Escape") {
+        el.saveModal.classList.add("hidden");
+        el.galleryModal.classList.add("hidden");
+        el.lightboxModal.classList.add("hidden");
+        el.historyModal.classList.add("hidden");
+        el.codexModal.classList.add("hidden");
+      }
+      return;
+    }
+    if (!el.gameScreen.classList.contains("active")) return;
+
+    // Number keys 1..9 select active choices!
+    if (!el.choiceOverlay.classList.contains("hidden") && e.key >= "1" && e.key <= "9") {
+      const idx = parseInt(e.key, 10) - 1;
+      if (activeChoiceButtons[idx]) {
+        e.preventDefault();
+        activeChoiceButtons[idx].click();
+      }
+      return;
+    }
+
+    if (e.key === " " || e.key === "Enter") {
+      if (el.choiceOverlay.classList.contains("hidden")) {
+        e.preventDefault();
+        advanceDialogue();
+      }
+    } else if (e.key.toLowerCase() === "h" || e.key.toLowerCase() === "р") {
+      renderHistoryModal();
+      el.historyModal.classList.remove("hidden");
+    } else if (e.key.toLowerCase() === "g" || e.key.toLowerCase() === "п") {
+      renderGalleryModal();
+      el.galleryModal.classList.remove("hidden");
+    } else if (e.key.toLowerCase() === "s" || e.key.toLowerCase() === "і") {
+      saveSlot("1");
+    }
+  });
+
+  el.bgA.style.backgroundImage = "url('assets/bg/lab.jpg')";
+  el.bgA.classList.add("visible");
+  applyLanguageUI();
+})();

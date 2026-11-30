@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBJECT-404 3D • Моя ядерна Бімба не може бути такою милою!</title>
+  <link rel="stylesheet" href="css/style_3d.css" />
+</head>
+<body>
+  <!-- Fullscreen WebGL 3D World Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+  <div id="flash-overlay"></div>
+  <div id="toast-container"></div>
+
+  <!-- Live 3D Orbiting Login Portal -->
+  <section id="title-screen">
+    <div class="portal-topbar">
+      <div class="stamp-badge" id="ui-stamp-top">ЦІЛКОМ ТАЄМНО • ПОВНЕ 3D-ВИДАННЯ (4 СЕЗОНИ)</div>
+      <div class="lang-switch-group">
+        <button class="lang-btn active" id="btn-lang-uk" type="button">🇺🇦 УКРАЇНСЬКА</button>
+        <button class="lang-btn" id="btn-lang-en" type="button">🇬🇧 ENGLISH</button>
+      </div>
+    </div>
+
+    <div class="portal-grid">
+      <div class="portal-hero-card">
+        <span class="edition-3d-pill" id="ui-3d-pill">🧊 3D FIRST / THIRD-PERSON EDITION • WEBGL</span>
+        <div class="portal-code">ОБ'ЄКТ-404 / OBJECT-404 • ST. NICHOLAS MONASTERY</div>
+        <h1 class="portal-title" id="ui-portal-title">Моя ядерна <em>Бімба</em> не може бути такою милою!</h1>
+        <p class="portal-tagline" id="ui-portal-tagline">
+          Вільно гуляйте у 3D залою «Бімби-1», кабінетом НКВС, кухнею, катакомбами 1775 року, кедровою банею, містом Зарічний-404 із трамваєм і кінотеатром та стрибайте через Купальську ватру!
+        </p>
+        <img src="assets/cg/cover_art.jpg" alt="Object-404 Cover Art" class="keyart-preview" />
+        <div class="portal-badges">
+          <span class="p-badge" id="ui-badge-zones">🏛️ 6 3D-локацій для прогулянок</span>
+          <span class="p-badge" id="ui-badge-scenes">☢️ 428 сцен і 6 рутів</span>
+          <span class="p-badge" id="ui-badge-kupala">🔥 Стрибок через 3D-ватру Купала</span>
+        </div>
+      </div>
+
+      <div class="portal-login-card">
+        <div style="font-size:11.5px;color:#38d9f5;font-family:monospace;margin-bottom:6px;" id="ui-terminal-bar">
+          4-Й СПЕЦВІДДІЛ НКВС • 3D-ТЕРМІНАЛ №0404-УРАЛ
+        </div>
+        <label for="reader-callsign-input" style="font-size:12.5px;color:#ded8cc;" id="ui-callsign-label">
+          Позивний особової справи (окремі збереження):
+        </label>
+        <div class="callsign-row">
+          <input id="reader-callsign-input" type="text" value="Bolbochan_3D" maxlength="24" />
+          <button class="lang-btn" id="btn-stamp-login" type="button">🔏 Штамп</button>
+        </div>
+
+        <div class="portal-stats-mini">
+          <div>CG<strong id="stat-cgs">0/5</strong></div>
+          <div>Реліквії<strong id="stat-items">0/4</strong></div>
+          <div>Кодекс<strong id="stat-notes">0/16</strong></div>
+          <div>Фінали<strong id="stat-ends">0/7</strong></div>
+        </div>
+
+        <div class="portal-actions">
+          <button class="btn-primary" id="btn-new-game" type="button">☢️ Увійти на Об'єкт-404 у 3D (Нова гра)</button>
+          <button class="btn-secondary" id="btn-free-roam" type="button">🚶 Швидкий 3D- старт (Одразу в залу «Бімби-1»)</button>
+          <button class="btn-secondary" id="btn-continue" type="button">📂 Продовжити активну 3D-справу</button>
+          <div class="portal-row-2">
+            <button class="btn-secondary" id="btn-open-gallery" type="button">🖼️ Галерея артів</button>
+            <button class="btn-secondary" id="btn-open-load" type="button">🗄️ Збереження</button>
+          </div>
+          <button class="btn-secondary" id="btn-open-codex" type="button">📖 Самвидав-енциклопедія та досьє</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal-footer" id="ui-title-footer">
+      Керування 3D: WASD/Стрілки — Рух • Миша/Q,E — Камера • Пробіл — Стрибок • E/Клік — Дія • V — 1-ша/3-тя особа • F — Ліхтар • M — Карта
+    </div>
+  </section>
+
+  <!-- Live 3D Exploration HUD -->
+  <section id="hud-3d" class="hidden">
+    <header class="hud-topbar">
+      <div class="hud-zone-block">
+        <span id="hud-chapter">ЖОВТЕНЬ 1943 • ТИЖДЕНЬ 1/28</span>
+        <span id="hud-location">Монастирська зала ізотопів «Бімба-1»</span>
+      </div>
+
+      <div class="hud-meters">
+        <div class="meter-pill" title="Bimba-1 Readiness">
+          <span>☢️</span>
+          <div class="mini-bar"><div class="mini-bar-fill cyan" id="bar-bimba" style="width:25%"></div></div>
+          <span id="val-bimba">25%</span>
+        </div>
+        <div class="meter-pill" title="NKVD Suspicion">
+          <span>👁️</span>
+          <div class="mini-bar"><div class="mini-bar-fill red" id="bar-suspicion" style="width:15%"></div></div>
+          <span id="val-suspicion">15%</span>
+        </div>
+        <div class="meter-pill">🎟️ <span id="val-rubles">24</span></div>
+        <div class="meter-pill">📕 <span id="val-samizdat">1</span></div>
+        <div class="meter-pill">🎖️ <span id="val-battalion">20</span></div>
+      </div>
+
+      <div class="hud-buttons">
+        <button class="hud-btn" id="btn-camera-view" type="button" title="Toggle 1st / 3rd Person (V)">🎥 3P Болбочан [V]</button>
+        <button class="hud-btn" id="btn-lantern" type="button" title="Toggle Oil Lantern (F)">🔦 Ліхтар [F]</button>
+        <button class="hud-btn" id="btn-map" type="button" title="3D Zone Map & Calendar (M)">🗺️ Карта [M]</button>
+        <button class="hud-btn" id="btn-hearts" type="button">💗 Серця</button>
+        <button class="hud-btn" id="btn-gallery-hud" type="button">🖼️ Арти</button>
+        <button class="hud-btn" id="btn-notes" type="button">📖 Кодекс</button>
+        <button class="hud-btn" id="btn-save-menu" type="button">💾 Архів</button>
+        <button class="hud-btn" id="btn-audio" type="button">🔊 Звук</button>
+        <button class="hud-btn" id="btn-lang-hud" type="button">🇺🇦 УКР</button>
+      </div>
+    </header>
+
+    <!-- Physical 3D Quests & Companion Card -->
+    <aside id="quest-tracker">
+      <div class="qt-header">
+        <span id="qt-title">🧭 3D-ЗАВДАННЯ ТА СУПУТНИЦЯ</span>
+      </div>
+      <div class="qt-companion" id="qt-companion-box">🚶 Без супутниці (запросіть героїню [E])</div>
+      <ul class="qt-list" id="qt-list"></ul>
+      <div class="qt-actions">
+        <button class="qt-btn" id="btn-next-milestone" type="button">📅 Наступна подія</button>
+        <button class="qt-btn" id="btn-open-map-2" type="button">🗺️ Телепорт</button>
+      </div>
+    </aside>
+
+    <!-- Romance & Loyalty Drawer -->
+    <aside id="affection-drawer" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#ffd166;font-size:13px;" id="ui-drawer-title">ДОСЬЄ СИМПАТІЙ ТА ВІРНОСТІ</strong>
+        <button class="hud-btn" id="btn-close-hearts" type="button">✕</button>
+      </div>
+      <p style="font-size:11.5px;color:#b8b0a2;margin-bottom:8px;" id="ui-drawer-hint">
+        Наберіть 45💗 до січневої ревізії, щоб героїні захистили пульти «Бімби-1» від саботажу Крутова!
+      </p>
+      <div id="affection-list"></div>
+    </aside>
+
+    <div id="crosshair"></div>
+    <button id="interact-prompt" class="hidden" type="button">[E] Взаємодіяти</button>
+
+    <div id="controls-hint-bar">
+      WASD / Стрілки: Рух • Клік+Тягни мишею або Q/E: Огляд • Space: Стрибок • E: Дія / Розмова • V: Камера • M: Карта
+    </div>
+
+    <div id="touch-pad">
+      <button class="tpad-btn" id="tbtn-jump" type="button">⤴ Стрибок [Space]</button>
+      <button class="tpad-btn" id="tbtn-act" type="button">✋ Дія [E]</button>
+    </div>
+  </section>
+
+  <!-- VN Story, Portrait, CG & Choice Overlay (Layered cleanly over live 3D camera!) -->
+  <section id="vn-overlay" class="hidden">
+    <div id="cg-layer" class="hidden"></div>
+
+    <div id="stage-characters">
+      <div class="char-slot hidden" id="slot-left">
+        <span class="char-emote"></span>
+        <img class="char-img" src="" alt="" />
+        <div class="char-caption"></div>
+      </div>
+      <div class="char-slot hidden" id="slot-center">
+        <span class="char-emote"></span>
+        <img class="char-img" src="" alt="" />
+        <div class="char-caption"></div>
+      </div>
+      <div class="char-slot hidden" id="slot-right">
+        <span class="char-emote"></span>
+        <img class="char-img" src="" alt="" />
+        <div class="char-caption"></div>
+      </div>
+    </div>
+
+    <div id="item-showcase" class="hidden">
+      <img id="item-showcase-img" src="" alt="" />
+      <div id="item-showcase-title"></div>
+      <div id="item-showcase-desc"></div>
+    </div>
+
+    <div id="choice-overlay" class="hidden">
+      <div class="choice-card">
+        <div id="choice-prompt">Оберіть дію Болбочана</div>
+        <div id="choice-list"></div>
+      </div>
+    </div>
+
+    <div id="vn-dialogue-wrap">
+      <div class="protag-card">
+        <img src="assets/chars/bolbochan.jpg" alt="Dr. Petro Bolbochan" />
+        <div class="protag-name" id="ui-protag-name">БОЛБОЧАН</div>
+        <div id="protag-mood">Стоїчні вуса</div>
+      </div>
+
+      <div id="dialogue-box">
+        <div class="vn-top-row">
+          <div id="speaker-banner">
+            <span id="speaker-name">Д-р Петро Болбочан</span>
+            <span id="speaker-title"></span>
+          </div>
+          <div class="vn-mini-controls">
+            <button class="hud-btn" id="btn-vn-history" type="button">📜 Лог</button>
+            <button class="hud-btn" id="btn-vn-skip-scene" type="button">🚶 У 3D-світ</button>
+          </div>
+        </div>
+        <div id="dialogue-text"></div>
+        <div id="next-indicator">▼ Пробіл / Клік — далі</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Zone Quick-Travel & Seasonal Milestone Modal (M) -->
+  <div id="map-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="map-modal-title">🗺️ КАРТА 3D-ЛОКАЦІЙ ТА СЕЗОННИХ ПОДІЙ ОБ'ЄКТА-404</h2>
+        <button class="hud-btn" data-close="map-modal" type="button">✕ Закрити</button>
+      </div>
+      <div class="zone-map-grid" id="zone-map-grid"></div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:14px;">
+        <h3 style="color:#ffd166;font-size:15px;margin-bottom:10px;" id="milestone-sec-title">
+          📅 Ключові сюжетні події та свята (4 сезони: Жовтень 1943 — Липень 1944)
+        </h3>
+        <div class="zone-map-grid" id="milestone-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / Load & Season Checkpoints Modal -->
+  <div id="save-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="save-modal-title">🗄️ АРХІВИ НКВС ТА СЕЗОННІ КОНТРОЛЬНІ ТОЧКИ (3D)</h2>
+        <button class="hud-btn" data-close="save-modal" type="button">✕</button>
+      </div>
+      <div class="save-grid" id="save-slots-grid"></div>
+    </div>
+  </div>
+
+  <!-- Art & Relics Gallery Modal -->
+  <div id="gallery-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="gallery-modal-title">🖼️ ГАЛЕРЕЯ ПОДІЙ, КЛЮЧОВОГО АРТУ ТА НАЇДКІВ</h2>
+        <button class="hud-btn" data-close="gallery-modal" type="button">✕</button>
+      </div>
+      <div class="gallery-grid" id="gallery-content"></div>
+    </div>
+  </div>
+
+  <!-- Samizdat Historical Codex Modal -->
+  <div id="codex-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="codex-modal-title">📖 САМВИДАВ-ЕНЦИКЛОПЕДІЯ, ПЕРСОНАЖІ ТА КІНЦІВКИ</h2>
+        <button class="hud-btn" data-close="codex-modal" type="button">✕</button>
+      </div>
+      <div id="codex-content" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- Dialogue Transcript Modal -->
+  <div id="history-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="history-modal-title">📜 СТЕНОГРАМА РОЗМОВ</h2>
+        <button class="hud-btn" data-close="history-modal" type="button">✕</button>
+      </div>
+      <div id="history-content" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Ending Modal -->
+  <div id="ending-modal" class="modal-backdrop hidden">
+    <div class="modal-panel" style="text-align:center;max-width:680px;">
+      <div class="stamp-badge" style="display:inline-block;margin-bottom:10px;" id="ending-stamp">ЧОТИРИСЕЗОННУ 3D-СПРАВУ ЗАКРИТО</div>
+      <div style="color:#38d9f5;font-weight:800;margin-bottom:6px;" id="ending-kicker">КІНЦІВКУ ВІДКРИТО</div>
+      <h2 style="font-size:28px;color:#ffd166;margin-bottom:12px;" id="ending-title"></h2>
+      <p style="font-size:15.5px;line-height:1.6;color:#ebe5d8;margin-bottom:18px;" id="ending-desc"></p>
+      <div id="ending-stats-summary" style="margin-bottom:18px;color:#90e0ef;font-weight:700;"></div>
+      <div class="portal-row-2">
+        <button class="btn-secondary" id="btn-ending-roam" type="button">🚶 Продовжити вільну 3D-прогулянку</button>
+        <button class="btn-primary" id="btn-ending-title" type="button">🏠 До порталу входу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox-modal" class="modal-backdrop hidden">
+    <img id="lightbox-img" src="" alt="Artwork" />
+  </div>
+
+  <!-- Bundled Offline Three.js r160 -->
+  <script src="lib/three.min.js"></script>
+
+  <!-- Audio, Historical Notes, Cast, Bilingual Dictionaries & All 428 Story Scenes -->
+  <script src="js/audio.js"></script>
+  <script src="js/history_notes.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/i18n_ui.js"></script>
+  <script>window.STORY_SCENES = {}; window.STORY_UK = {};</script>
+  <script src="js/story_main_events.js"></script>
+  <script src="js/story_heroines_a.js"></script>
+  <script src="js/story_heroines_b.js"></script>
+  <script src="js/story_quests.js"></script>
+  <script src="js/story_catacombs_banya.js"></script>
+  <script src="js/story_dates.js"></script>
+  <script src="js/story_summer_festivals.js"></script>
+  <script src="js/uk_main_events.js"></script>
+  <script src="js/uk_heroines_a1.js"></script>
+  <script src="js/uk_heroines_a2.js"></script>
+  <script src="js/uk_heroines_b.js"></script>
+  <script src="js/uk_quests_cb.js"></script>
+  <script src="js/uk_dates.js"></script>
+  <script src="js/uk_summer_festivals.js"></script>
+
+  <!-- 3D Procedural Models, 6 Walkable Zones & Core 3D + VN Game Engine -->
+  <script src="js/textures_models_3d.js"></script>
+  <script src="js/world_zones_3d.js"></script>
+  <script src="js/game_3d.js"></script>
+</body>
+</html>
