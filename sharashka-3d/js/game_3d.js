@@ -1954,10 +1954,23 @@
   document.getElementById("btn-close-hearts").addEventListener("click", () => {
     el.affDrawer.classList.add("hidden");
   });
+  document.getElementById("btn-next-track").addEventListener("click", () => {
+    if (!window.audio) return;
+    window.audio.cycleNextTrack();
+    document.getElementById("btn-audio").textContent = tUI("hudAudioOn");
+    showToast(`🎵 ${window.audio.getCurrentTrackTitle(window.LANG)}`, "#38d9f5");
+  });
   document.getElementById("btn-audio").addEventListener("click", () => {
     if (!window.audio) return;
     const on = window.audio.toggle();
     document.getElementById("btn-audio").textContent = on ? tUI("hudAudioOn") : tUI("hudAudioOff");
+    if (on) showToast(`🎵 ${window.audio.getCurrentTrackTitle(window.LANG)}`, "#38d9f5");
+  });
+  el.titleScreen.addEventListener("click", (e) => {
+    if (e.target.closest("#btn-new-game") || e.target.closest("#btn-free-roam") || e.target.closest("#btn-continue")) return;
+    if (window.audio && window.audio.enabled && !window.audio.schedulerTimer && state.mode === "portal") {
+      window.audio.playMood("summer");
+    }
   });
 
   el.interactPrompt.addEventListener("click", () => {

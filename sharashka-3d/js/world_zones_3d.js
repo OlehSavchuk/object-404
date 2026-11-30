@@ -69,7 +69,7 @@
       id: "river",
       nameEn: "Chusovaya Summer River & Ivana Kupala Bank",
       nameUk: "Літня річка Чусова та Купальська ватра",
-      music: "tender",
+      music: "summer",
       sky: 0x6ab7e8,
       fogColor: 0x89c8ee,
       fogDensity: 0.011,

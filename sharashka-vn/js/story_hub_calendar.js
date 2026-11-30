@@ -40,6 +40,7 @@
       lines: (st) => [
         {
           bg: st.week >= 21 ? "river" : "lab",
+          music: st.week >= 21 ? "summer" : "lab",
           protagMood: isUk()
             ? st.week >= 21 ? "Літній бриз і вуса" : "Ранковий чай і вуса"
             : st.week >= 21 ? "Summer Breeze & Mustache" : "Morning Mustache & Tea",
@@ -395,7 +396,7 @@
 
     revisit_river: {
       bg: "river",
-      music: "jazz",
+      music: "summer",
       lines: (st) => {
         const pid = st.selectedDatePartner;
         const p = isUk() ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
@@ -585,7 +586,7 @@
 
     milestone_spring_summer_done: {
       bg: "river",
-      music: "jazz",
+      music: "summer",
       lines: () => [
         {
           protagMood: isUk() ? "Літній стратег" : "Summer Strategist",

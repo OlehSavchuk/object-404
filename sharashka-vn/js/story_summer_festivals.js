@@ -709,7 +709,7 @@ Object.assign(window.STORY_SCENES, {
   // --- VALERIA × SUMMER RIVER ---
   date_valeria_river: {
     bg: "river",
-    music: "jazz",
+    music: "summer",
     clearStage: true,
     lines: [
       {
@@ -903,7 +903,7 @@ Object.assign(window.STORY_SCENES, {
   // --- SOFIYA × SUMMER RIVER ---
   date_sofiya_river: {
     bg: "river",
-    music: "jazz",
+    music: "summer",
     clearStage: true,
     lines: [
       {
@@ -1087,7 +1087,7 @@ Object.assign(window.STORY_SCENES, {
   // --- DARYA × SUMMER RIVER ---
   date_darya_river: {
     bg: "river",
-    music: "comedy",
+    music: "summer",
     clearStage: true,
     lines: [
       {
@@ -1276,7 +1276,7 @@ Object.assign(window.STORY_SCENES, {
   // --- MARTA × SUMMER RIVER ---
   date_marta_river: {
     bg: "river",
-    music: "comedy",
+    music: "summer",
     clearStage: true,
     lines: [
       {
@@ -1463,7 +1463,7 @@ Object.assign(window.STORY_SCENES, {
   // --- KLAVA × SUMMER RIVER ---
   date_klava_river: {
     bg: "river",
-    music: "jazz",
+    music: "summer",
     clearStage: true,
     lines: [
       {

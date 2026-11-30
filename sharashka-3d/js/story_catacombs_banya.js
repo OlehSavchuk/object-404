@@ -21,7 +21,7 @@ Object.assign(window.STORY_SCENES, {
   // =========================================================================
   catacombs_ep_1: {
     bg: "catacombs",
-    music: "lab",
+    music: "mystery",
     clearStage: true,
     note: "bolbochan_history",
     lines: [
@@ -541,7 +541,7 @@ Object.assign(window.STORY_SCENES, {
   // =========================================================================
   catacombs_ep_3: {
     bg: "catacombs",
-    music: "lab",
+    music: "mystery",
     clearStage: true,
     note: "roentgenizdat",
     lines: [

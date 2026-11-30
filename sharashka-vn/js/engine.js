@@ -1274,13 +1274,28 @@
     if (skipMode) advanceDialogue();
   });
 
+  document.getElementById("btn-next-track").addEventListener("click", () => {
+    window.audio.cycleNextTrack();
+    document.getElementById("btn-audio").textContent = tUI("hudAudioOn");
+    showToast(`🎵 ${window.audio.getCurrentTrackTitle(window.LANG)}`, "#38d9f5");
+  });
+
   document.getElementById("btn-audio").addEventListener("click", (e) => {
     const on = window.audio.toggle();
     e.currentTarget.textContent = on ? tUI("hudAudioOn") : tUI("hudAudioOff");
+    if (on) showToast(`🎵 ${window.audio.getCurrentTrackTitle(window.LANG)}`, "#38d9f5");
+  });
+
+  // Gently start the wistful Everlasting-Summer-inspired acoustic guitar & piano theme on first Login Portal click
+  el.titleScreen.addEventListener("click", (e) => {
+    if (e.target.closest("#btn-new-game") || e.target.closest("#btn-continue")) return;
+    if (window.audio.enabled && !window.audio.schedulerTimer && el.titleScreen.classList.contains("active")) {
+      window.audio.playMood("summer");
+    }
   });
 
   document.getElementById("btn-title").addEventListener("click", () => {
-    window.audio.stopMusic();
+    window.audio.playMood("summer");
     setEventCG(null);
     setItemShowcase(null, true);
     el.gameScreen.classList.remove("active");
