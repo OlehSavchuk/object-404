@@ -415,6 +415,21 @@
     setTxt("btn-save-menu", "hudSave");
     setTxt("btn-next-track", "hudJukebox");
     setTxt("btn-hide-ui", "hudHideUi");
+    setTxt("btn-map-hud", "hudMap");
+    setTxt("btn-minigame-hud", "hudMinigame");
+    setTxt("btn-flowchart-hud", "hudFlowchart");
+    setTxt("btn-portal-flowchart", "btnPortalFlowchart");
+    setTxt("minigame-modal-title", "minigameModalTitle");
+    setTxt("tab-mg-math", "tabMgMath");
+    setTxt("tab-mg-reactor", "tabMgReactor");
+    setTxt("tab-mg-radio", "tabMgRadio");
+    setTxt("map-modal-title", "mapModalTitle");
+    setTxt("flowchart-modal-title", "flowchartModalTitle");
+    const ambBtn = document.getElementById("btn-ambience-toggle");
+    if (ambBtn) {
+      ambBtn.textContent = window.audio.ambienceEnabled ? tUI("ambienceOn") : tUI("ambienceOff");
+      ambBtn.classList.toggle("active", !!window.audio.ambienceEnabled);
+    }
     setTxt("jukebox-modal-title", "jukeboxModalTitle");
     setTxt("ui-jukebox-vol", "jukeboxVolume");
     setTxt("ui-jukebox-speed", "jukeboxSpeed");
@@ -474,6 +489,7 @@
     nextSlot.classList.add("visible");
     prevSlot.classList.remove("visible");
     activeBgSlot = activeBgSlot === "a" ? "b" : "a";
+    if (window.audio && window.audio.setAmbience) window.audio.setAmbience(bgKey);
     updateHUD();
   }
 
@@ -1719,6 +1735,104 @@
     el.jukeboxModal.classList.remove("hidden");
   });
 
+  const ambToggleBtn = document.getElementById("btn-ambience-toggle");
+  if (ambToggleBtn) {
+    ambToggleBtn.addEventListener("click", () => {
+      window.audio.init();
+      const on = window.audio.toggleAmbience();
+      ambToggleBtn.textContent = on ? tUI("ambienceOn") : tUI("ambienceOff");
+      ambToggleBtn.classList.toggle("active", on);
+      if (on && window.audio.setAmbience) window.audio.setAmbience(state.bg || "lab");
+    });
+  }
+
+  const openMapNow = () => {
+    if (!window.openInteractiveMap) return;
+    window.openInteractiveMap(
+      state,
+      (charId) => {
+        if (state.sceneId !== "week_weekday_hub") return;
+        const maxCh = ["nino", "lev", "bubnov"].includes(charId) ? 3 : 6;
+        const cur = (state.charChapter && state.charChapter[charId]) || 1;
+        const res = (state.resentment && state.resentment[charId]) || 0;
+        const c = window.CHARACTERS[charId];
+        const est = c && c.romanceable && (res >= 3 || (state.affection[charId] || 0) <= 10);
+        el.choiceOverlay.classList.add("hidden");
+        if (est) {
+          state.flags.reconcileTarget = charId;
+          jumpToScene("noir_reconcile_heroine");
+          return;
+        }
+        const prefixMap = {
+          valeria: "valeria_ch_", sofiya: "sofiya_ch_", darya: "darya_ch_",
+          marta: "marta_ch_", klava: "klava_ch_", nino: "nino_ch_",
+          lev: "lev_seminar_", bubnov: "mole_hunt_", ostap: "ostap_ch_"
+        };
+        if (cur <= maxCh) {
+          state.charChapter[charId] = cur + 1;
+          jumpToScene(`${prefixMap[charId]}${cur}`);
+        } else {
+          state.flags.extraTalkChar = charId;
+          jumpToScene("weekday_extra_tea");
+        }
+      },
+      (venueKey) => {
+        if (state.sceneId !== "week_date_venue_hub") return;
+        const pid = state.selectedDatePartner || "valeria";
+        const costs = { river: 0, banya: 5, cafe: 8, cinema: 6, town: 4, park: 0 };
+        const cost = costs[venueKey] || 0;
+        if (state.rubles < cost) {
+          showToast(isUk() ? "Недостатньо рублів для цієї локації!" : "Not enough Rubles for this venue!", "#ff7675");
+          return;
+        }
+        state.rubles -= cost;
+        if (!state.completedDates) state.completedDates = {};
+        const dateId = `date_${pid}_${venueKey}`;
+        const seen = !!state.completedDates[dateId];
+        if (!seen) state.completedDates[dateId] = true;
+        applyEffects({ affection: { [pid]: seen ? 8 : 12 } });
+        el.choiceOverlay.classList.add("hidden");
+        jumpToScene(seen || !window.STORY_SCENES[dateId] ? `revisit_${venueKey}` : dateId);
+      },
+      (cozyId) => {
+        if (!state.completedQuests) state.completedQuests = [];
+        if (!state.completedQuests.includes(cozyId)) state.completedQuests.push(cozyId);
+        el.choiceOverlay.classList.add("hidden");
+        jumpToScene(cozyId);
+      }
+    );
+  };
+
+  const openFlowchartNow = () => {
+    if (!window.openChronicleFlowchart) return;
+    window.openChronicleFlowchart(
+      state,
+      getList("endings"),
+      (cpId) => !!localStorage.getItem(storagePrefix() + "save_" + cpId),
+      (cpId) => loadSlot(cpId)
+    );
+  };
+
+  const openMinigamesNow = () => {
+    if (!window.openLabMinigame) return;
+    window.openLabMinigame("math", (drillId, rewardFx) => {
+      const key = `mg_${drillId}_wk_${state.week || 1}`;
+      if (!state.flags[key]) {
+        state.flags[key] = true;
+        applyEffects(rewardFx);
+      }
+    });
+  };
+
+  const btnMapHud = document.getElementById("btn-map-hud");
+  if (btnMapHud) btnMapHud.addEventListener("click", openMapNow);
+  const btnMgHud = document.getElementById("btn-minigame-hud");
+  if (btnMgHud) btnMgHud.addEventListener("click", openMinigamesNow);
+  const btnFcHud = document.getElementById("btn-flowchart-hud");
+  if (btnFcHud) btnFcHud.addEventListener("click", openFlowchartNow);
+  const btnPortalFc = document.getElementById("btn-portal-flowchart");
+  if (btnPortalFc) btnPortalFc.addEventListener("click", openFlowchartNow);
+
   document.getElementById("btn-hide-ui").addEventListener("click", (e) => {
     e.stopPropagation();
     setUiHidden(!uiHidden);
@@ -1809,6 +1923,9 @@
       !el.historyModal.classList.contains("hidden") ||
       !el.codexModal.classList.contains("hidden") ||
       (el.jukeboxModal && !el.jukeboxModal.classList.contains("hidden")) ||
+      !document.getElementById("minigame-modal").classList.contains("hidden") ||
+      !document.getElementById("map-modal").classList.contains("hidden") ||
+      !document.getElementById("flowchart-modal").classList.contains("hidden") ||
       !el.endingModal.classList.contains("hidden");
     if (anyModalOpen) {
       if (e.key === "Escape") {
@@ -1818,6 +1935,9 @@
         el.historyModal.classList.add("hidden");
         el.codexModal.classList.add("hidden");
         if (el.jukeboxModal) el.jukeboxModal.classList.add("hidden");
+        document.getElementById("minigame-modal").classList.add("hidden");
+        document.getElementById("map-modal").classList.add("hidden");
+        document.getElementById("flowchart-modal").classList.add("hidden");
       }
       return;
     }

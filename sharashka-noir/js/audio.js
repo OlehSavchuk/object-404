@@ -154,6 +154,10 @@
       this.enabled = true;
       const savedVol = typeof localStorage !== "undefined" ? parseFloat(localStorage.getItem("object404_music_vol")) : NaN;
       this.volume = !isNaN(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.58;
+      this.ambienceEnabled = typeof localStorage === "undefined" || localStorage.getItem("object404_ambience") !== "0";
+      this.ambienceKey = null;
+      this.ambienceNodes = [];
+      this.ambienceTimer = null;
       this.currentMood = null;
       this.onTrackChange = null;
       this.schedulerTimer = false; // Flag compatibility for title-screen check
@@ -238,6 +242,7 @@
         clearInterval(this.fadeInterval);
         this.fadeInterval = null;
       }
+      this.stopAmbience();
       this.schedulerTimer = false;
       this.decks.forEach((d) => {
         try {
@@ -382,6 +387,105 @@
           i * (35 + Math.random() * 50)
         );
       }
+    }
+
+    stopAmbience() {
+      if (this.ambienceTimer) {
+        clearInterval(this.ambienceTimer);
+        this.ambienceTimer = null;
+      }
+      this.ambienceNodes.forEach((n) => {
+        try {
+          if (n.stop) n.stop();
+          if (n.disconnect) n.disconnect();
+        } catch (_) {}
+      });
+      this.ambienceNodes = [];
+    }
+
+    toggleAmbience() {
+      this.ambienceEnabled = !this.ambienceEnabled;
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("object404_ambience", this.ambienceEnabled ? "1" : "0");
+      }
+      if (!this.ambienceEnabled) {
+        this.stopAmbience();
+      } else if (this.ambienceKey) {
+        const k = this.ambienceKey;
+        this.ambienceKey = null;
+        this.setAmbience(k);
+      }
+      return this.ambienceEnabled;
+    }
+
+    setAmbience(bgKey) {
+      let profile = "lab";
+      if (["kitchen", "barracks", "boiler", "kupala_bg"].includes(bgKey)) profile = "hearth";
+      else if (["courtyard", "town", "parade", "skating", "tram"].includes(bgKey)) profile = "wind";
+      else if (bgKey === "banya") profile = "banya";
+      else if (bgKey === "river") profile = "river";
+
+      if (this.ambienceKey === profile && this.ambienceNodes.length > 0) return;
+      this.ambienceKey = profile;
+      this.stopAmbience();
+      if (!this.enabled || !this.ambienceEnabled || !this.ctx) return;
+
+      try {
+        const sr = this.ctx.sampleRate;
+        const buf = this.ctx.createBuffer(1, sr * 2, sr);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < data.length; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.03 * white) / 1.03;
+          data[i] = last * 3.0;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        if (profile === "hearth") {
+          filter.type = "lowpass";
+          filter.frequency.value = 340;
+          gain.gain.value = 0.02;
+          this.ambienceTimer = setInterval(() => {
+            if (this.enabled && this.ambienceEnabled && Math.random() < 0.45) {
+              this.playTone(950 + Math.random() * 1400, 0.015, "triangle", 0.007, 0.002);
+            }
+          }, 540);
+        } else if (profile === "wind") {
+          filter.type = "bandpass";
+          filter.frequency.value = 460;
+          filter.Q.value = 2.6;
+          gain.gain.value = 0.016;
+          this.ambienceTimer = setInterval(() => {
+            if (this.ctx && filter.frequency) {
+              filter.frequency.setTargetAtTime(340 + Math.random() * 260, this.ctx.currentTime, 1.2);
+            }
+          }, 2200);
+        } else if (profile === "banya") {
+          filter.type = "highpass";
+          filter.frequency.value = 1800;
+          gain.gain.value = 0.011;
+        } else if (profile === "river") {
+          filter.type = "bandpass";
+          filter.frequency.value = 920;
+          filter.Q.value = 1.1;
+          gain.gain.value = 0.016;
+        } else {
+          filter.type = "lowpass";
+          filter.frequency.value = 190;
+          gain.gain.value = 0.011;
+        }
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+        this.ambienceNodes.push(src, filter, gain);
+      } catch (_) {}
     }
   }
 

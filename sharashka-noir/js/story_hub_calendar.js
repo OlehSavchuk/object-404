@@ -158,6 +158,20 @@
             next: estranged ? "noir_reconcile_heroine" : hasStory ? `${item.prefix}${cur}` : "weekday_extra_tea"
           };
         });
+        const availCozy = (window.COZY_HANGOUT_CATALOG || []).find(
+          (h) => !(st.completedQuests || []).includes(h.id) && (st.week || 1) >= h.minWeek
+        );
+        if (availCozy) {
+          list.unshift({
+            label: uk ? availCozy.titleUk : availCozy.titleEn,
+            tag: (uk ? availCozy.tagUk : availCozy.tagEn) + " ✨",
+            onSelect: (s) => {
+              if (!s.completedQuests) s.completedQuests = [];
+              if (!s.completedQuests.includes(availCozy.id)) s.completedQuests.push(availCozy.id);
+            },
+            next: availCozy.id
+          });
+        }
         return list;
       }
     },
