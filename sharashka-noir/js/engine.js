@@ -126,6 +126,29 @@
   let activeBgSlot = "a";
   let particleType = "cherenkov";
   let activeChoiceButtons = [];
+  let textSpeed = localStorage.getItem("object404_text_speed") || "normal";
+  let uiHidden = false;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function stripRichMarkers(str) {
+    return String(str || "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/\*([^*]+)\*/g, "$1");
+  }
+
+  function formatRichText(str) {
+    const safe = escapeHtml(str);
+    return safe
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="dlg-bold">$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em class="dlg-em">$1</em>');
+  }
 
   const el = {
     titleScreen: document.getElementById("title-screen"),
@@ -182,6 +205,9 @@
     historyContent: document.getElementById("history-content"),
     codexModal: document.getElementById("codex-modal"),
     codexContent: document.getElementById("codex-content"),
+    jukeboxModal: document.getElementById("jukebox-modal"),
+    jukeboxList: document.getElementById("jukebox-track-list"),
+    restoreUiBtn: document.getElementById("btn-restore-ui"),
     callsignInput: document.getElementById("reader-callsign-input"),
     clearanceText: document.getElementById("clearance-status-text"),
     clearancePill: document.getElementById("clearance-stamp-pill"),
@@ -387,6 +413,21 @@
     setTxt("btn-auto", "hudAuto");
     setTxt("btn-skip", "hudSkip");
     setTxt("btn-save-menu", "hudSave");
+    setTxt("btn-next-track", "hudJukebox");
+    setTxt("btn-hide-ui", "hudHideUi");
+    setTxt("jukebox-modal-title", "jukeboxModalTitle");
+    setTxt("ui-jukebox-vol", "jukeboxVolume");
+    setTxt("ui-jukebox-speed", "jukeboxSpeed");
+    setTxt("btn-restore-ui", "restoreUiLabel");
+    document.title = tUI("docTitle");
+    document.querySelectorAll(".speed-pill").forEach((b) => {
+      const sp = b.dataset.speed;
+      if (sp === "slow") b.textContent = tUI("speedSlow");
+      else if (sp === "normal") b.textContent = tUI("speedNormal");
+      else if (sp === "fast") b.textContent = tUI("speedFast");
+      else if (sp === "instant") b.textContent = tUI("speedInstant");
+      b.classList.toggle("active", sp === textSpeed);
+    });
     document.getElementById("btn-audio").textContent = window.audio.enabled ? tUI("hudAudioOn") : tUI("hudAudioOff");
     setTxt("ui-drawer-title", "drawerTitle");
     setTxt("ui-drawer-hint", "drawerHint");
@@ -643,6 +684,31 @@
     }
 
     el.affList.innerHTML = "";
+    const compassCard = document.createElement("div");
+    compassCard.className = "compass-summary-card";
+    const fillStyle = mVal >= 0
+      ? `left:50%;width:${mVal / 2}%;background:linear-gradient(90deg,#38d9f5,#ffd166);`
+      : `left:${50 - Math.abs(mVal) / 2}%;width:${Math.abs(mVal) / 2}%;background:linear-gradient(90deg,#74b9ff,#a29bfe);`;
+    const stanceLabel = mVal >= 20
+      ? (isUk() ? "🗽 Вільний дух і гідність" : "🗽 Liberty & Free Spirit")
+      : mVal <= -20
+        ? (isUk() ? "🏛️ Обережний порядок" : "🏛️ Protective Order")
+        : (isUk() ? "⚖️ Рівновага переконань" : "⚖️ Balanced Worldview");
+    const sovaStatus = state.flags && state.flags.moleUnmasked
+      ? (isUk() ? "✓ Розкрито й врятовано" : "✓ Unmasked & Redeemed")
+      : `${state.moleClues || 0}/3`;
+    compassCard.innerHTML = `
+      <div class="compass-summary-top">
+        <span>${stanceLabel} (${mVal > 0 ? "+" + mVal : mVal})</span>
+        <span>🕵️ ${sovaStatus}</span>
+      </div>
+      <div class="compass-summary-bar"><div class="compass-summary-mid"></div><div class="compass-summary-fill" style="${fillStyle}"></div></div>
+      <div style="display:flex;justify-content:space-between;color:#b5aa99;font-size:0.7rem;">
+        <span>🏛️ ${isUk() ? "Порядок (-100)" : "Order (-100)"}</span>
+        <span>🗽 ${isUk() ? "Свобода (+100)" : "Liberty (+100)"}</span>
+      </div>
+    `;
+    el.affList.appendChild(compassCard);
     Object.values(window.CHARACTERS)
       .filter((c) => c.romanceable)
       .forEach((baseChar) => {
@@ -934,13 +1000,22 @@
     el.choiceOverlay.classList.add("hidden");
     activeChoiceButtons = [];
 
-    if (skipMode) {
-      el.dialogueText.textContent = text;
+    if (skipMode || textSpeed === "instant") {
+      el.dialogueText.innerHTML = formatRichText(text);
       isTyping = false;
       el.nextIndicator.style.visibility = "visible";
-      autoTimer = setTimeout(advanceDialogue, 110);
+      if (skipMode) {
+        autoTimer = setTimeout(advanceDialogue, 110);
+      } else if (autoMode) {
+        const delay = clamp(text.length * 34, 1500, 4800);
+        autoTimer = setTimeout(advanceDialogue, delay);
+      }
       return;
     }
+
+    const plainText = stripRichMarkers(text);
+    const intervalMs = textSpeed === "slow" ? 30 : textSpeed === "fast" ? 8 : 16;
+    const stepChars = textSpeed === "fast" ? 3 : 2;
 
     isTyping = true;
     el.dialogueText.textContent = "";
@@ -948,21 +1023,21 @@
     let idx = 0;
 
     typeTimer = setInterval(() => {
-      idx += 2;
-      if (idx >= text.length) {
-        el.dialogueText.textContent = text;
+      idx += stepChars;
+      if (idx >= plainText.length) {
+        el.dialogueText.innerHTML = formatRichText(text);
         finishTyping();
       } else {
-        el.dialogueText.textContent = text.slice(0, idx);
+        el.dialogueText.textContent = plainText.slice(0, idx);
         if (idx % 6 === 0) window.audio.sfxTick();
       }
-    }, 16);
+    }, intervalMs);
   }
 
   function finishTyping() {
     clearInterval(typeTimer);
     isTyping = false;
-    el.dialogueText.textContent = fullLineText;
+    el.dialogueText.innerHTML = formatRichText(fullLineText);
     el.nextIndicator.style.visibility = "visible";
 
     if (autoMode) {
@@ -1360,7 +1435,7 @@
     historyLog.forEach((item) => {
       const div = document.createElement("div");
       div.className = "history-entry";
-      div.innerHTML = `<div class="history-speaker">${item.speaker}</div><div class="history-line">${item.text}</div>`;
+      div.innerHTML = `<div class="history-speaker">${escapeHtml(item.speaker)}</div><div class="history-line">${formatRichText(item.text)}</div>`;
       el.historyContent.appendChild(div);
     });
     setTimeout(() => {
@@ -1557,6 +1632,10 @@
     ) {
       return;
     }
+    if (uiHidden) {
+      setUiHidden(false);
+      return;
+    }
     advanceDialogue();
   });
 
@@ -1592,10 +1671,83 @@
     if (skipMode) advanceDialogue();
   });
 
+  function renderJukeboxModal() {
+    if (!el.jukeboxList) return;
+    const uk = isUk();
+    const volSlider = document.getElementById("music-volume-slider");
+    const volPct = document.getElementById("music-volume-pct");
+    const pct = Math.round((window.audio.volume || 0.58) * 100);
+    if (volSlider) volSlider.value = String(pct);
+    if (volPct) volPct.textContent = `${pct}%`;
+
+    const tracks = window.audio.getTrackList ? window.audio.getTrackList() : [];
+    const cur = window.audio.currentMood || "summer";
+    el.jukeboxList.innerHTML = "";
+    tracks.forEach((tr) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "jukebox-row" + (tr.id === cur ? " playing" : "");
+      btn.innerHTML = `
+        <div>
+          <div class="jukebox-title">${tr.id === cur ? "▶ " : "🎵 "}${uk ? tr.uk : tr.en}</div>
+          <div class="jukebox-composer">${uk ? tr.composerUk : tr.composerEn}</div>
+        </div>
+        <span style="font-size:0.75rem;color:${tr.id === cur ? "#38d9f5" : "#b5aa99"}">${tr.id === cur ? (uk ? "Грає" : "Playing") : "▶"}</span>
+      `;
+      btn.addEventListener("click", () => {
+        window.audio.init();
+        if (!window.audio.enabled) window.audio.enabled = true;
+        window.audio.playMood(tr.id);
+        document.getElementById("btn-audio").textContent = tUI("hudAudioOn");
+        renderJukeboxModal();
+        showToast(`🎵 ${uk ? tr.uk : tr.en}`, "#38d9f5");
+      });
+      el.jukeboxList.appendChild(btn);
+    });
+  }
+
+  function setUiHidden(hidden) {
+    uiHidden = !!hidden;
+    el.gameScreen.classList.toggle("ui-hidden-mode", uiHidden);
+    if (el.restoreUiBtn) {
+      el.restoreUiBtn.classList.toggle("hidden", !uiHidden);
+    }
+  }
+
   document.getElementById("btn-next-track").addEventListener("click", () => {
-    window.audio.cycleNextTrack();
-    document.getElementById("btn-audio").textContent = tUI("hudAudioOn");
-    showToast(`🎵 ${window.audio.getCurrentTrackTitle(window.LANG)}`, "#38d9f5");
+    renderJukeboxModal();
+    el.jukeboxModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-hide-ui").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setUiHidden(!uiHidden);
+  });
+
+  if (el.restoreUiBtn) {
+    el.restoreUiBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setUiHidden(false);
+    });
+  }
+
+  const volSliderEl = document.getElementById("music-volume-slider");
+  if (volSliderEl) {
+    volSliderEl.addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10) || 0;
+      window.audio.setVolume(val / 100);
+      const pctEl = document.getElementById("music-volume-pct");
+      if (pctEl) pctEl.textContent = `${val}%`;
+    });
+  }
+
+  document.querySelectorAll(".speed-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      textSpeed = btn.dataset.speed || "normal";
+      localStorage.setItem("object404_text_speed", textSpeed);
+      document.querySelectorAll(".speed-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      window.audio.sfxChoice();
+    });
   });
 
   document.getElementById("btn-audio").addEventListener("click", (e) => {
@@ -1656,6 +1808,7 @@
       !el.lightboxModal.classList.contains("hidden") ||
       !el.historyModal.classList.contains("hidden") ||
       !el.codexModal.classList.contains("hidden") ||
+      (el.jukeboxModal && !el.jukeboxModal.classList.contains("hidden")) ||
       !el.endingModal.classList.contains("hidden");
     if (anyModalOpen) {
       if (e.key === "Escape") {
@@ -1664,10 +1817,25 @@
         el.lightboxModal.classList.add("hidden");
         el.historyModal.classList.add("hidden");
         el.codexModal.classList.add("hidden");
+        if (el.jukeboxModal) el.jukeboxModal.classList.add("hidden");
       }
       return;
     }
     if (!el.gameScreen.classList.contains("active")) return;
+
+    if (e.key === "Escape" && uiHidden) {
+      setUiHidden(false);
+      return;
+    }
+    if (e.key.toLowerCase() === "v" || e.key.toLowerCase() === "м") {
+      setUiHidden(!uiHidden);
+      return;
+    }
+    if (e.key.toLowerCase() === "m" || e.key.toLowerCase() === "ь") {
+      renderJukeboxModal();
+      el.jukeboxModal.classList.remove("hidden");
+      return;
+    }
 
     // Number keys 1..9 select active choices!
     if (!el.choiceOverlay.classList.contains("hidden") && e.key >= "1" && e.key <= "9") {
@@ -1682,7 +1850,11 @@
     if (e.key === " " || e.key === "Enter") {
       if (el.choiceOverlay.classList.contains("hidden")) {
         e.preventDefault();
-        advanceDialogue();
+        if (uiHidden) {
+      setUiHidden(false);
+      return;
+    }
+    advanceDialogue();
       }
     } else if (e.key.toLowerCase() === "h" || e.key.toLowerCase() === "р") {
       renderHistoryModal();

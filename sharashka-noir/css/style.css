@@ -1524,3 +1524,182 @@ kbd {
   .item-showcase { width: 170px; top: 56px; right: 12px; }
   .codex-grid { grid-template-columns: 1fr; }
 }
+
+
+/* RICH DIALOGUE TYPOGRAPHY (NO MORE RAW ASTERISKS) */
+.dlg-bold {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.dlg-em {
+  color: #f6e7c8;
+  font-style: italic;
+}
+
+/* WORLDVIEW & SOLIDARITY SUMMARY CARD IN DRAWER */
+.compass-summary-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(216, 178, 110, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.compass-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  color: var(--gold-light);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.compass-summary-bar {
+  position: relative;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.compass-summary-mid {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.compass-summary-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* GRAMOPHONE JUKEBOX & READING SETTINGS */
+.jukebox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 178, 110, 0.35);
+  border-radius: 8px;
+}
+
+.jukebox-control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--gold-light);
+}
+
+#music-volume-slider {
+  width: 130px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.speed-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.speed-pill {
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  border-radius: 5px;
+  border: 1px solid rgba(216, 178, 110, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.speed-pill.active {
+  background: rgba(56, 217, 245, 0.25);
+  border-color: var(--cherenkov);
+  color: #fff;
+  font-weight: 700;
+}
+
+.jukebox-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 48vh;
+  padding-right: 4px;
+}
+
+.jukebox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 178, 110, 0.26);
+  border-radius: 7px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.jukebox-row:hover {
+  border-color: var(--gold-light);
+  background: rgba(216, 178, 110, 0.14);
+}
+
+.jukebox-row.playing {
+  border-color: var(--cherenkov);
+  background: rgba(56, 217, 245, 0.16);
+  box-shadow: 0 0 14px rgba(56, 217, 245, 0.2);
+}
+
+.jukebox-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.jukebox-composer {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* CLEAN ARTWORK VIEW / HIDE-UI MODE */
+#game-screen.ui-hidden-mode #hud-bar,
+#game-screen.ui-hidden-mode #dialogue-dock,
+#game-screen.ui-hidden-mode #affection-drawer,
+#game-screen.ui-hidden-mode #item-showcase,
+#game-screen.ui-hidden-mode #toast-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease;
+}
+
+.restore-ui-pill {
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  z-index: 95;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 110, 0.55);
+  background: rgba(14, 15, 24, 0.72);
+  color: var(--gold-light);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}

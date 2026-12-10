@@ -264,7 +264,7 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Very well, gentlemen of science—and since there are no other gentlemen in the room, I address my mustache. Let Week One begin.\""
       }
     ],
-    next: "week_weekday_hub"
+    next: "prologue_winter_circle_intro"
   },
 
   // =========================================================================
@@ -462,7 +462,7 @@ Object.assign(window.STORY_SCENES, {
       if (window.saveSeasonCheckpoint) window.saveSeasonCheckpoint("cp_jan", "🐍 Jan 1944 Audit");
       st.alliesList = [];
       st.saboteursList = [];
-      ["valeria", "sofiya", "darya", "marta", "klava"].forEach((id) => {
+      ["valeria", "sofiya", "darya", "marta", "klava", "nino"].forEach((id) => {
         if ((st.affection[id] || 0) >= 45) st.alliesList.push(id);
         else st.saboteursList.push(id);
       });
@@ -599,14 +599,35 @@ Object.assign(window.STORY_SCENES, {
         });
       }
 
+      if ((st.affection.nino || 0) >= 45) {
+        steps.push({
+          bg: "kitchen",
+          stage: { center: { char: "nino", mood: uk ? "Нестримний тост тамади!" : "Unstoppable Tamada Toast!", emote: "🍷" } },
+          speaker: "nino",
+          effects: { suspicion: -10, rubles: 15 },
+          text: uk
+            ? "Коли ревізор Крутова заходить у сушильну кімнату шукати компромат, **вірна Ніно** вистрибує з гарячим хачапурі й пекучою аджикою та затягує сорокахвилинний кахетинський тост — поки його помічники червоніють, витирають сльози й начисто забувають опечатати наші журнали!"
+            : "When Krutov's inspector storms into the drying room looking for violations, **Loyal Nino** traps his entire delegation with molten khachapuri, fiery Georgian adjika, and an unstoppable forty-minute tamada toast—leaving them sweating, smiling, and completely forgetting to seal our logs!"
+        });
+      } else {
+        steps.push({
+          bg: "kitchen",
+          stage: { center: { char: "nino", mood: uk ? "Замкнена піч" : "Oven Locked", emote: "💧" } },
+          effects: { suspicion: 8 },
+          text: uk
+            ? "Поки ми з Ніно майже не зблизилися (`Ніно < 45💗`), писар Крутова встигає опломбувати її сушильну шафу з сиром і винести попередження всьому цеху."
+            : "With Nino and me still distant (`Nino < 45💗`), Krutov's clerk padlocks her warm cheese-drying oven and files a formal kitchen infraction against our wing."
+        });
+      }
+
       steps.push({
         bg: "lab",
         cg: "cg_krutov_showdown",
         clearStage: true,
         protagMood: uk ? "Година розплати" : "Showdown Hour",
         text: uk
-          ? `П'ятничне засідання комісії у залі «Бімба-1»: **${st.loyalCount} із 5 героїнь** стали за мене горою проти інтриг Крутова!`
-          : `Friday's Commission Hearing begins inside Monastery Hall 'Bimba-1': **${st.loyalCount} of 5 heroines** stood shoulder-to-shoulder with me against Krutov's plot!`
+          ? `П'ятничне засідання комісії у залі «Бімба-1»: **${st.loyalCount} із 6 героїнь** стали за мене горою проти інтриг Крутова!`
+          : `Friday's Commission Hearing begins inside Monastery Hall 'Bimba-1': **${st.loyalCount} of 6 heroines** stood shoulder-to-shoulder with me against Krutov's plot!`
       });
 
       return steps;

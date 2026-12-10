@@ -7,6 +7,48 @@
 
   Object.assign(window.STORY_SCENES, {
     // =========================================================================
+    // 0. PROLOGUE EXTENSION: MEETING THE WARM WINTER CIRCLE (ALL 5 NEW CAST!)
+    // =========================================================================
+    prologue_winter_circle_intro: {
+      bg: "lab",
+      music: "summer",
+      clearStage: true,
+      lines: () => [
+        {
+          stage: {
+            left: { char: "lev", mood: L("Лагідне привітання", "Warm Collegial Welcome"), emote: "📐" },
+            center: { char: "rajesh", mood: L("Промінь літа й масала-чай!", "Calcutta Sunshine & Chai!"), emote: "☀️" },
+            right: { char: "gena", mood: L("Перша гучна заява!", "First Bold Boast!"), emote: "✏️" }
+          },
+          speaker: "rajesh",
+          text: L(
+            "Та перш ніж пролунає дзвін першої зміни, двері нави відчиняються — і разом із морозною парою заходить двометровий усміхнений **доктор Раджеш Чаттерджі** зі стипендії «Дружби народів», тримаючи дві гарячі склянки запашного масала-чаю: «Вітаю, друже Петре! Надворі уральський жовтень, але всередині нашого замку завжди буде тепле калькуттське літо!»",
+            "Before the first shift bell chimes, the nave doors swing open on a swirl of snow and cardamom steam—ushering in six-foot-three, radiantly smiling **Dr. Rajesh Chatterjee** from the Peoples' Friendship fellowship holding two hot glasses of masala chai: \"Welcome, my friend Petro! October frost rules outside, yet inside these walls we keep warm Calcutta summer alive!\""
+          )
+        },
+        {
+          speaker: "lev",
+          text: L(
+            "Поруч із ним тепло тисне мені руку сивочолий **професор Лев Соломонович Бергер** — той самий неперевершений фізик, якого московські кар'єристи не пустили в Академію: «Радий працювати пліч-о-пліч, Петре. У довгу зиму люди виживають не самими формулами, а теплом і повагою одне до одного». А з-за його плеча вже вигукує юний аспірант **Гена П'ятаков**: «І не хвилюйтеся, шефе — я вже до вівторка сам спростую Больцмана!»",
+            "Beside him, silver-haired **Prof. Lev Solomonovych Berger**—the revered senior PI blackballed by Moscow Academy politics—shakes my hand warmly: \"Glad to stand beside you, Petro. Through a long winter, people survive not on equations alone, but on kindness and mutual dignity.\" Behind his shoulder, eager first-year aspirant **Gena Pyatakov** already pipes up: \"And don't worry, Chief—I'll have Boltzmann refuted by Tuesday!\""
+          )
+        },
+        {
+          stage: {
+            left: { char: "nino", mood: L("Гаряче хачапурі на всіх!", "Warm Khachapuri for All!"), emote: "🍷" },
+            right: { char: "bubnov", mood: L("Розсипав кісточки рахівниці", "Clattering Abacus & Pickles"), emote: "🥒" }
+          },
+          speaker: "nino",
+          text: L(
+            "У ту ж мить мініатюрна грузинка **Ніно Кіпіані** простягає всім окрайці гарячого сирного хачапурі з сушильної шафи, а лисий обліковець **Семен Бубнов** мало не впускає банку малосольних огірків та рахівницю! Що ж — різні культури, палкі суперечки про Свободу й Порядок і ціла зима, яку ми пройдемо разом.",
+            "Right on cue, pint-sized Georgian chemist **Nino Kipiani** passes around steaming wedges of molten cheese khachapuri while rosy-cheeked bald clerk **Semyon Bubnov** nearly drops his abacus and pickle jar! Different cultures, spirited debates over Liberty and Order, and one long winter we will survive together."
+          )
+        }
+      ],
+      next: "week_weekday_hub"
+    },
+
+    // =========================================================================
     // 1. NINO KIPIANI — WEEKDAY CHAPTERS (KHACHAPURI, SAPERAVI & GEORGIAN WARMTH)
     // =========================================================================
     nino_ch_1: {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBJECT-404 NOIR EDITION • Моральний компас, Кріт НКВС і Розкол</title>
+  <title>OBJECT-404: Зима теплих сердець • Winter of Warm Hearts</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -24,18 +24,18 @@
           <img src="assets/cg/cover_art.jpg" alt="OBJECT-404 Key Art" class="portal-cover-img" onerror="this.src='assets/bg/lab.jpg'" />
           <div class="portal-art-gradient"></div>
           <div class="portal-art-overlay">
-            <div id="ui-stamp-top" class="stamp-secret">ЦІЛКОМ ТАЄМНО • ПОВНЕ ВИДАННЯ (4 СЕЗОНИ)</div>
+            <div id="ui-stamp-top" class="stamp-secret">РЕЖИСЕРСЬКЕ ВИДАННЯ • ЗИМА ГІДНОСТІ Й ТЕПЛА</div>
             <h1 class="portal-title">
               <span class="title-code">OBJECT-404</span>
-              <span id="ui-portal-title" class="title-main">Моя ядерна <em>Бімба</em> не може бути такою милою!</span>
+              <span id="ui-portal-title" class="title-main">Моя ядерна <em>Бімба</em>: Зима теплих сердець</span>
             </h1>
             <p id="ui-portal-tagline" class="portal-tagline">
-              Осінь 1943 – Літо 1944 • Монастирські катакомби • Святвечір і Купала • Побачення у місті • Літня річка та баня
+              Свобода чи Контроль (🗽 проти 🏛️) • Зіткнення культур і переконань • Тепло й гідність серед зими • Таємниця «Сови» • Козацькі теми
             </p>
             <div class="portal-badges">
-              <span id="ui-badge-scenes">☢️ 428 нелінійних сцен</span>
-              <span id="ui-badge-routes">💗 6 романтичних рутів</span>
-              <span id="ui-badge-gallery">🖼️ Арти подій і смаколики</span>
+              <span id="ui-badge-scenes">🕯️ Тепло, гідність і детектив</span>
+              <span id="ui-badge-routes">💗 6 героїнь + 10 кінцівок</span>
+              <span id="ui-badge-gallery">🎶 17 козацьких і класичних творів</span>
             </div>
           </div>
         </div>
@@ -154,7 +154,8 @@
           <button id="btn-auto" class="hud-btn" title="Auto-Advance">▶ Авто</button>
           <button id="btn-skip" class="hud-btn" title="Fast Forward">⏩ Пропуск</button>
           <button id="btn-save-menu" class="hud-btn" title="Save / Load Dossier">💾 Архів</button>
-          <button id="btn-next-track" class="hud-btn" title="Switch Music Track (Jukebox)">🎵 Мелодія</button>
+          <button id="btn-next-track" class="hud-btn" title="Gramophone Jukebox &amp; Reading Settings (M)">🎵 Патефон</button>
+          <button id="btn-hide-ui" class="hud-btn" title="Hide UI to admire artwork (V)">👁️ Арт</button>
           <button id="btn-audio" class="hud-btn" title="Toggle Music &amp; SFX">🔊 Звук</button>
           <button id="btn-title" class="hud-btn" title="Return to Login Portal">🏠</button>
         </div>
@@ -305,6 +306,36 @@
         <div id="codex-content" class="codex-body"></div>
       </div>
     </div>
+
+    <!-- GRAMOPHONE JUKEBOX & READING SETTINGS MODAL -->
+    <div id="jukebox-modal" class="modal-backdrop hidden">
+      <div class="modal-card wide-modal">
+        <div class="modal-header">
+          <h2 id="jukebox-modal-title">🎵 ПАТЕФОН ОБ'ЄКТА-404 ТА НАЛАШТУВАННЯ ЧИТАННЯ</h2>
+          <button class="close-modal-btn" data-close="jukebox-modal">✕</button>
+        </div>
+        <div class="jukebox-controls">
+          <div class="jukebox-control-group">
+            <label id="ui-jukebox-vol" for="music-volume-slider">🔊 Гучність музики:</label>
+            <input type="range" id="music-volume-slider" min="0" max="100" value="58" />
+            <span id="music-volume-pct">58%</span>
+          </div>
+          <div class="jukebox-control-group">
+            <span id="ui-jukebox-speed">⚡ Швидкість тексту:</span>
+            <div class="speed-btn-group" id="speed-btn-group">
+              <button type="button" class="speed-pill" data-speed="slow">Повільно</button>
+              <button type="button" class="speed-pill active" data-speed="normal">Нормально</button>
+              <button type="button" class="speed-pill" data-speed="fast">Швидко</button>
+              <button type="button" class="speed-pill" data-speed="instant">Миттєво</button>
+            </div>
+          </div>
+        </div>
+        <div id="jukebox-track-list" class="jukebox-list"></div>
+      </div>
+    </div>
+
+    <!-- RESTORE UI PILL (Shown only in Artwork View / Hide-UI Mode) -->
+    <button id="btn-restore-ui" class="restore-ui-pill hidden" title="Restore Interface (V / Esc)">👁️ Повернути інтерфейс (V)</button>
   </div>
 
   <!-- Core, English & Ukrainian Scripts -->

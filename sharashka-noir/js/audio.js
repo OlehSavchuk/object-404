@@ -152,8 +152,10 @@
       this.ctx = null;
       this.sfxGain = null;
       this.enabled = true;
-      this.volume = 0.58; // Balanced comfortable reading level for real concert recordings
+      const savedVol = typeof localStorage !== "undefined" ? parseFloat(localStorage.getItem("object404_music_vol")) : NaN;
+      this.volume = !isNaN(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.58;
       this.currentMood = null;
+      this.onTrackChange = null;
       this.schedulerTimer = false; // Flag compatibility for title-screen check
       this.fadeInterval = null;
       this.pendingMood = null;
@@ -205,10 +207,17 @@
 
     setVolume(val) {
       this.volume = Math.max(0, Math.min(1, val));
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("object404_music_vol", String(this.volume));
+      }
       const active = this.decks[this.activeDeckIdx];
       if (active && !active.paused) {
         active.volume = this.volume;
       }
+    }
+
+    getTrackList() {
+      return TRACK_ORDER.map((id) => Object.assign({ id }, TRACK_META[id]));
     }
 
     toggle() {
