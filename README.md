@@ -11,6 +11,7 @@ A four-season historical romantic comedy-thriller (**Autumn 1943 – Summer 1944
 
 | Edition | Live Netlify Link | Folder in Repo |
 | :--- | :--- | :--- |
+| **🕯️ Winter of Warm Hearts (Director's Cut)** | [https://sharashka-winter.netlify.app](https://sharashka-winter.netlify.app) | [`./sharashka-noir/`](./sharashka-noir/) |
 | **📖 2D Visual Novel Edition** | [https://sharashka-vn.netlify.app](https://sharashka-vn.netlify.app) | [`./sharashka-vn/`](./sharashka-vn/) |
 | **🧊 3D First/Third-Person WebGL Edition** | [https://sharashka-3d.netlify.app](https://sharashka-3d.netlify.app) | [`./sharashka-3d/`](./sharashka-3d/) |
 

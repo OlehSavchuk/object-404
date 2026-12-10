@@ -17,3 +17,7 @@ All musical recordings bundled in `OBJECT-404` are public-domain or open-license
 | `jazz` | *Bethena — A Concert Waltz (1905)* | **Scott Joplin** | Wikimedia Commons (`File:Bethena-Scott Joplin.ogg`, CC BY-SA 4.0) |
 | `tango` | *Piano Concerto No. 2 in G Minor, I. Andante sostenuto* | **Camille Saint-Saëns** | Wikimedia Commons (`File:Saint-Saens - Piano Concerto No. 2 - I. Andante sostenuto - UI.opus`, CC BY 3.0) |
 | `crisis` | *Piano Concerto No. 2 in G Minor, III. Presto* | **Camille Saint-Saëns** | Wikimedia Commons (`File:Saint-Saens - Piano Concerto No. 2 - III. Presto - UI.opus`, CC BY 3.0) |
+| `cossack` | *Zaporozhian March («Запорозький марш»)* | **Mykola Lysenko** | Wikimedia Commons (Open Domain / CC) |
+| `dnipro` | *The Wide Dnipro Roars and Groans («Реве та стогне Дніпр широкий»)* | **Mykola Lysenko** / Taras Shevchenko | Wikimedia Commons (Open Domain / CC) |
+| `noir` | *Elegy of Sadness («Елегія суму»)* | **Mykola Lysenko** | Wikimedia Commons (Open Domain / CC) |
+| `valse_noir` | *Waltz of Farewell («Вальс розлуки»)* | **Mykola Lysenko** | Wikimedia Commons (Open Domain / CC) |

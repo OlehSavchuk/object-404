@@ -1,4 +1,5 @@
 *.zip
 .DS_Store
 .netlify/
+**/.netlify/
 node_modules/
