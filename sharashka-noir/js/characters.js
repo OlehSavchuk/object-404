@@ -331,13 +331,13 @@ window.CG_CATALOG = {
     img: "assets/cg/cg_max_gena.jpg",
     desc: "Unlocked at Max Love with Gena — all arrogance shed under the attic skylight, resting warmly against Petro over a clean physics notebook."
   },
-  cg_max_bubnov: {
-    id: "cg_max_bubnov",
+  cg_max_rajesh: {
+    id: "cg_max_rajesh",
     maxLove: true,
-    heroineId: "bubnov",
-    title: "Heart-Bond: Balaganov's Warm Winter Hearth",
-    img: "assets/cg/cg_max_bubnov.jpg",
-    desc: "Unlocked at Peak Trust with Semyon 'Balaganov' Bubnov — sharing a cozy wool blanket and silver tea glasses beside the glowing stove."
+    heroineId: "rajesh",
+    title: "Heart-Bond: Calcutta Summer & Masala Chai",
+    img: "assets/cg/cg_max_rajesh.jpg",
+    desc: "Unlocked at Peak Trust with Dr. Rajesh 'Raj' Chatterjee — steaming cardamom masala chai, Tagore poetry by candlelight, and a warm midnight embrace against the Ural snow."
   },
   cg_forest_courage_test: {
     id: "cg_forest_courage_test",
@@ -495,24 +495,24 @@ window.CHARACTERS = {
     name: "Dr. Rajesh 'Raj' Chatterjee",
     shortName: "Dr. Rajesh",
     title: "Peoples' Friendship ('Druzhba Narodov') Quantum Fellow",
-    archetype: "Tall Beaming Summer-in-Winter Physicist",
+    archetype: "Tall Beaming Summer-in-Winter Physicist (Romanceable)",
     color: "#ffbe76",
     glow: "rgba(255, 190, 118, 0.55)",
     img: "assets/chars/rajesh.jpg",
-    romanceable: false,
-    bio: "Six-foot-three of radiant Calcutta summer sunshine walking through a frozen Ural monastery. An ever-smiling pupil of Satyendra Nath Bose on Moscow's 'Druzhba Narodov' fellowship, Raj greets minus-thirty blizzards with booming optimism, pours steaming cardamom masala chai for everyone, and keeps morale alive even during the darkest NKVD investigations."
+    romanceable: true,
+    bio: "Six-foot-three of radiant Calcutta summer sunshine walking through a frozen Ural monastery. An ever-smiling pupil of Satyendra Nath Bose on Moscow's 'Druzhba Narodov' fellowship, Raj greets minus-thirty blizzards with booming optimism, pours steaming cardamom masala chai, recites Tagore by candlelight, and carries a quiet longing for home—and for someone who sees past his invincible smile."
   },
   bubnov: {
     id: "bubnov",
     name: "Semyon 'Balaganov' Bubnov",
     shortName: "Balaganov",
-    title: "Supply Accountant & Warm-Hearted Comic Relief",
-    archetype: "Lovable Bald Clerk (Romanceable)",
+    title: "Supply Accountant & Comic Relief Buddy",
+    archetype: "Lovable Bald Schemer & 'Sova' Helper",
     color: "#badc58",
     glow: "rgba(186, 220, 88, 0.45)",
     img: "assets/chars/bubnov.jpg",
-    romanceable: true,
-    bio: "Affectionately nicknamed 'Balaganov' after Ilf & Petrov's hapless rogue, Semyon Bubnov hides emergency dill pickles in voltmeter boxes, rattles his wooden abacus when nervous, and hides a fiercely loyal heart beneath his shiny bald crown—ready to risk everything for the people who treat him with kindness."
+    romanceable: false,
+    bio: "Affectionately nicknamed 'Balaganov' after Ilf & Petrov's hapless rogue, Semyon Bubnov hides emergency dill pickles in voltmeter boxes, rattles his wooden abacus when nervous, and risks his neck sneaking out supply-ledger clues to help Bolbochan unmask the mole 'Sova'."
   },
   lev: {
     id: "lev",
@@ -608,10 +608,10 @@ window.ENDINGS_CATALOG = {
     heroine: "Gennady 'Gena' Pyatakov",
     summary: "Having outgrown pride into true brilliance, Gena walked away from Moscow's dogma beside you—co-authoring honest physics by morning and fiercely guarding your shared tea kettle and quiet evenings under northern stars."
   },
-  bubnov_end: {
-    title: "Balaganov's Golden Horizon",
-    heroine: "Semyon 'Balaganov' Bubnov",
-    summary: "With his sister Nadya safe and Moscow's ledgers brilliantly outsmarted by one final abacus masterstroke, you and your devoted, pickle-toting 'Balaganov' built a warm seaside bookshop and tea room where nobody ever trembles in winter again."
+  rajesh_end: {
+    title: "Monsoon Rain & Cardamom Dawn",
+    heroine: "Dr. Rajesh 'Raj' Chatterjee",
+    summary: "Leaving snow and suspicion behind via diplomatic academic exchange, you and Dr. Rajesh built a sunlit physics chair and mango-shaded veranda overlooking the Hooghly—where cardamom chai steams beside Ukrainian poetry and winter never reaches your door."
   }
 };
 

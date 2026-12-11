@@ -292,7 +292,7 @@
 
   Object.assign(window.STORY_SCENES, {
     // =========================================================================
-    // 2. SEMYON "BALAGANOV" BUBNOV — ROMANCE, COMEDY & "SOVA" CLUE ARC (Ch. 1–4)
+    // 2. SEMYON "BALAGANOV" BUBNOV — COMIC BUDDY & "SOVA" CLUE ARC (Ch. 1–3)
     // =========================================================================
     bubnov_ch_1: {
       chapter: () => L("СЕМЕН «БАЛАГАНОВ» • РОЗДІЛ 1: ВОЛЬТМЕТР З ОГІРКАМИ", "SEMYON 'BALAGANOV' • CH. 1: THE PICKLE VOLTMETER"),
@@ -318,14 +318,14 @@
       choices: () => [
         {
           label: L("Скуштувати огірок і розсміятися: «Семене, ти справжній ангел-охоронець цієї комори! Тримаймося разом».", "Crunch a dill pickle and laugh warmly: \"Semyon, you're the guardian angel of this monastery! Let's stick together.\""),
-          tag: L("Тепла довіра й зачіпка «Сови»", "Warm Trust & 'Sova' Clue"),
-          effects: { affection: { bubnov: 16 }, moleClue: 1, rubles: 8, bimba: 4 },
+          tag: L("Дружня довіра й доказ «Сови»", "Camaraderie & 'Sova' Clue"),
+          effects: { moleClue: 1, rubles: 10, bimba: 5 },
           next: "week_after_weekday"
         },
         {
           label: L("Холодно пригрозити рапортом: «А якщо «Сова» — це ти сам, Бубнов? Не грай зі мною в дурня!»", "Coldly threaten a report: \"What if 'Sova' is *you*, Bubnov? Don't play the clown with me!\""),
           tag: L("Підозра й образа", "Harsh Accusation"),
-          effects: { affection: { bubnov: -12 }, resentment: { bubnov: 2 }, suspicion: 8, moleClue: 1 },
+          effects: { suspicion: 8, moleClue: 1, rubles: -4 },
           next: "bubnov_ch_1_hurt"
         }
       ]
@@ -339,8 +339,8 @@
           stage: { center: { char: "bubnov", mood: L("Сумна тиша", "Quietly Wounded"), emote: "…" } },
           speaker: "bubnov",
           text: L(
-            "Усмішка Семена згасає в одну мить. Він мовчки закриває банку кришкою й ховає назад у футляр. «Я ж до тебе з відкритим серцем, Петре... А ти як ті слідчі. Гаразд, квитанцію забери — а огірки їжте самі».",
-            "Semyon's easy smile vanishes in a heartbeat. He quietly lids the pickle jar and sets it back in the wooden box. \"I came to you with an open heart, Petro... and you sound just like the investigators. Keep the voucher—I'll leave you to your work.\""
+            "Усмішка Семена згасає в одну мить. Він мовчки закриває банку кришкою й ховає назад у футляр. «Я ж до тебе по-братськи, Петре... А ти як ті слідчі. Гаразд, квитанцію забери — а огірки їжте самі».",
+            "Semyon's easy smile vanishes in a heartbeat. He quietly lids the pickle jar and sets it back in the wooden box. \"I came to you as a true friend, Petro... and you sound just like the investigators. Keep the voucher—I'll leave you to your work.\""
           )
         }
       ],
@@ -353,51 +353,28 @@
       music: "lullaby",
       lines: () => [
         {
-          stage: { center: { char: "bubnov", mood: L("Щира ніжність", "Tender Vulnerability"), emote: "💌" } },
+          stage: { center: { char: "bubnov", mood: L("Щира турбота", "Quiet Warmth"), emote: "💌" } },
           speaker: "bubnov",
           text: L(
-            "Увечері я застаю Семена не з жартами, а біля теплої труби котельні з окулярами на кінчику носа — він акуратно пакує цукор із власного пайка й дві в'язані рукавиці у посилку на Свердловськ. Помітивши мене, він ніяково тре лисину й шаріється.",
-            "That evening I find Semyon without a single joke, perched beside a warm boiler pipe with reading glasses down his nose—neatly wrapping sugar from his own ration and knitted mittens for Sverdlovsk. Seeing me, he rubs his bald head bashfully and blushes."
-          )
-        },
-        {
-          speaker: "bubnov",
-          text: L(
-            "«Для молодшої сестрички Наді... У неї легені слабкі після евакуації», — тихо зізнається він. «Сміятися на людях легко, Петре — так ніхто не лізе в душу. А до речі, в посилковій книзі я знайшов другу зачіпку: **«Сова»** друкує нотатки на німецькій машинці з косою літерою 'е'!»",
-            "\"For my little sister Nadya... Her lungs never recovered after the evacuation,\" he admits softly. \"Playing the comic is easy, Petro—people laugh and never ask what hurts. Oh, and in the parcel ledger I spotted our second clue: **'Sova'** types messages on a German typewriter with a crooked letter 'e'!\""
+            "Увечері я застаю Семена не з жартами, а біля теплої труби котельні з окулярами на кінчику носа — він акуратно пакує цукор із власного пайка й в'язані рукавиці у посилку на Свердловськ. «Для молодшої сестрички Наді... У неї легені слабкі після евакуації. А в посилковій книзі я знайшов другу зачіпку: **«Сова»** друкує нотатки на німецькій машинці з косою літерою 'е'!»",
+            "That evening I find Semyon without a single joke, perched beside a warm boiler pipe packing sugar from his own ration and mittens for Sverdlovsk. \"For my little sister Nadya... Her lungs never recovered after the evacuation. Oh, and in the parcel ledger I spotted our second clue: **'Sova'** types messages on a German typewriter with a crooked letter 'e'!\""
           )
         }
       ],
       choices: () => [
         {
-          label: L("Покласти в його посилку свої апельсини й стиснути його теплу долоню: «Більше не носи все сам, Семене. Я поруч».", "Tuck your own oranges into his parcel and clasp his warm hand: \"Stop carrying everything alone, Semyon. I'm right here.\""),
-          tag: L("Серце до серця", "Heart to Heart"),
-          effects: { affection: { bubnov: 18 }, moleClue: 1, rubles: -4, compass: 1 },
-          next: "bubnov_ch_2_warm"
+          label: L("Покласти в його посилку свої апельсини й міцно обійняти друга по-братськи.", "Tuck your own oranges into his parcel and clap your friend warmly on the back."),
+          tag: L("Братня допомога й доказ", "Brotherhood & Clue"),
+          effects: { moleClue: 1, rubles: -4, compass: 1, battalion: 6 },
+          next: "week_after_weekday"
         },
         {
           label: L("«Добре, зачіпку записав. Не засиджуйся тут, щоб комендатура не оштрафувала».", "\"Good, I logged the clue. Don't linger here or the duty officer will fine us.\""),
           tag: L("Суха обережність", "Dry Caution"),
-          effects: { affection: { bubnov: -6 }, moleClue: 1 },
+          effects: { moleClue: 1, suspicion: -2 },
           next: "week_after_weekday"
         }
       ]
-    },
-
-    bubnov_ch_2_warm: {
-      bg: "boiler",
-      music: "tender",
-      lines: () => [
-        {
-          stage: { center: { char: "bubnov", mood: L("Розчулений рум'янець", "Touched & Blushing"), emote: "💗" } },
-          speaker: "bubnov",
-          text: L(
-            "У куточках його добрих очей блищать сльози. Семен міцно обіймає мене — пахне теплим хлібом, чаєм і березовим димом. «Ох, Петре... Усі бачать у мені лише кумедного «Балаганова», а ти перший побачив просто чоловіка з серцем. Дякую тобі, рідний».",
-            "Tears glisten at the corners of his kind eyes. Semyon pulls me into a bear-warm embrace smelling of rye bread, tea, and birch smoke. \"Oh, Petro... Everyone only sees funny 'Balaganov,' and you're the very first person who saw a man with a heart. Thank you, my dear.\""
-          )
-        }
-      ],
-      next: "week_after_weekday"
     },
 
     bubnov_ch_3: {
@@ -409,102 +386,13 @@
           stage: { center: { char: "bubnov", mood: L("Зосереджений захисник", "Steady & Brave"), emote: "🔍" } },
           speaker: "bubnov",
           text: L(
-            "У трамвайному депо Зарічного Семен дістає третю й вирішальну зачіпку: таємний графік радіопередач **«Сови»**, який він переписав, вдавши, ніби рахує мішки з картоплею! «Тепер ніхто не підставить ні тебе, ні наших дівчат, Петре!»",
-            "By Zarechny's tram depot, Semyon produces the third decisive clue: **'Sova's'** secret dispatch schedule, copied by heart while pretending to count potato sacks! \"Now nobody can frame you or our friends, Petro!\""
+            "У трамвайному депо Зарічного Семен дістає третю й вирішальну зачіпку: таємний графік радіопередач **«Сови»**, який він переписав, вдавши, ніби рахує мішки з картоплею! «Тепер ніхто не підставить ні тебе, ні наших друзів, Петре! Балаганов своїх не здає!»",
+            "By Zarechny's tram depot, Semyon produces the third decisive clue: **'Sova's'** secret dispatch schedule, copied by heart while pretending to count potato sacks! \"Now nobody can frame you or our friends, Petro! Balaganov never lets his crew down!\""
           )
         }
       ],
-      effects: { affection: { bubnov: 16 }, moleClue: 1, suspicion: -6 },
+      effects: { moleClue: 1, suspicion: -8, rubles: 8 },
       next: "week_after_weekday"
-    },
-
-    bubnov_ch_4: {
-      chapter: () => L("СЕМЕН «БАЛАГАНОВ» • РОЗДІЛ 4: ТЕПЛО БІЛЯ ГРУБКИ", "SEMYON 'BALAGANOV' • CH. 4: WARMTH BY THE STOVE"),
-      bg: "cafeteria",
-      music: "tender",
-      lines: () => [
-        {
-          stage: { center: { char: "bubnov", mood: L("Ніжне зізнання", "Shy Devotion"), emote: "💗" } },
-          speaker: "bubnov",
-          text: L(
-            "Пізно ввечері, коли їдальня тихо дихає теплом печі, Семен наливає нам по склянці міцного чаю з малиновим варенням і бере мою руку у свої широкі теплі долоні. «Знаєш, Петре, я не красень із кіноафіші й не академік... Але я вмію зігрівати людей у найлютіший мороз. Якщо дозволиш — я хочу бути твоїм домом».",
-            "Late at night as the stove radiates gentle warmth through the quiet dining hall, Semyon pours two glasses of raspberry tea and wraps my hand inside his broad, warm palms. \"I know I'm no matinee idol or academician, Petro... Yet I know how to keep the people I love warm through the fiercest frost. If you'll let me—I want to be your home.\""
-          )
-        }
-      ],
-      choices: () => [
-        {
-          label: L("Схилити голову йому на груди й поцілувати його в щоку: «З тобою мені тепліше, ніж біля будь-якого вогнища, Семене».", "Rest your head against his chest and kiss his warm cheek: \"You make me warmer than any hearth on earth, Semyon.\""),
-          tag: L("Прийняти його любов", "Accept His Love"),
-          effects: { affection: { bubnov: 22 }, compass: 1, flags: { bubnovConfessed: true } },
-          next: "week_after_weekday"
-        },
-        {
-          label: L("Дружньо поплескати його по плечу: «Ти найкращий друг, Семене, але давай залишимося просто друзями».", "Pat his shoulder affectionately: \"You're my dearest friend, Semyon—let's keep it friendship.\""),
-          tag: L("Залишитися друзями", "Stay Friends"),
-          effects: { affection: { bubnov: -10 } },
-          next: "week_after_weekday"
-        }
-      ]
-    },
-
-    max_love_bubnov: {
-      chapter: () => L("ТАЄМНИЙ ВЕЧІР СЕРЦЯ • СЕМЕН «БАЛАГАНОВ» БУБНОВ", "SECRET HEART-BOND • SEMYON 'BALAGANOV' BUBNOV"),
-      bg: "cafeteria",
-      music: "lullaby",
-      clearStage: true,
-      lines: () => [
-        {
-          text: L(
-            "У тихому затишному закутку біля теплої кахляної грубки потріскують березові дрова, а над двома срібними підсклянниками в'ється ароматна пара яблучного чаю.",
-            "In a quiet corner beside the tiled birch-wood stove, glowing embers crackle softly while fragrant steam curls above two silver-rimmed tea glasses."
-          )
-        },
-        {
-          cg: "cg_max_bubnov",
-          sfx: "heart",
-          speaker: "bubnov",
-          text: L(
-            "Загорнувши нас обох в одну товсту картату вовняну ковдру, Семен із сором'язливим, неймовірно ніжним рум'янцем притуляє чоло до мого чола: «Ніяких жартів цієї ночі, Петре... Просто дозволь обіймати тебе й слухати, як за вікном співає зима — бо всередині у нас уже весна».",
-            "Tucking one thick plaid wool blanket snug around both our shoulders, Semyon blushes with unexpected, disarming tenderness and rests his forehead gently against mine: \"No jokes tonight, Petro... Just let me hold you and listen to the snow outside—because right here in your arms, it's already spring.\""
-          )
-        }
-      ],
-      effects: { affection: { bubnov: 15 }, noRivalry: true, flags: { maxLove_bubnov: true } },
-      next: "week_after_weekday"
-    },
-
-    finale_bubnov_1: {
-      chapter: () => L("ФІНАЛ • ЗОЛОТИЙ ВЕЧІР ІЗ СЕМЕНОМ «БАЛАГАНОВИМ»", "FINALE • GOLDEN EVENING WITH SEMYON 'BALAGANOV'"),
-      bg: "kupala_bg",
-      music: "tender",
-      lines: () => [
-        {
-          stage: { center: { char: "bubnov", mood: L("Щаслива усмішка", "Radiant Smile"), emote: "💗" } },
-          speaker: "bubnov",
-          text: L(
-            "На березі Чусової Семен простягає мені щойно спечений пиріг із вишнями та польовий букет. «Надя одужує, «Сову» зупинено, а ми з тобою живі й вільні, Петре! Куди поїдемо після цього літа — до Одеси, Києва чи на тиху дачу з великим самоваром?»",
-            "By the glowing Chusovaya bank, Semyon offers me a fresh cherry pie and a fistful of meadow flowers. \"Nadya is recovering, 'Sova' is stopped, and we are alive and free, Petro! Where shall we go after this summer—Odessa, Kyiv, or a quiet cottage with the biggest brass samovar in Ukraine?\""
-          )
-        }
-      ],
-      next: "finale_bubnov_2"
-    },
-
-    finale_bubnov_2: {
-      bg: "river",
-      music: "tender",
-      lines: () => [
-        {
-          cg: "cg_max_bubnov",
-          sfx: "heart",
-          text: L(
-            "У світлому київському домі, де завжди пахне свіжими пиріжками, хрусткими огірками та малиновим чаєм, Семен щодня зустрічає наших друзів із шарашки своїм непереможним сміхом — а ввечері, коли гості розходяться, ділить зі мною один плед і найспокійніше щастя у світі.",
-            "In a sunlit Kyiv home that forever smells of warm cherry pies, crisp pickles, and raspberry tea, Semyon greets our old monastery friends every week with his invincible laugh—and every night after the guests depart, he shares one plaid blanket and the quietest happiness on earth with me."
-          )
-        }
-      ],
-      ending: "bubnov_end"
     }
   });
 })();
@@ -591,7 +479,7 @@
           stage: { center: { char: "rajesh", mood: L("Промениста усмішка", "Radiant Summer Smile"), emote: "☀️" } },
           speaker: "rajesh",
           text: L(
-            "Високий, завжди усміхнений доктор Раджеш із Університету дружби народів розливає по кухлях запашний калькуттський масала-чай із кардамоном і гвоздикою. «Професоре Петре! У вас на Уралі мінус тридцять, але ви грієтеся серцями, неначе біля Гангу в травні!»",
+            "Високий, завжди усміхнений доктор Раджеш із Університету дружби народів розливає по склянках запашний калькуттський масала-чай із кардамоном і гвоздикою. «Професоре Петре! У вас на Уралі мінус тридцять, але ви грієтеся серцями, неначе біля Гангу в травні!»",
             "Tall, perpetually radiant Dr. Rajesh from the People's Friendship University pours steaming Calcutta masala chai fragrant with cardamom and cloves. \"Professor Petro! Outside it is minus thirty in the Urals, yet inside this room everyone warms each other like May sunlight on the Ganges!\""
           )
         },
@@ -605,39 +493,183 @@
       ],
       choices: () => [
         {
-          label: L("Підняти кухоль масала-чаю: «Сьогодні тобі не треба грати сонце одному, Радже. Розкажи мені про ваш манговий сад».", "Raise your mug of masala chai: \"You don't have to be summer alone tonight, Raj. Tell me about your mother's mango orchard.\""),
-          tag: L("Щире братерство", "True Brotherhood"),
-          effects: { bimba: 8, samizdat: 2, suspicion: -4, affection: { nino: 5, gena: 5 } },
+          label: L("Підняти склянку масала-чаю й торкнутися його руки: «Сьогодні тобі не треба бути літом наодинці, Радже. Розкажи мені про ваш манговий сад».", "Raise your glass of masala chai and touch his sleeve: \"You don't have to be summer alone tonight, Raj. Tell me about your mother's mango orchard.\""),
+          tag: L("Тепле зближення", "Warm Closeness"),
+          effects: { affection: { rajesh: 16 }, bimba: 6, samizdat: 2, suspicion: -4 },
           next: "week_after_weekday"
         },
         {
           label: L("«Дякую за чай, Раджеше, але тримай закордонні листи подалі від столу — інспектори скрізь».", "\"Thanks for the chai, Rajesh, but hide foreign letters—auditors are everywhere.\""),
-          tag: L("Сувора пересторога", "Cautious Warning"),
-          effects: { suspicion: -6, compass: -1 },
+          tag: L("Холодна пересторога", "Cold Warning"),
+          effects: { affection: { rajesh: -10 }, resentment: { rajesh: 1 }, suspicion: -4, compass: -1 },
+          next: "rajesh_ch_1_hurt"
+        }
+      ]
+    },
+
+    rajesh_ch_1_hurt: {
+      bg: "cafeteria",
+      music: "drama",
+      lines: () => [
+        {
+          stage: { center: { char: "rajesh", mood: L("Стримана печаль", "Quietly Hurt"), emote: "…" } },
+          speaker: "rajesh",
+          text: L(
+            "На мить його легендарна сонячна усмішка тьмяніє. Раджеш мовчки ховає маминого листа глибше до кишені й чемно киває: «Ви маєте рацію, професоре. Обережність понад усе». Від його столу раптом повіває справжньою уральською зимою.",
+            "For one telling second his legendary summer smile fades. Rajesh quietly tucks his mother's letter deep into his pocket and bows politely: \"You are quite right, Professor. Caution above all.\" Suddenly the table feels as cold as the snow outside."
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    },
+
+    rajesh_ch_2: {
+      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 2: ТАГОР ПРИ СВІЧКАХ", "DR. RAJESH 'RAJ' • CH. 2: TAGORE BY CANDLELIGHT"),
+      bg: "lab",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: { center: { char: "rajesh", mood: L("Тепла мудрість", "Warm Poet"), emote: "📖" } },
+          speaker: "rajesh",
+          text: L(
+            "При світлі свічки Раджеш тихо читає напам'ять вірші Рабіндраната Тагора, а потім просить мене прочитати у відповідь український вірш: «Де розум без страху, і голова піднята високо...» Коли я вимовляю рядки Лесі Українки, його очі спалахують теплом, а щоки ледь помітно шаріються.",
+            "By warm candlelight Rajesh recites Rabindranath Tagore from memory, then asks me to answer with a Ukrainian poem: *\"Where the mind is without fear and the head is held high...\"* As I speak Lesya Ukrainka's lines, his dark eyes glow and a soft blush warms his cheeks."
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Взяти його за руку поверх розгорнутої книжки: «Наші мови звучать як одна пісня, Радже».", "Lay your hand over his on the open book: \"Our two languages sound like one song, Raj.\""),
+          tag: L("Єдність душ", "Kindred Hearts"),
+          effects: { affection: { rajesh: 18 }, bimba: 6, samizdat: 3, compass: 1 },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("«Гарні вірші, але нам ще треба перевірити інтеграли для ранкового звіту».", "\"Lovely poetry, though we really ought to finish the morning integrals instead.\""),
+          tag: L("Суха дистанція", "All Business"),
+          effects: { affection: { rajesh: -6 }, bimba: 5 },
           next: "week_after_weekday"
         }
       ]
     },
 
-    rajesh_ch_2: {
-      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 2: ВЕЧІР ІНДІЙСЬКОЇ ПОЕЗІЇ", "DR. RAJESH 'RAJ' • CH. 2: TAGORE BY CANDLELIGHT"),
-      bg: "lab",
-      music: "lullaby",
+    rajesh_ch_3: {
+      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 3: ЩИТ ПЕРЕД БУРЕЮ", "DR. RAJESH 'RAJ' • CH. 3: STANDING BESIDE YOU"),
+      bg: "monastery_winter",
+      music: "tender",
       lines: () => [
         {
-          stage: {
-            left: { char: "rajesh", mood: L("Тепла мудрість", "Warm Poet"), emote: "📖" },
-            right: { char: "lev", mood: L("Замислена посмішка", "Deeply Moved"), emote: "✨" }
-          },
+          stage: { center: { char: "rajesh", mood: L("Незламна ніжність", "Steadfast Devotion"), emote: "✨" } },
           speaker: "rajesh",
           text: L(
-            "При світлі лампи Раджеш читає напам'ять вірші Рабіндраната Тагора, а поруч слухають Лев Бергер, Гена, Софія й Ніно: «Де розум без страху, і голова піднята високо...» Уперше за всю зиму навіть вітер за стінами монастиря здається лагіднішим.",
-            "By warm lamplight Rajesh recites Rabindranath Tagore from memory while Lev Berger, Gena, Sofiya, and Nino listen spellbound: *\"Where the mind is without fear and the head is held high...\"* For one luminous hour, even the Ural wind outside sounds gentle."
+            "У найлютіший мороз на подвір'ї Раджеш накидає свій товстий жовто-бордовий шарф просто мені на плечі, хоча сам стоїть у легкому пальті. «Московський комісар сьогодні натякав, щоб я перевівся в інший інститут і залишив вашу групу, Петре. Я відповів йому з найширшою посмішкою: моя наука й моє серце залишаються там, де Петро Болбочан».",
+            "In biting frost across the snowy courtyard, Rajesh wraps his own thick gold-and-crimson scarf right around my shoulders despite his light coat. \"A Moscow commissioner offered to transfer me to an easier institute away from your group today, Petro. I gave him my brightest smile and told him: my physics—and my heart—stay right beside Petro Bolbochan.\""
           )
         }
       ],
-      effects: { bimba: 8, samizdat: 3, compass: 1 },
+      choices: () => [
+        {
+          label: L("Поділити шарф на двох і пригорнутися до його теплого плеча: «Тоді не мерзни сам — іди сюди, моє сонце».", "Wrap the long scarf around both of you and lean against his warm shoulder: \"Then don't freeze alone—come close, my sunshine.\""),
+          tag: L("Спільне тепло", "Shared Warmth"),
+          effects: { affection: { rajesh: 20 }, suspicion: -5, bimba: 6 },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Повернути шарф: «Не ризикуй своєю стипендією заради нашої шарашки, Радже».", "Hand back the scarf: \"Don't risk your fellowship over this sharashka, Raj.\""),
+          tag: L("Стримана відмова", "Guarded Retreat"),
+          effects: { affection: { rajesh: -8 }, resentment: { rajesh: 1 } },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    rajesh_ch_4: {
+      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 4: ОБІТНИЦЯ ПІД СНІГОМ", "DR. RAJESH 'RAJ' • CH. 4: VOW BENEATH THE SNOW"),
+      bg: "monastery_spring",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "rajesh", mood: L("Щирий рум'янець", "Heartfelt Blush"), emote: "💗" } },
+          speaker: "rajesh",
+          text: L(
+            "Під першими білими яблуневими квітами у монастирському саду Раджеш тримає в долонях дві теплі склянки масала-чаю й дивиться на мене так ніжно, що подих перехоплює. «У Калькутті кажуть: справжнє тепло не боїться відстаней. Петре... коли ця війна й зима закінчаться, чи поїдеш ти зі мною туди, де ми зможемо любити одне одного відкрито й без страху?»",
+            "Beneath the first white apple blossoms in the monastery orchard, Rajesh holds two warm glasses of masala chai and looks at me with a tenderness that steals my breath. \"In Calcutta we say true warmth fears no distance. Petro... when this war and winter finally end, will you walk into the sunlight with me—where we can love each other freely without fear?\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Ніжно обійняти його й поцілувати під яблуневим цвітом: «Я піду з тобою хоч до самої Калькутти, Радже».", "Draw him close and kiss him softly beneath the apple blossoms: \"I'd follow your smile all the way to Calcutta, Raj.\""),
+          tag: L("Зізнання серця", "Heart's Promise"),
+          effects: { affection: { rajesh: 22 }, compass: 1, flags: { rajeshConfessed: true } },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Сумно усміхнутися: «Ти найсвітліший друг у моєму житті, Радже, але ми маємо лишитися друзями».", "Smile sadly: \"You are the brightest friend in my life, Raj, but we should stay friends.\""),
+          tag: L("Дружня межа", "Stay Friends"),
+          effects: { affection: { rajesh: -10 } },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    max_love_rajesh: {
+      chapter: () => L("ТАЄМНИЙ ВЕЧІР СЕРЦЯ • Д-Р РАДЖЕШ «РАДЖ» ЧАТТЕРДЖІ", "SECRET HEART-BOND • DR. RAJESH 'RAJ' CHATTERJEE"),
+      bg: "lab",
+      music: "lullaby",
+      clearStage: true,
+      lines: () => [
+        {
+          text: L(
+            "Опівночі у тихій дерев'яній мансарді за стрілчастим вікном кружляє тихий сніг, а золоте світло настільної лампи зігріває томик віршів Тагора та дві склянки пряного кардамонового масала-чаю.",
+            "At midnight in the quiet timber attic study, soft snow drifts past the arched stone window while golden lamplight warms a volume of Tagore poetry and two steaming glasses of spiced cardamom masala chai."
+          )
+        },
+        {
+          cg: "cg_max_rajesh",
+          sfx: "heart",
+          speaker: "rajesh",
+          text: L(
+            "У м'якому кремовому светрі, без жодної захисної маски, Раджеш із глибоким ніжним рум'янцем схиляє голову мені на плече й обережно накриває мою долоню своєю: «Увесь цей час я намагався зігріти кожного в замку... а зігріти мене самого зміг лише ти, Петре. Залишся поруч до світанку».",
+            "In his soft cream knit sweater, every ounce of brave façade resting peacefully aside, Rajesh blushes deeply, leans his cheek tenderly against my shoulder, and covers my hand with his: \"All winter I tried to be the sun for everyone in this castle... yet only you knew how to warm *me*, Petro. Stay right here with me until dawn.\""
+          )
+        }
+      ],
+      effects: { affection: { rajesh: 15 }, noRivalry: true, flags: { maxLove_rajesh: true } },
       next: "week_after_weekday"
+    },
+
+    finale_rajesh_1: {
+      chapter: () => L("ФІНАЛ • СОНЯЧНИЙ ОБРІЙ ІЗ Д-РОМ РАДЖЕШЕМ", "FINALE • SUNLIT HORIZON WITH DR. RAJESH"),
+      bg: "kupala_bg",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "rajesh", mood: L("Сяйво Купальської ночі", "Radiant Firelight"), emote: "💗" } },
+          speaker: "rajesh",
+          text: L(
+            "У білій вишиванці при світлі купальської ватри Раджеш простягає мені два закордонні наукові запрошення від самого Сатьєндри Бозе та усміхається зі сльозами радості: «Між Києвом і Калькуттою більше немає стін, Петре! Стрибнімо через вогнище разом — просто у наше вічне літо!»",
+            "Wearing a white embroidered vyshyvanka beside the glowing Kupala bonfire, Rajesh holds out two international physics fellowship invitations signed by Satyendra Nath Bose himself, smiling through joyful tears: \"No more walls between Kyiv and Calcutta, Petro! Leap the bonfire with me—straight into our endless summer!\""
+          )
+        }
+      ],
+      next: "finale_rajesh_2"
+    },
+
+    finale_rajesh_2: {
+      bg: "river",
+      music: "tender",
+      lines: () => [
+        {
+          cg: "cg_max_rajesh",
+          sfx: "heart",
+          text: L(
+            "Під шепіт теплого бенгальського дощу на сонячній веранді в тіні мангових дерев наші студенти сперечаються про мирну квантову статистику, а щовечора Раджеш ставить на стіл дві склянки запашного масала-чаю й тихо торкається моєї долоні: «Зима минула назавжди, коханий».",
+            "Beneath warm monsoon rain on a mango-shaded veranda, our students debate peaceful quantum statistics by day—and every twilight Rajesh sets down two steaming glasses of cardamom masala chai and laces his fingers through mine: \"Winter is gone forever, my love.\""
+          )
+        }
+      ],
+      ending: "rajesh_end"
     },
 
     cat_shift_1: {
@@ -693,10 +725,10 @@
 
   // Hidden preference matrix (never shown in UI — players figure out each person's personality!)
   const VENUE_STYLE = {
-    dancefloor: { bold: ["valeria", "darya", "klava", "nino"], shy: ["sofiya", "marta", "gena", "bubnov"] },
-    photo_atelier: { playful: ["klava", "nino", "bubnov", "marta"], tender: ["valeria", "sofiya", "darya", "gena"] },
-    chess_park: { serious: ["valeria", "marta", "gena", "sofiya"], rowdy: ["darya", "klava", "nino", "bubnov"] },
-    shooting_gallery: { competitive: ["valeria", "darya", "gena", "marta"], sweet: ["sofiya", "klava", "nino", "bubnov"] }
+    dancefloor: { bold: ["valeria", "darya", "klava", "nino"], shy: ["sofiya", "marta", "gena", "rajesh"] },
+    photo_atelier: { playful: ["klava", "nino", "rajesh", "marta"], tender: ["valeria", "sofiya", "darya", "gena"] },
+    chess_park: { serious: ["valeria", "marta", "gena", "rajesh"], rowdy: ["darya", "klava", "nino", "sofiya"] },
+    shooting_gallery: { competitive: ["valeria", "darya", "gena", "marta"], sweet: ["sofiya", "klava", "nino", "rajesh"] }
   };
 
   Object.assign(window.STORY_SCENES, {
@@ -980,7 +1012,7 @@
           )
         }
       ],
-      effects: { samizdat: 6, battalion: 10, compass: 2, suspicion: 6, affection: { klava: 8, sofiya: 8, bubnov: 10 }, noRivalry: true },
+      effects: { samizdat: 6, battalion: 10, compass: 2, suspicion: 6, affection: { klava: 8, sofiya: 8 }, noRivalry: true },
       next: (st) => { st.week = 6; return "week_weekday_hub"; }
     },
 
@@ -1000,7 +1032,7 @@
           )
         }
       ],
-      effects: { bimba: 14, rubles: 10, suspicion: -6, affection: { marta: 8, nino: 8, gena: 10 }, noRivalry: true },
+      effects: { bimba: 14, rubles: 10, suspicion: -6, affection: { marta: 8, nino: 8, gena: 10, rajesh: 10 }, noRivalry: true },
       next: (st) => { st.week = 6; return "week_weekday_hub"; }
     },
 
@@ -1054,7 +1086,7 @@
           )
         }
       ],
-      effects: { rubles: -6, affection: { valeria: 6, darya: 6, nino: 8, bubnov: 8, gena: 8 }, noRivalry: true },
+      effects: { rubles: -6, affection: { valeria: 6, darya: 6, nino: 8, rajesh: 8, gena: 8 }, noRivalry: true },
       next: (st) => { st.week = 15; return "week_weekday_hub"; }
     },
 
@@ -1125,7 +1157,7 @@
           )
         }
       ],
-      effects: { battalion: 12, rubles: 10, affection: { darya: 8, klava: 8, nino: 8, bubnov: 8 }, noRivalry: true },
+      effects: { battalion: 12, rubles: 10, affection: { darya: 8, klava: 8, nino: 8, rajesh: 10 }, noRivalry: true },
       next: (st) => { st.week = 24; return "week_weekday_hub"; }
     },
 
@@ -1204,7 +1236,7 @@
           { id: "klava", ukName: "Клава Зайцева", enName: "Klava Zaitseva", subUk: "Сміється з усіх страшилок", subEn: "Laughing at every shadow" },
           { id: "nino", ukName: "Ніно Кіпіані", enName: "Nino Kipiani", subUk: "Ховається за твоєю спиною", subEn: "Peeking over your shoulder" },
           { id: "gena", ukName: "Аспірант Гена", enName: "Aspirant Gena", subUk: "Несе ліхтар і клянеться, що не боїться", subEn: "Lantern-bearer swearing he's fearless" },
-          { id: "bubnov", ukName: "Семен «Балаганов»", enName: "Semyon 'Balaganov'", subUk: "З ліхтариком і кружкою для сміливості", subEn: "Flashlight, mug & nervous jokes" }
+          { id: "rajesh", ukName: "Д-р Раджеш «Радж»", enName: "Dr. Rajesh 'Raj'", subUk: "Із термосом масала-чаю й теплою усмішкою", subEn: "Warm thermos of masala chai & steady smile" }
         ];
         return partners.map((p) => ({
           cardImg: window.CHARACTERS[p.id].img,
@@ -1271,8 +1303,8 @@
               right: { char: "cat", mood: L("Переможне «Мяу!»", "Triumphant Meow!"), emote: "🐾" }
             },
             text: L(
-              `Спалах сірника освітлює «лісового привида»: на моховому камені сидить пухнастий кіт Шредінгер у вишитому шарфику, а з-за сосни, давлячись від сміху, вилазять Раджеш і Дар'я з білим простирадлом! ${p.shortName} сміється крізь рум'янець і міцно стискає мою руку: «Ти не здригнувся ані на мить, Петре... Біля багаття посидиш сьогодні поруч зі мною?»`,
-              `The match flame reveals our 'forest phantom': fluffy Comrade Schrödinger perched royally on Echo Stone while Rajesh and Darya tumble out from behind a pine tree choking with laughter under a white bedsheet! ${p.shortName} laughs through a bright blush and squeezes my fingers tight: \"You didn't flinch once, Petro... Will you sit right beside me by the campfire tonight?\"`
+              `Спалах сірника освітлює «лісового привида»: на моховому камені сидить пухнастий кіт Шредінгер у вишитому шарфику, а з-за сосни, давлячись від сміху, вилазять Семен «Балаганов» і Дар'я з білим простирадлом! ${p.shortName} сміється крізь рум'янець і міцно стискає мою руку: «Ти не здригнувся ані на мить, Петре... Біля багаття посидиш сьогодні поруч зі мною?»`,
+              `The match flame reveals our 'forest phantom': fluffy Comrade Schrödinger perched royally on Echo Stone while Semyon 'Balaganov' and Darya tumble out from behind a pine tree choking with laughter under a white bedsheet! ${p.shortName} laughs through a bright blush and squeezes my fingers tight: \"You didn't flinch once, Petro... Will you sit right beside me by the campfire tonight?\"`
             )
           }
         ];
@@ -1290,8 +1322,8 @@
           {
             stage: { center: { char: pid, mood: L("Холодне розчарування", "Stung Disappointment"), emote: "❄️" } },
             text: L(
-              `Коли за хвилину з лісу виходять усміхнені Раджеш із котом Шредінгером, а слідом — ображена ${p.shortName}, біля багаття западає незручна тиша. «Значить, у темряві ти кидаєш своїх, Петре?» — кидає ${p.shortName} і сідає на інший бік вогнища. Довго доведеться повертати цю довіру...`,
-              `A minute later Rajesh strolls out holding Comrade Schrödinger, followed by a quietly hurt ${p.shortName}. Awkward silence falls over the campfire. \"So when the dark closes in, you leave your partner behind, Petro?\" ${p.shortName} asks softly and sits on the far side of the fire. That trust won't heal easily...`
+              `Коли за хвилину з лісу виходять усміхнені Балаганов із котом Шредінгером, а слідом — ображена ${p.shortName}, біля багаття западає незручна тиша. «Значить, у темряві ти кидаєш своїх, Петре?» — кидає ${p.shortName} і сідає на інший бік вогнища. Довго доведеться повертати цю довіру...`,
+              `A minute later Balaganov strolls out holding Comrade Schrödinger, followed by a quietly hurt ${p.shortName}. Awkward silence falls over the campfire. \"So when the dark closes in, you leave your partner behind, Petro?\" ${p.shortName} asks softly and sits on the far side of the fire. That trust won't heal easily...`
             )
           }
         ];

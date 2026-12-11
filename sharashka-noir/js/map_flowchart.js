@@ -216,7 +216,7 @@
       klava_end: L("Оберіть Клаву на Купала", "Choose Klava at Kupala"),
       nino_end: L("Оберіть Ніно на Купала", "Choose Nino at Kupala"),
       gena_end: L("Оберіть Аспіранта Гену на Купала", "Choose Aspirant Gena at Kupala"),
-      bubnov_end: L("Оберіть Семена «Балаганова» на Купала", "Choose Semyon 'Balaganov' at Kupala"),
+      rajesh_end: L("Оберіть д-ра Раджеша на Купала", "Choose Dr. Rajesh at Kupala"),
       harem_end: L("Глибока довіра з більшістю команди, 0 ображених", "Deep trust across the team, 0 estranged"),
       collaborator_end: L("Світогляд Захисного Порядку на Купала", "Protective Order worldview at Kupala"),
       blood_crypt_end: L("Таємниця крипти + нерозкрита «Сова»", "Crypt Cover-Up + 'Sova' not turned"),

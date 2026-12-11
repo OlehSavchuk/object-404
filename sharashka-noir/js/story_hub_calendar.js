@@ -83,9 +83,9 @@
           { id: "klava", maxCh: 6, labelEn: "Klava Zaitseva", labelUk: "Клава Зайцева", subEn: "Boiler Speakeasy", subUk: "Підпільна котельня", prefix: "klava_ch_" },
           { id: "nino", maxCh: 5, labelEn: "Nino Kipiani", labelUk: "Ніно Кіпіані", subEn: "Khachapuri Ovens & Cellar", subUk: "Хачапурі й винний льох", prefix: "nino_ch_" },
           { id: "gena", maxCh: 4, labelEn: "Aspirant Gena", labelUk: "Аспірант Гена", subEn: "Blackboard & Attic Study", subUk: "Дошка та мансарда", prefix: "gena_ch_" },
-          { id: "bubnov", maxCh: 4, labelEn: "Semyon 'Balaganov'", labelUk: "Семен «Балаганов»", subEn: "Supply Vault & 'Sova' Clues", subUk: "Комора, огірки й «Сова»", prefix: "bubnov_ch_" },
+          { id: "rajesh", maxCh: 4, labelEn: "Dr. Rajesh 'Raj'", labelUk: "Д-р Раджеш «Радж»", subEn: "Calcutta Masala Chai & Stars", subUk: "Масала-чай і поезія", prefix: "rajesh_ch_" },
+          { id: "bubnov", maxCh: 3, labelEn: "Semyon 'Balaganov'", labelUk: "Семен «Балаганов»", subEn: "Pickles & 'Sova' Clues", subUk: "Огірки й докази «Сови»", prefix: "bubnov_ch_" },
           { id: "lev", maxCh: 4, labelEn: "Prof. Lev Berger", labelUk: "Проф. Лев Бергер", subEn: "Theoretical Seminar", subUk: "Теоретичний семінар", prefix: "lev_seminar_" },
-          { id: "rajesh", maxCh: 2, labelEn: "Dr. Rajesh 'Raj'", labelUk: "Д-р Раджеш «Радж»", subEn: "Calcutta Masala Chai", subUk: "Калькуттський масала-чай", prefix: "rajesh_ch_" },
           { id: "ostap", maxCh: 6, labelEn: "Prof. Ostap & Chumak", labelUk: "Проф. Остап і Чумак", subEn: "Barracks Stove & 312th", subUk: "Барак і 312-й батальйон", prefix: "ostap_ch_" },
           { id: "cat", maxCh: 1, labelEn: "Comrade Schrödinger", labelUk: "Кіт Шредінгер", subEn: "Warm Vacuum Tubes", subUk: "Теплі лампи в залі", prefix: "cat_shift_" }
         ];
@@ -288,7 +288,7 @@
           { id: "klava", ukText: "Клава Зайцева", enText: "Klava Zaitseva", subUk: "Одеська душа підпілля", subEn: "Odessa Smuggler" },
           { id: "nino", ukText: "Ніно Кіпіані", enText: "Nino Kipiani", subUk: "Кахетинська гурманка", subEn: "Kakhetian Gourmet" },
           { id: "gena", ukText: "Аспірант Гена", enText: "Aspirant Gena", subUk: "Запальний фізик", subEn: "Fiery Grad Student" },
-          { id: "bubnov", ukText: "Семен «Балаганов»", enText: "Semyon 'Balaganov'", subUk: "Добрий лисий рахівник", subEn: "Warm-Hearted Clerk" }
+          { id: "rajesh", ukText: "Д-р Раджеш «Радж»", enText: "Dr. Rajesh 'Raj'", subUk: "Сонце Калькутти", subEn: "Calcutta Summer Smile" }
         ];
         const out = heroines
           .filter((h) => !isEst(h.id))
@@ -303,10 +303,10 @@
             next: "week_date_venue_hub"
           }));
         out.push({
-          cardImg: "assets/chars/rajesh.jpg",
+          cardImg: "assets/chars/bubnov.jpg",
           cardPortrait: true,
-          cardSub: uk ? "Проф. Бергер, Радж і кіт" : "Prof. Berger, Raj & Cat",
-          label: uk ? "Залишитися в монастирі на чай" : "Quiet Monastery Chai & Chess",
+          cardSub: uk ? "Балаганов, проф. Бергер і кіт" : "Balaganov, Prof. Berger & Cat",
+          label: uk ? "Залишитися в монастирі на чай" : "Quiet Monastery Tea & Chess",
           effects: { bimba: 6, suspicion: -5, rubles: 6 },
           next: "week_end_step"
         });

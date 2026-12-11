@@ -99,7 +99,7 @@
       klava: 0,
       nino: 0,
       gena: 0,
-      bubnov: 0
+      rajesh: 0
     },
     flags: {},
     affection: {
@@ -110,7 +110,7 @@
       klava: 15,
       nino: 16,
       gena: 15,
-      bubnov: 16
+      rajesh: 17
     },
     stage: {
       left: null,
@@ -133,7 +133,7 @@
   let textSpeed = localStorage.getItem("object404_text_speed") || "normal";
   let uiHidden = false;
   let rollbackStack = [];
-  const EXPRESSION_HEROES = new Set(["valeria", "sofiya", "darya", "marta", "klava", "nino", "gena", "bubnov"]);
+  const EXPRESSION_HEROES = new Set(["valeria", "sofiya", "darya", "marta", "klava", "nino", "gena", "rajesh", "bubnov"]);
 
   function resolvePortraitImg(charInfo, slotData) {
     if (!charInfo || !EXPRESSION_HEROES.has(charInfo.id)) return charInfo.img;
@@ -1254,7 +1254,7 @@
       klava_end: "klava",
       nino_end: "nino",
       gena_end: "gena",
-      bubnov_end: "bubnov"
+      rajesh_end: "rajesh"
     };
     const hId = endToHero[endingId];
     if (hId && (state.affection[hId] || 0) >= 85) {
@@ -1888,7 +1888,7 @@
       state,
       (charId) => {
         if (state.sceneId !== "week_weekday_hub") return;
-        const maxMap = { nino: 5, gena: 4, bubnov: 4, lev: 4, rajesh: 2, cat: 1 };
+        const maxMap = { nino: 5, gena: 4, rajesh: 4, bubnov: 3, lev: 4, cat: 1 };
         const maxCh = maxMap[charId] || 6;
         const cur = (state.charChapter && state.charChapter[charId]) || 1;
         const res = (state.resentment && state.resentment[charId]) || 0;

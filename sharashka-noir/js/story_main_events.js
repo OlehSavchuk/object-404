@@ -811,12 +811,12 @@ Object.assign(window.STORY_SCENES, {
           next: "finale_gena_1"
         },
         {
-          cardImg: "assets/chars/bubnov.jpg",
+          cardImg: "assets/chars/rajesh.jpg",
           cardPortrait: true,
-          cardSub: uk ? "Вишневий пиріг і теплий дім" : "Warm Hearth & Home",
-          label: uk ? "Семен «Балаганов» Бубнов" : "Semyon 'Balaganov' Bubnov",
-          tag: uk ? "Фінал Семена 🥒" : "Balaganov Finale 🥒",
-          next: "finale_bubnov_1"
+          cardSub: uk ? "Масала-чай і сонячна Калькутта" : "Cardamom Dawn & Calcutta",
+          label: uk ? "Д-р Раджеш «Радж» Чаттерджі" : "Dr. Rajesh 'Raj' Chatterjee",
+          tag: uk ? "Фінал Раджеша ☀️" : "Rajesh Finale ☀️",
+          next: "finale_rajesh_1"
         }
       ];
 
