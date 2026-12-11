@@ -9,7 +9,9 @@
     { id: "darya", scene: "max_love_darya", cg: "cg_max_darya", uk: "Дар'я", en: "Darya" },
     { id: "marta", scene: "max_love_marta", cg: "cg_max_marta", uk: "Марта", en: "Marta" },
     { id: "klava", scene: "max_love_klava", cg: "cg_max_klava", uk: "Клава", en: "Klava" },
-    { id: "nino", scene: "max_love_nino", cg: "cg_max_nino", uk: "Ніно", en: "Nino" }
+    { id: "nino", scene: "max_love_nino", cg: "cg_max_nino", uk: "Ніно", en: "Nino" },
+    { id: "gena", scene: "max_love_gena", cg: "cg_max_gena", uk: "Гена", en: "Gena" },
+    { id: "bubnov", scene: "max_love_bubnov", cg: "cg_max_bubnov", uk: "Семен «Балаганов»", en: "Semyon 'Balaganov'" }
   ];
 
   Object.assign(window.STORY_SCENES, {

@@ -4,24 +4,31 @@
   const L = (uk, en) => (window.LANG === "uk" ? uk : en);
 
   const MAP_PINS = [
-    { id: "valeria", x: 24, y: 24, bg: "office", uk: "Кабінет Валерії", en: "Valeria's Office" },
-    { id: "sofiya", x: 38, y: 40, bg: "lab", uk: "Зала «Бімба-1» (Софія)", en: "Bimba-1 Nave (Sofiya)" },
-    { id: "marta", x: 46, y: 24, bg: "lab", uk: "Хори циклотрона (Марта)", en: "Choir Loft (Marta)" },
-    { id: "lev", x: 52, y: 48, bg: "lab", uk: "Семінар (Бергер, Радж, Гена)", en: "Seminar (Berger, Raj, Gena)" },
-    { id: "darya", x: 18, y: 52, bg: "courtyard", uk: "Подвір'я і зал (Дар'я)", en: "Courtyard & Gym (Darya)" },
-    { id: "ostap", x: 14, y: 74, bg: "barracks", uk: "Барак (Остап і Чумак)", en: "Barracks (Ostap & Chumak)" },
-    { id: "nino", x: 31, y: 76, bg: "kitchen", uk: "Пекарня й сушарка (Ніно)", en: "Kitchen & Ovens (Nino)" },
-    { id: "klava", x: 46, y: 76, bg: "boiler", uk: "Котельня-спікізі (Клава)", en: "Boiler Speakeasy (Klava)" },
-    { id: "bubnov", x: 60, y: 74, bg: "catacombs", uk: "Комора і «Сова» (Бубнов)", en: "Supply Vault (Bubnov)" }
+    { id: "valeria", x: 18, y: 20, bg: "office", uk: "Кабінет Валерії", en: "Valeria's Office" },
+    { id: "sofiya", x: 34, y: 34, bg: "lab", uk: "Зала «Бімба-1» (Софія)", en: "Bimba-1 Nave (Sofiya)" },
+    { id: "marta", x: 46, y: 18, bg: "lab", uk: "Хори циклотрона (Марта)", en: "Choir Loft (Marta)" },
+    { id: "gena", x: 56, y: 30, bg: "lab", uk: "Дошка й мансарда (Гена)", en: "Attic Study (Gena)" },
+    { id: "lev", x: 47, y: 46, bg: "lab", uk: "Семінар (Проф. Бергер)", en: "Seminar (Prof. Berger)" },
+    { id: "rajesh", x: 58, y: 52, bg: "cafeteria", uk: "Масала-чай (Раджеш)", en: "Masala Chai (Rajesh)" },
+    { id: "darya", x: 15, y: 48, bg: "courtyard", uk: "Подвір'я і зал (Дар'я)", en: "Courtyard & Gym (Darya)" },
+    { id: "ostap", x: 13, y: 76, bg: "barracks", uk: "Барак (Остап і Чумак)", en: "Barracks (Ostap & Chumak)" },
+    { id: "nino", x: 28, y: 76, bg: "kitchen", uk: "Пекарня й вино (Ніно)", en: "Kitchen & Wine (Nino)" },
+    { id: "klava", x: 42, y: 78, bg: "boiler", uk: "Котельня-спікізі (Клава)", en: "Boiler Speakeasy (Klava)" },
+    { id: "bubnov", x: 56, y: 76, bg: "cafeteria", uk: "Комора і «Сова» (Балаганов)", en: "Vault & 'Sova' (Balaganov)" },
+    { id: "cat", x: 31, y: 55, bg: "lab", uk: "Кіт Шредінгер", en: "Comrade Schrödinger" }
   ];
 
   const TOWN_PINS = [
-    { key: "cafe", x: 75, y: 26, icon: "☕", uk: "Кафе «Морозиво»", en: "Café Morozhenoye" },
-    { key: "cinema", x: 86, y: 40, icon: "🎬", uk: "Кінозал БК", en: "Velvet Cinema" },
-    { key: "town", x: 73, y: 52, icon: "🚋", uk: "Трамвай №4", en: "Streetcar No. 4" },
-    { key: "banya", x: 66, y: 22, icon: "♨️", uk: "Кедрова баня", en: "Cedar Banya" },
-    { key: "park", x: 84, y: 68, icon: "⛸️", uk: "Ковзанка / Парк", en: "Skating / Park" },
-    { key: "river", x: 88, y: 84, icon: "🏞️", uk: "Річка Чусова", en: "Chusovaya River" }
+    { key: "banya", x: 69, y: 18, icon: "♨️", uk: "Кедрова баня", en: "Cedar Banya" },
+    { key: "cafe", x: 84, y: 18, icon: "☕", uk: "Кафе «Морозиво»", en: "Café Morozhenoye" },
+    { key: "dancefloor", x: 71, y: 33, icon: "🪩", uk: "Танцплощадка", en: "Dance Pavilion" },
+    { key: "photo_atelier", x: 87, y: 33, icon: "📸", uk: "Фотоательє", en: "Photo Atelier" },
+    { key: "chess_park", x: 71, y: 49, icon: "♟️", uk: "Шахи й доміно", en: "Chess & Domino" },
+    { key: "shooting_gallery", x: 87, y: 49, icon: "🎯", uk: "Тир і Газировка", en: "Shooting & Soda" },
+    { key: "cinema", x: 71, y: 65, icon: "🎬", uk: "Кінозал БК", en: "Velvet Cinema" },
+    { key: "town", x: 87, y: 65, icon: "🚋", uk: "Трамвай №4", en: "Streetcar No. 4" },
+    { key: "park", x: 73, y: 82, icon: "⛸️", uk: "Ковзанка / Парк", en: "Skating / Park" },
+    { key: "river", x: 88, y: 82, icon: "🏞️", uk: "Річка Чусова", en: "Chusovaya River" }
   ];
 
   window.openInteractiveMap = function (state, onPickChar, onPickVenue, onPickCozy) {
@@ -139,6 +146,7 @@
           { done: wk >= 1, uk: "Пролог і знайомство з зимовою родиною", en: "Prologue & Meeting the Winter Circle" },
           { done: !!fl.clash1Done || wk > 3, uk: "Тиж. 3: Дебати біля самовара (Валерія ↔ Клава)", en: "Wk 3: Samovar Debate (Valeria ↔ Klava)" },
           { done: wk > 4, uk: "Тиж. 4: Ревізія генерала Зубова", en: "Wk 4: Gen. Zubov's Pumpkin Atom Audit" },
+          { done: !!fl.branchAutumnDone || wk > 5, uk: `Тиж. 5: Осіння розвилка (${fl.branchAutumn === "press" ? "Друкарня" : fl.branchAutumn === "symposium" ? "Симпозіум" : "Не обрано"})`, en: `Wk 5: Autumn Exclusive Split (${fl.branchAutumn || "Open"})` },
           { done: !!fl.clash2Done || wk > 7, uk: "Тиж. 7: Наука і життя (Софія ↔ Марта)", en: "Wk 7: Care vs. Daring (Sofiya ↔ Marta)" },
           { done: wk > 8, uk: "Тиж. 8: Великий парад у Зарічному-404", en: "Wk 8: Zarechny-404 Holiday Parade" }
         ]
@@ -150,8 +158,9 @@
         cpUk: "❄️ Перейти на Січень",
         cpEn: "❄️ Jump to Winter",
         nodes: [
-          { done: !!fl.clash3Done || wk > 11, uk: "Тиж. 11: Пацок чи застілля (Дар'я ↔ Ніно)", en: "Wk 11: Rations vs. Feast (Darya ↔ Nino)" },
+          { done: !!fl.clash3Done || wk > 11, uk: "Тиж. 11: Пайок чи застілля (Дар'я ↔ Ніно)", en: "Wk 11: Rations vs. Feast (Darya ↔ Nino)" },
           { done: wk > 12, uk: "Тиж. 12: Новий рік, ключ Кравчука та Святвечір", en: "Wk 12: Kyiv Key & Sviatyi Vechir Supper" },
+          { done: !!fl.branchWinterDone || wk > 14, uk: `Тиж. 14: Зимова розвилка (${fl.branchWinter === "town_night" ? "Ніч у місті" : fl.branchWinter === "deep_crypt" ? "Катакомби з котом" : "Не обрано"})`, en: `Wk 14: Winter Exclusive Split (${fl.branchWinter || "Open"})` },
           { done: wk > 16, uk: "Тиж. 16: Ревізія Крутова та Обітниця в крипті 1775 р.", en: "Wk 16: Krutov Audit & 1775 Crypt Pact", cp: "cp_jan" },
           { done: !!fl.noirCoverup1Done || wk > 18, uk: "Тиж. 18: Ревізор Морозов і спільне алібі", en: "Wk 18: Inspector Morozov Cover-Up" },
           { done: wk > 20, uk: "Тиж. 20: Масниця (Колодій) і весняна телеграма", en: "Wk 20: Maslianytsia Bonfire & Spring Dispatch" }
@@ -164,7 +173,8 @@
         cpUk: "🌻 Перейти на Літо",
         cpEn: "🌻 Jump to Summer",
         nodes: [
-          { done: wk >= 21, uk: "Тиж. 21: Літній табір на річці Чусовій", en: "Wk 21: Chusovaya Summer River Camp" },
+          { done: !!fl.springCampingDone || wk > 21, uk: "Тиж. 21: Весняний похід в Урал і Стежка хоробрості 🏕️", en: "Wk 21: Spring Ural Forest Camping & Courage Test 🏕️" },
+          { done: !!fl.branchSummerDone || wk > 23, uk: `Тиж. 23: Літня розвилка (${fl.branchSummer === "river_fest" ? "Річковий пікнік" : fl.branchSummer === "observatory" ? "Гірська обсерваторія" : "Не обрано"})`, en: `Wk 23: Summer Exclusive Split (${fl.branchSummer || "Open"})` },
           { done: !!fl.noirMoleShowdownDone || wk > 24, uk: `Тиж. 24: Таємниця «Сови» (${fl.moleUnmasked ? "✓ Врятовано!" : `${state.moleClues || 0}/3 доказів`})`, en: `Wk 24: Unmasking 'Sova' (${fl.moleUnmasked ? "✓ Redeemed!" : `${state.moleClues || 0}/3 clues`})` },
           { done: wk >= 28, uk: "Тиж. 28: Ніч на Івана Купала — Фінальний вибір!", en: "Wk 28: Ivana Kupala Midnight Finale!", cp: "cp_kupala" }
         ]
@@ -205,13 +215,16 @@
       marta_end: L("Оберіть Марту на Купала", "Choose Marta at Kupala"),
       klava_end: L("Оберіть Клаву на Купала", "Choose Klava at Kupala"),
       nino_end: L("Оберіть Ніно на Купала", "Choose Nino at Kupala"),
-      harem_end: L("5+ героїнь ≥52💗, 0 ображених, Бімба ≥65%", "5+ heroines ≥52💗, 0 estranged, Bimba ≥65%"),
-      collaborator_end: L("Світогляд Порядку ≤ -25 на Купала", "Order Worldview ≤ -25 at Kupala"),
-      blood_crypt_end: L("Карантин у крипті + нерозкрита «Сова»", "Crypt Cover-Up + 'Sova' not turned"),
+      gena_end: L("Оберіть Аспіранта Гену на Купала", "Choose Aspirant Gena at Kupala"),
+      bubnov_end: L("Оберіть Семена «Балаганова» на Купала", "Choose Semyon 'Balaganov' at Kupala"),
+      harem_end: L("Глибока довіра з більшістю команди, 0 ображених", "Deep trust across the team, 0 estranged"),
+      collaborator_end: L("Світогляд Захисного Порядку на Купала", "Protective Order worldview at Kupala"),
+      blood_crypt_end: L("Таємниця крипти + нерозкрита «Сова»", "Crypt Cover-Up + 'Sova' not turned"),
       bad_kolyma: L("Підозра НКВС досягла 100%", "NKVD Suspicion hits 100%")
     };
 
-    html += `<h3 class="fc-end-title">🎖️ ${L(`ДЕРЕВО 10 КІНЦІВОК (${unlockedEnds.length}/10 ВІДКРИТО)`, `10 ENDINGS TREE (${unlockedEnds.length}/10 UNLOCKED)`)}</h3><div class="fc-end-grid">`;
+    const totalEnds = Object.keys(window.ENDINGS_CATALOG).length;
+    html += `<h3 class="fc-end-title">🎖️ ${L(`ДЕРЕВО ${totalEnds} КІНЦІВОК (${unlockedEnds.length}/${totalEnds} ВІДКРИТО)`, `${totalEnds} ENDINGS TREE (${unlockedEnds.length}/${totalEnds} UNLOCKED)`)}</h3><div class="fc-end-grid">`;
     Object.keys(window.ENDINGS_CATALOG).forEach((id) => {
       const open = unlockedEnds.includes(id);
       const meta = window.LANG === "uk" && window.ENDINGS_UK[id] ? window.ENDINGS_UK[id] : window.ENDINGS_CATALOG[id];

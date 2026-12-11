@@ -97,7 +97,9 @@
       darya: 0,
       marta: 0,
       klava: 0,
-      nino: 0
+      nino: 0,
+      gena: 0,
+      bubnov: 0
     },
     flags: {},
     affection: {
@@ -106,7 +108,9 @@
       darya: 16,
       marta: 15,
       klava: 15,
-      nino: 16
+      nino: 16,
+      gena: 15,
+      bubnov: 16
     },
     stage: {
       left: null,
@@ -129,7 +133,7 @@
   let textSpeed = localStorage.getItem("object404_text_speed") || "normal";
   let uiHidden = false;
   let rollbackStack = [];
-  const EXPRESSION_HEROES = new Set(["valeria", "sofiya", "darya", "marta", "klava", "nino"]);
+  const EXPRESSION_HEROES = new Set(["valeria", "sofiya", "darya", "marta", "klava", "nino", "gena", "bubnov"]);
 
   function resolvePortraitImg(charInfo, slotData) {
     if (!charInfo || !EXPRESSION_HEROES.has(charInfo.id)) return charInfo.img;
@@ -631,13 +635,6 @@
     }
     if (typeof effects.moral === "number" && effects.moral !== 0) {
       state.moral = clamp((state.moral || 0) + effects.moral, -100, 100);
-      const isLib = effects.moral > 0;
-      showToast(
-        isLib
-          ? `🗽 ${uk ? "Світогляд: Свобода й гідність" : "Belief: Liberty & Dignity"} +${effects.moral}`
-          : `🏛️ ${uk ? "Світогляд: Порядок і обережність" : "Belief: Order & Control"} ${effects.moral}`,
-        isLib ? "#ffd166" : "#82ccdd"
-      );
     }
     if (typeof effects.moleClue === "number" && effects.moleClue > 0) {
       state.moleClues = Math.min(3, (state.moleClues || 0) + effects.moleClue);
@@ -662,28 +659,19 @@
       for (const [charId, delta] of entries) {
         if (delta === 0) continue;
         state.affection[charId] = clamp((state.affection[charId] || 0) + delta, 0, 100);
-        const c = getCharMeta(charId);
         if (delta > 0) {
-          showToast(`💗 ${c ? c.shortName : charId} +${delta}`, c ? c.color : "#ff6b8b");
-          window.audio.sfxHeart();
           if (state.resentment[charId] > 0) {
             state.resentment[charId] = Math.max(0, state.resentment[charId] - 1);
           }
-          // Zero-Sum Romance Rivalry Fallout! Favoring one heroine stings her ideological/personal rival!
+          // Hidden rivalry fallout — players read character reactions instead of seeing spoiler numbers!
           const rivalId = !effects.noRivalry && window.RIVAL_PAIRS && window.RIVAL_PAIRS[charId];
           if (rivalId && delta >= 6 && !(effects.affection[rivalId] > 0)) {
             const penalty = Math.max(3, Math.round(delta * 0.45));
             state.affection[rivalId] = clamp((state.affection[rivalId] || 0) - penalty, 0, 100);
             state.resentment[rivalId] = Math.min(5, (state.resentment[rivalId] || 0) + 1);
-            const rc = getCharMeta(rivalId);
-            showToast(
-              `⚡ ${rc ? rc.shortName : rivalId}: ${uk ? "ревнощі й образа" : "rivalry & jealousy"} -${penalty}💗`,
-              "#ff7675"
-            );
           }
         } else {
           state.resentment[charId] = Math.min(5, (state.resentment[charId] || 0) + 1);
-          showToast(`💔 ${c ? c.shortName : charId} ${delta}`, "#999");
         }
       }
     }
@@ -767,34 +755,37 @@
       .forEach((baseChar) => {
         const c = getCharMeta(baseChar.id);
         const val = state.affection[c.id] || 0;
-        const maxCh = c.id === "nino" ? 3 : 6;
-        const ch = Math.min(maxCh, (state.charChapter && state.charChapter[c.id]) || 1);
         const res = (state.resentment && state.resentment[c.id]) || 0;
         const estranged = res >= 3 || val <= 10;
-        const loyal = !estranged && val >= 45;
-        const rivalId = window.RIVAL_PAIRS && window.RIVAL_PAIRS[c.id];
-        const rivalMeta = rivalId ? getCharMeta(rivalId) : null;
-        const statusClass = estranged ? "estranged" : loyal ? "loyal" : "risk";
         const hasMaxCg = getList("cgs").includes(`cg_max_${c.id}`);
-        const statusText = estranged
-          ? (isUk() ? "🥶 Ображена" : "🥶 Estranged")
-          : hasMaxCg
-            ? "💞 100💗 CG"
-            : loyal
-              ? tUI("loyalTag")
-              : `<45💗${res > 0 ? " ⚡".repeat(Math.min(2, res)) : ""}`;
+        // Hidden numeric meters — players read intuitive impressions & facial expressions!
+        let moodImpression, statusClass;
+        if (estranged) {
+          moodImpression = isUk() ? "🥶 Холод і образа" : "🥶 Distant & Hurt";
+          statusClass = "estranged";
+        } else if (hasMaxCg || val >= 88) {
+          moodImpression = isUk() ? "💞 Нерозривне серце" : "💞 Deep Devotion";
+          statusClass = "loyal";
+        } else if (val >= 55) {
+          moodImpression = isUk() ? "🕯️ Глибока довіра" : "🕯️ Deep Trust";
+          statusClass = "loyal";
+        } else if (val >= 32) {
+          moodImpression = isUk() ? "☕ Теплішає" : "☕ Warming Up";
+          statusClass = "risk";
+        } else {
+          moodImpression = isUk() ? "❄️ Придивляється" : "❄️ Guarded";
+          statusClass = "risk";
+        }
         const row = document.createElement("div");
         row.className = "aff-row";
         row.innerHTML = `
           <img src="${c.img}" class="aff-avatar" alt="${c.shortName}" />
           <div class="aff-info">
             <div class="aff-name-line">
-              <span style="color:${c.color}">${c.shortName} <small style="color:#b5aa99">(${isUk() ? "Р." : "Ch."}${ch}/${maxCh})</small></span>
-              <span class="loyalty-tag ${statusClass}">${statusText}</span>
-              <span>💗 ${val}</span>
+              <span style="color:${c.color}">${c.shortName}</span>
+              <span class="loyalty-tag ${statusClass}">${moodImpression}</span>
             </div>
-            <div class="aff-role">${c.archetype}${rivalMeta ? ` • ⚔️ ${rivalMeta.shortName}` : ""}</div>
-            <div class="aff-bar"><div class="aff-bar-fill" style="width:${val}%"></div></div>
+            <div class="aff-role">${c.archetype}</div>
           </div>
         `;
         el.affList.appendChild(row);
@@ -1137,6 +1128,18 @@
     runCurrentStep();
   }
 
+  function sanitizeChoiceTag(rawTag) {
+    if (!rawTag) return "";
+    const txt = String(rawTag);
+    // Keep neutral non-spoiler tags (price in Rubles, chapter progress, or simple neutral labels)
+    if (/[💗🗽🏛️⚔️⚡]|stings|зачепить|NKVD|Підозр|Bimba|Бімб|Moral|Компас|Свобод|Поряд|Ревнощ|Jealous/i.test(txt)) {
+      const mCost = txt.match(/-?\d+\s*🎟️/);
+      if (mCost) return mCost[0];
+      return "";
+    }
+    return txt;
+  }
+
   function presentChoices(promptText, choices) {
     skipMode = false;
     document.getElementById("btn-skip").classList.remove("active");
@@ -1146,12 +1149,30 @@
     el.nextIndicator.style.visibility = "hidden";
     activeChoiceButtons = [];
 
-    (choices || [])
-      .filter((ch) => !ch.condition || ch.condition(state))
-      .forEach((ch, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "choice-btn";
+    const visible = (choices || []).filter((ch) => !ch.condition || ch.condition(state));
+    const isVisualGrid = visible.some((ch) => !!ch.cardImg);
+    el.choiceList.classList.toggle("choice-visual-grid", isVisualGrid);
 
+    visible.forEach((ch, idx) => {
+      const btn = document.createElement("button");
+      btn.className = isVisualGrid && ch.cardImg ? "choice-btn choice-pic-card" : "choice-btn";
+
+      if (isVisualGrid && ch.cardImg) {
+        const imgClass = ch.cardPortrait ? "choice-card-img portrait-crop" : "choice-card-img";
+        const subLine = ch.cardSub ? `<div class="choice-card-sub">${escapeHtml(interpolateText(ch.cardSub))}</div>` : "";
+        const safeTag = sanitizeChoiceTag(ch.tag ? interpolateText(ch.tag) : "");
+        btn.innerHTML = `
+          <div class="choice-card-media">
+            <img src="${ch.cardImg}" alt="" class="${imgClass}" />
+            ${idx < 9 ? `<span class="choice-card-key">${idx + 1}</span>` : ""}
+            ${safeTag ? `<span class="choice-card-badge">${escapeHtml(safeTag)}</span>` : ""}
+          </div>
+          <div class="choice-card-body">
+            <div class="choice-card-title">${escapeHtml(interpolateText(ch.label))}</div>
+            ${subLine}
+          </div>
+        `;
+      } else {
         const leftWrap = document.createElement("span");
         leftWrap.style.display = "flex";
         leftWrap.style.alignItems = "center";
@@ -1168,32 +1189,34 @@
         leftWrap.appendChild(labelSpan);
         btn.appendChild(leftWrap);
 
-        if (ch.tag) {
+        const safeTag = sanitizeChoiceTag(ch.tag ? interpolateText(ch.tag) : "");
+        if (safeTag) {
           const tagSpan = document.createElement("span");
           tagSpan.className = "choice-tag";
-          tagSpan.textContent = interpolateText(ch.tag);
+          tagSpan.textContent = safeTag;
           btn.appendChild(tagSpan);
         }
+      }
 
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          window.audio.sfxChoice();
-          el.choiceOverlay.classList.add("hidden");
-          activeChoiceButtons = [];
-          if (ch.effects) applyEffects(ch.effects);
-          if (ch.onSelect) ch.onSelect(state);
-          const target = typeof ch.next === "function" ? ch.next(state) : ch.next;
-          if (target) {
-            jumpToScene(target);
-          } else {
-            state.lineIndex++;
-            runCurrentStep();
-          }
-        });
-
-        activeChoiceButtons.push(btn);
-        el.choiceList.appendChild(btn);
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.audio.sfxChoice();
+        el.choiceOverlay.classList.add("hidden");
+        activeChoiceButtons = [];
+        if (ch.effects) applyEffects(ch.effects);
+        if (ch.onSelect) ch.onSelect(state);
+        const target = typeof ch.next === "function" ? ch.next(state) : ch.next;
+        if (target) {
+          jumpToScene(target);
+        } else {
+          state.lineIndex++;
+          runCurrentStep();
+        }
       });
+
+      activeChoiceButtons.push(btn);
+      el.choiceList.appendChild(btn);
+    });
   }
 
   function jumpToScene(sceneId) {
@@ -1229,7 +1252,9 @@
       darya_end: "darya",
       marta_end: "marta",
       klava_end: "klava",
-      nino_end: "nino"
+      nino_end: "nino",
+      gena_end: "gena",
+      bubnov_end: "bubnov"
     };
     const hId = endToHero[endingId];
     if (hId && (state.affection[hId] || 0) >= 85) {
@@ -1863,7 +1888,8 @@
       state,
       (charId) => {
         if (state.sceneId !== "week_weekday_hub") return;
-        const maxCh = ["nino", "lev", "bubnov"].includes(charId) ? 3 : 6;
+        const maxMap = { nino: 5, gena: 4, bubnov: 4, lev: 4, rajesh: 2, cat: 1 };
+        const maxCh = maxMap[charId] || 6;
         const cur = (state.charChapter && state.charChapter[charId]) || 1;
         const res = (state.resentment && state.resentment[charId]) || 0;
         const c = window.CHARACTERS[charId];
@@ -1877,9 +1903,10 @@
         const prefixMap = {
           valeria: "valeria_ch_", sofiya: "sofiya_ch_", darya: "darya_ch_",
           marta: "marta_ch_", klava: "klava_ch_", nino: "nino_ch_",
-          lev: "lev_seminar_", bubnov: "mole_hunt_", ostap: "ostap_ch_"
+          gena: "gena_ch_", bubnov: "bubnov_ch_", lev: "lev_seminar_",
+          rajesh: "rajesh_ch_", ostap: "ostap_ch_", cat: "cat_shift_"
         };
-        if (cur <= maxCh) {
+        if (cur <= maxCh && prefixMap[charId]) {
           state.charChapter[charId] = cur + 1;
           jumpToScene(`${prefixMap[charId]}${cur}`);
         } else {
@@ -1890,7 +1917,10 @@
       (venueKey) => {
         if (state.sceneId !== "week_date_venue_hub") return;
         const pid = state.selectedDatePartner || "valeria";
-        const costs = { river: 0, banya: 5, cafe: 8, cinema: 6, town: 4, park: 0 };
+        const costs = {
+          river: 0, banya: 5, cafe: 8, cinema: 6, town: 4, park: 0,
+          dancefloor: 4, photo_atelier: 6, chess_park: 0, shooting_gallery: 5
+        };
         const cost = costs[venueKey] || 0;
         if (state.rubles < cost) {
           showToast(isUk() ? "Недостатньо рублів для цієї локації!" : "Not enough Rubles for this venue!", "#ff7675");
@@ -1899,11 +1929,14 @@
         state.rubles -= cost;
         if (!state.completedDates) state.completedDates = {};
         const dateId = `date_${pid}_${venueKey}`;
+        const genericNew = ["dancefloor", "photo_atelier", "chess_park", "shooting_gallery"].includes(venueKey)
+          ? `date_any_${venueKey}`
+          : null;
         const seen = !!state.completedDates[dateId];
         if (!seen) state.completedDates[dateId] = true;
         applyEffects({ affection: { [pid]: seen ? 8 : 12 } });
         el.choiceOverlay.classList.add("hidden");
-        jumpToScene(seen || !window.STORY_SCENES[dateId] ? `revisit_${venueKey}` : dateId);
+        jumpToScene(seen ? (genericNew || `revisit_${venueKey}`) : (window.STORY_SCENES[dateId] ? dateId : genericNew || `revisit_${venueKey}`));
       },
       (cozyId) => {
         if (!state.completedQuests) state.completedQuests = [];

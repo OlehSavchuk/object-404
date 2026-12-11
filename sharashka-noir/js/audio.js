@@ -446,10 +446,10 @@
 
     setAmbience(bgKey) {
       let profile = "lab";
-      if (["kitchen", "barracks", "boiler", "kupala_bg"].includes(bgKey)) profile = "hearth";
-      else if (["courtyard", "town", "parade", "skating", "tram"].includes(bgKey)) profile = "wind";
+      if (["kitchen", "barracks", "boiler", "kupala_bg", "ural_forest_camp"].includes(bgKey)) profile = "hearth";
+      else if (["courtyard", "town", "parade", "skating", "tram", "monastery_autumn", "monastery_winter", "dancefloor", "chess_park"].includes(bgKey)) profile = "wind";
       else if (bgKey === "banya") profile = "banya";
-      else if (bgKey === "river") profile = "river";
+      else if (["river", "monastery_spring", "monastery_summer"].includes(bgKey)) profile = "river";
 
       if (this.ambienceKey === profile && this.ambienceNodes.length > 0) return;
       this.ambienceKey = profile;

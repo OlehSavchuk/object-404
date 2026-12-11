@@ -808,6 +808,7 @@ Object.assign(window.STORY_SCENES, {
       {
         stage: {
           left: { char: "marta", mood: "Waving Dosimeter", emote: "☢️" },
+          center: { char: "cat", mood: "Unbothered Sovereign", emote: "🐾" },
           right: { char: "valeria", mood: "Sleep-Deprived Glare", emote: "💢" }
         },
         text: "At Saturday noon inside the Radiochemistry Wing, we finally corner the phantom spy: a twenty-pound, battle-scarred, cross-eyed orange monastery tomcat snoozing blissfully wedged between the warm 6L6 vacuum tubes of Bimba-1's primary harmonic amplifier."

@@ -755,65 +755,87 @@ Object.assign(window.STORY_SCENES, {
       const uk = window.LANG === "uk";
       const opts = [
         {
-          label: uk
-            ? `📋 Майор Валерія Воронова (💗 ${st.affection.valeria}) — Зустріти рум'яну майорку НКВС біля старої вежі`
-            : `📋 Major Valeria Voronova (💗 ${st.affection.valeria}) — Meet the blushing NKVD Overseer on the parapet`,
+          cardImg: "assets/chars/valeria.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Біля старої вежі" : "On the Old Parapet",
+          label: uk ? "Майор Валерія Воронова" : "Major Valeria Voronova",
           tag: uk ? "Фінал Валерії" : "Valeria Finale",
           next: "finale_valeria_1"
         },
         {
-          label: uk
-            ? `🌸 Д-р Софія Вишневська (💗 ${st.affection.sofiya}) — Піти з лагідною хімікинею під сяйво «Бімби-1»`
-            : `🌸 Dr. Sofiya Vyshnevska (💗 ${st.affection.sofiya}) — Join the gentle Nadeshiko chemist beside Bimba-1`,
+          cardImg: "assets/chars/sofiya.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Під сяйвом «Бімби-1»" : "Beside Bimba-1",
+          label: uk ? "Д-р Софія Вишневська" : "Dr. Sofiya Vyshnevska",
           tag: uk ? "Фінал Софії" : "Sofiya Finale",
           next: "finale_sofiya_1"
         },
         {
-          label: uk
-            ? `💪 Сержант Дар'я Громова (💗 ${st.affection.darya}) — Стрибнути через ватру й прорватися на волю з охоронницею`
-            : `💪 Sgt. Darya Gromova (💗 ${st.affection.darya}) — Leap the bonfire & break out with your powerhouse guard`,
+          cardImg: "assets/chars/darya.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Стрибок через ватру на волю" : "Break Out Together",
+          label: uk ? "Сержант Дар'я Громова" : "Sgt. Darya Gromova",
           tag: uk ? "Фінал Дар'ї" : "Darya Finale",
           next: "finale_darya_1"
         },
         {
-          label: uk
-            ? `⚡ Марта «Фрау Бліц» Ліндеманн (💗 ${st.affection.marta}) — Піднятися на дзвіницю зі своєю геніальною чаклункою`
-            : `⚡ Marta 'Frau Blitz' Lindemann (💗 ${st.affection.marta}) — Ascend the belltower with your genius sorceress`,
+          cardImg: "assets/chars/marta.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "На дзвіниці під зорями" : "Atop the Belltower",
+          label: uk ? "Марта «Фрау Бліц»" : "Marta Lindemann",
           tag: uk ? "Фінал Марти" : "Marta Finale",
           next: "finale_marta_1"
         },
         {
-          label: uk
-            ? `🔧 Клавдія «Клава» Зайцева (💗 ${st.affection.klava}) — Вирушити на перехоплення колимського поїзда й до Одеси`
-            : `🔧 Klavdiya 'Klava' Zaitseva (💗 ${st.affection.klava}) — Plot the Junction 19 Kolyma heist & Odessa voyage`,
+          cardImg: "assets/chars/klava.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Поїзд №19 і море Одеси" : "Junction 19 & Odessa",
+          label: uk ? "Клавдія «Клава» Зайцева" : "Klava Zaitseva",
           tag: uk ? "Фінал Клави" : "Klava Finale",
           next: "finale_klava_1"
         },
         {
-          label: uk
-            ? `🍷 Ніно Кіпіані (💗 ${st.affection.nino || 16}) — Втекти у винних діжках до сонячної Кахетії під гарячі хачапурі`
-            : `🍷 Nino Kipiani (💗 ${st.affection.nino || 16}) — Escape south in oak Saperavi wine casks toward free Kakheti`,
+          cardImg: "assets/chars/nino.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Винні діжки до Кахетії" : "South to Free Kakheti",
+          label: uk ? "Ніно Кіпіані" : "Nino Kipiani",
           tag: uk ? "Фінал Ніно 🍷" : "Nino Finale 🍷",
           next: "finale_nino_1"
+        },
+        {
+          cardImg: "assets/chars/gena.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Компас і вільна фізика" : "Brass Compass & Science",
+          label: uk ? "Аспірант Гена П'ятаков" : "Aspirant Gena Pyatakov",
+          tag: uk ? "Фінал Гени ✨" : "Gena Finale ✨",
+          next: "finale_gena_1"
+        },
+        {
+          cardImg: "assets/chars/bubnov.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Вишневий пиріг і теплий дім" : "Warm Hearth & Home",
+          label: uk ? "Семен «Балаганов» Бубнов" : "Semyon 'Balaganov' Bubnov",
+          tag: uk ? "Фінал Семена 🥒" : "Balaganov Finale 🥒",
+          next: "finale_bubnov_1"
         }
       ];
 
       if ((st.moral || 0) <= -25) {
         opts.push({
-          label: uk
-            ? `🏛️ ОХОРОНЕЦЬ ЗИМОВОГО КОВЧЕГА (Світогляд ${st.moral}) — Домогтися мирного цивільного інституту й залишитися берегти всіх своїх людей`
-            : `🏛️ WARDEN OF THE WINTER SANCTUARY (Worldview ${st.moral}) — Negotiate civilian sanctuary status and stay to protect your people`,
-          tag: uk ? "Фінал Порядку й турботи 🏛️" : "Protective Order Finale 🏛️",
+          cardImg: "assets/bg/monastery_summer.jpg",
+          cardSub: uk ? "Мирний інститут і захист людей" : "Civilian Sanctuary",
+          label: uk ? "🏛️ Охоронець Зимового Ковчега" : "🏛️ Warden of the Winter Sanctuary",
+          tag: uk ? "Фінал Порядку 🏛️" : "Order Finale 🏛️",
           next: "finale_collaborator_1"
         });
       }
 
       if (st.flags && st.flags.krutovKilled && !st.flags.moleUnmasked) {
         opts.unshift({
-          label: uk
-            ? "🕯️ ЛІХТАРІ КРІЗЬ ХУРТОВИНУ — Ревізор Морозов розкрив таємницю крипти: евакуюємо всю нашу зимову родину разом!"
-            : "🕯️ LANTERNS THROUGH THE BLIZZARD — Inspector Morozov uncovered our crypt secret: evacuate our entire winter family together!",
-          tag: uk ? "Спільний вихід на волю 🕯️" : "Solidarity Exodus 🕯️",
+          cardImg: "assets/cg/cg_catacombs_ghost.jpg",
+          cardSub: uk ? "Спільний вихід усієї родини" : "Evacuate Everyone Together",
+          label: uk ? "🕯️ Ліхтарі крізь хуртовину" : "🕯️ Lanterns Through the Blizzard",
+          tag: uk ? "Спільний вихід 🕯️" : "Solidarity Exodus 🕯️",
           next: "finale_blood_crypt_1"
         });
       }

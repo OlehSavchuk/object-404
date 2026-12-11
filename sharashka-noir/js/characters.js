@@ -85,6 +85,51 @@ window.BACKGROUNDS = {
     url: "assets/bg/tram.jpg",
     title: "Zarechny-404 Crimson Streetcar No. 4",
     particles: "snow"
+  },
+  dancefloor: {
+    url: "assets/bg/dancefloor.jpg",
+    title: "Park Dance Pavilion 'Tantsploshchadka'",
+    particles: "snow"
+  },
+  photo_atelier: {
+    url: "assets/bg/photo_atelier.jpg",
+    title: "Zarechny-404 Vintage Photo Atelier",
+    particles: "dust"
+  },
+  chess_park: {
+    url: "assets/bg/chess_park.jpg",
+    title: "Park Chess & Domino Gazebo",
+    particles: "snow"
+  },
+  shooting_gallery: {
+    url: "assets/bg/shooting_gallery.jpg",
+    title: "Dom Kultury Shooting Gallery 'Tir' & Gazirovka",
+    particles: "dust"
+  },
+  monastery_autumn: {
+    url: "assets/bg/monastery_autumn.jpg",
+    title: "St. Nicholas Monastery — Golden Autumn",
+    particles: "dust"
+  },
+  monastery_winter: {
+    url: "assets/bg/monastery_winter.jpg",
+    title: "St. Nicholas Monastery — Deep Winter Snow",
+    particles: "snow"
+  },
+  monastery_spring: {
+    url: "assets/bg/monastery_spring.jpg",
+    title: "St. Nicholas Monastery — Blooming Spring",
+    particles: "dust"
+  },
+  monastery_summer: {
+    url: "assets/bg/monastery_summer.jpg",
+    title: "St. Nicholas Monastery — Sunlit Summer",
+    particles: "dust"
+  },
+  ural_forest_camp: {
+    url: "assets/bg/ural_forest_camp.jpg",
+    title: "Ural Mountain Pine Forest — Spring Camp",
+    particles: "embers"
   }
 };
 
@@ -277,6 +322,28 @@ window.CG_CATALOG = {
     title: "100💗 Max Love: Nino's Candlelit Saperavi Toast",
     img: "assets/cg/cg_max_nino.jpg",
     desc: "Unlocked at Max Love with Nino — crimson shawl off one shoulder, warm Saperavi glow, and a quiet cellar embrace."
+  },
+  cg_max_gena: {
+    id: "cg_max_gena",
+    maxLove: true,
+    heroineId: "gena",
+    title: "100💗 Max Love: Gena Beneath the Attic Stars",
+    img: "assets/cg/cg_max_gena.jpg",
+    desc: "Unlocked at Max Love with Gena — all arrogance shed under the attic skylight, resting warmly against Petro over a clean physics notebook."
+  },
+  cg_max_bubnov: {
+    id: "cg_max_bubnov",
+    maxLove: true,
+    heroineId: "bubnov",
+    title: "Heart-Bond: Balaganov's Warm Winter Hearth",
+    img: "assets/cg/cg_max_bubnov.jpg",
+    desc: "Unlocked at Peak Trust with Semyon 'Balaganov' Bubnov — sharing a cozy wool blanket and silver tea glasses beside the glowing stove."
+  },
+  cg_forest_courage_test: {
+    id: "cg_forest_courage_test",
+    title: "Spring Ural Mountains: Trail of Courage",
+    img: "assets/cg/cg_forest_courage_test.jpg",
+    desc: "Lantern light and fireflies deep in the Ural pine woods during the Spring Camping Trail of Courage!"
   }
 };
 
@@ -437,15 +504,15 @@ window.CHARACTERS = {
   },
   bubnov: {
     id: "bubnov",
-    name: "Comrade Semyon 'Baldy' Bubnov",
-    shortName: "Bubnov",
-    title: "Senior Supply Accountant & Abacus Clerk",
-    archetype: "Sweaty Bald Comic-Relief Suspect",
+    name: "Semyon 'Balaganov' Bubnov",
+    shortName: "Balaganov",
+    title: "Supply Accountant & Warm-Hearted Comic Relief",
+    archetype: "Lovable Bald Clerk (Romanceable)",
     color: "#badc58",
     glow: "rgba(186, 220, 88, 0.45)",
     img: "assets/chars/bubnov.jpg",
-    romanceable: false,
-    bio: "A perpetually perspiring 42-year-old lab clerk whose mirror-bald cranium reflects Bimba-1's blue Cherenkov glow across the nave. Hides emergency garlic pickles inside voltmeter boxes, faints at catacomb noises, and skulks suspiciously near the cipher telegraph at 3 AM."
+    romanceable: true,
+    bio: "Affectionately nicknamed 'Balaganov' after Ilf & Petrov's hapless rogue, Semyon Bubnov hides emergency dill pickles in voltmeter boxes, rattles his wooden abacus when nervous, and hides a fiercely loyal heart beneath his shiny bald crown—ready to risk everything for the people who treat him with kindness."
   },
   lev: {
     id: "lev",
@@ -462,14 +529,26 @@ window.CHARACTERS = {
   gena: {
     id: "gena",
     name: "Aspirant Gennady 'Gena' Pyatakov",
-    shortName: "Aspirant Gena",
+    shortName: "Gena",
     title: "1st-Year Junior Aspirant (Bolbochan's Group)",
-    archetype: "Furious Dunning-Kruger Grad Student",
+    archetype: "Fiery Dunning-Kruger Grad Student (Romanceable)",
     color: "#ff7979",
     glow: "rgba(255, 121, 121, 0.48)",
     img: "assets/chars/gena.jpg",
+    romanceable: true,
+    bio: "A 23-year-old first-year PhD aspirant in Bolbochan's group who doesn't know what he doesn't know—boldly claiming to refute Boltzmann before breakfast and blushing furiously ('The chalk was damp!') when called out. Beneath the loud bravado lies a lonely scholarship kid desperate to earn genuine respect—and tenderness."
+  },
+  cat: {
+    id: "cat",
+    name: "Comrade Schrödinger",
+    shortName: "Schrödinger",
+    title: "Chief Feline Inspector & Warmth Guardian",
+    archetype: "Slightly Glowing Monastery Cat",
+    color: "#ffbe76",
+    glow: "rgba(56, 217, 245, 0.55)",
+    img: "assets/chars/cat.jpg",
     romanceable: false,
-    bio: "A 23-year-old first-year PhD aspirant assigned to Bolbochan's group who has no idea how much he doesn't know. Confidently claims to have refuted Landau and Boltzmann before breakfast, divides by zero on line two, and explodes into crimson indignation ('The chalk was damp! You fear young innovators!') whenever corrected."
+    bio: "A fluffy ginger-and-white monastery cat wearing a tiny embroidered scarf knitted by Sofiya. Sleeps atop warm vacuum tubes, purrs at exact Geiger cadence, guides friends through secret 1775 catacomb passages, and judges Moscow bureaucrats with regal feline disdain."
   }
 };
 
@@ -523,6 +602,16 @@ window.ENDINGS_CATALOG = {
     title: "Lanterns Through the Ural Blizzard",
     heroine: "Solidarity in Exile",
     summary: "When Moscow's inquiry uncovered your January catacomb cover-up, nobody abandoned anyone: armed with Prof. Berger's notebooks, Raj's steaming masala chai, and Starshina Chumak's sleds, your entire winter family crossed the snowy ridge into freedom together."
+  },
+  gena_end: {
+    title: "Chalk Dust & Open Horizons",
+    heroine: "Gennady 'Gena' Pyatakov",
+    summary: "Having outgrown pride into true brilliance, Gena walked away from Moscow's dogma beside you—co-authoring honest physics by morning and fiercely guarding your shared tea kettle and quiet evenings under northern stars."
+  },
+  bubnov_end: {
+    title: "Balaganov's Golden Horizon",
+    heroine: "Semyon 'Balaganov' Bubnov",
+    summary: "With his sister Nadya safe and Moscow's ledgers brilliantly outsmarted by one final abacus masterstroke, you and your devoted, pickle-toting 'Balaganov' built a warm seaside bookshop and tea room where nobody ever trembles in winter again."
   }
 };
 

@@ -2094,3 +2094,98 @@ kbd {
 .credits-track-row span {
   color: var(--text-muted);
 }
+
+
+/* VISUAL PICTURE-CARD CHOICE GRID (HEROINE / COMPANION & CITY VENUE PICKERS) */
+#choice-list.choice-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.choice-btn.choice-pic-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(18, 21, 34, 0.92);
+  border: 1.5px solid rgba(216, 178, 110, 0.45);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.choice-btn.choice-pic-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cherenkov);
+  box-shadow: 0 8px 22px rgba(56, 217, 245, 0.28);
+}
+
+.choice-card-media {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  overflow: hidden;
+  background: #0d0e16;
+}
+
+.choice-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.choice-card-img.portrait-crop {
+  object-position: center 16%;
+}
+
+.choice-card-key {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(12, 14, 22, 0.85);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.choice-card-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(12, 14, 22, 0.86);
+  border: 1px solid rgba(56, 217, 245, 0.65);
+  color: #38d9f5;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.choice-card-body {
+  padding: 8px 10px 9px;
+}
+
+.choice-card-title {
+  font-weight: 700;
+  font-size: 0.83rem;
+  color: var(--gold-light);
+  line-height: 1.25;
+}
+
+.choice-card-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.3;
+}

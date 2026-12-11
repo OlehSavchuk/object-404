@@ -1,0 +1,1302 @@
+// DEEP EXPANSION: GENA & BALAGANOV-BUBNOV ROMANCE ARCS, EXPANDED CAST (NINO/BERGER/RAJESH/CAT),
+// 4 NEW 1940s SOVIET CITY DATES, 3 NON-OVERLAPPING SEASONAL BRANCHES & SPRING URAL CAMPING COURAGE TEST
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 1. ASPIRANT GENA PYATAKOV — FULL ROMANCE & GROWTH ARC (Ch. 1–4 + Finale)
+    // =========================================================================
+    gena_ch_1: {
+      chapter: () => L("АСПІРАНТ ГЕНА • РОЗДІЛ 1: КРЕЙДА НА РУКАВАХ", "ASPIRANT GENA • CH. 1: CHALK ON HIS SLEEVES"),
+      bg: "lab",
+      music: "comedy",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Самовпевнена лекція", "Fierce Lecture"), emote: "chalk" } },
+          speaker: "gena",
+          text: L(
+            "«Професоре Болбочан! Ви даремно витрачаєте папір на ті триста інтегралів! Я за пів години вивів формулу, яка подвоїть вихід нейтронів без жодного графіту!» — двадцятитрирічний аспірант Гена П'ятаков урочисто ляскає по дошці, підіймаючи хмару крейдяного пилу.",
+            "\"Professor Bolbochan! You're wasting reams of paper on those three hundred integrals! In thirty minutes I derived a shortcut that doubles neutron yield without graphite!\" Twenty-three-year-old Aspirant Gena Pyatakov slaps the blackboard in a triumphant puff of chalk dust."
+          )
+        },
+        {
+          stage: {
+            left: { char: "gena", mood: L("Увесь спалахнув", "Flushed Defensive"), emote: "!" },
+            right: { char: "lev", mood: L("Тихе співчуття", "Gentle Gaze"), emote: "glasses" }
+          },
+          speaker: "bolbochan",
+          text: L(
+            "Я дивлюся на рядок №4. Гена проігнорував поправку на теплове розширення й поділив на величину, яка при 400 кельвінах дорівнює нулю. Старий професор Лев Бергер поруч ледь помітно хитає головою, не перебиваючи мене. Як відповісти запальному юнакові?",
+            "I glance at line four. Gena dropped the thermal-expansion term and divided by a denominator that hits zero at 400 Kelvin. Beside me, senior Prof. Lev Berger watches silently, leaving the call to me. How do I answer the fiery young aspirant?"
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Взяти крейду й спокійно довести рядок №4 разом із ним: «Ідея смілива, Гено — давай перевіримо межу при 400K».", "Take the chalk calmly beside him: \"Bold instinct, Gena—let's test line four together at 400 Kelvin.\""),
+          tag: L("Повага й наставництво", "Dignified Mentorship"),
+          effects: { affection: { gena: 14 }, bimba: 6, flags: { genaRespected: true } },
+          next: "gena_ch_1_warm"
+        },
+        {
+          label: L("Публічно висміяти його помилку перед усім залом: «Ти поділив на нуль, генію! Іди мити пробірки!»", "Publicly mock his error in front of the hall: \"You divided by zero, genius! Go scrub beakers!\""),
+          tag: L("Жорсткий урок", "Harsh Rebuke"),
+          effects: { affection: { gena: -12 }, resentment: { gena: 2 }, bimba: -5, compass: -1 },
+          next: "gena_ch_1_hurt"
+        }
+      ]
+    },
+
+    gena_ch_1_warm: {
+      bg: "lab",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Сором'язливий рум'янець", "Flushed & Grateful"), emote: "✨" } },
+          speaker: "gena",
+          text: L(
+            "Коли нуль у знаменнику спалахує перед очима, Гена спершу завмирає, готовий до крику — а тоді несподівано тихо видихає, втираючи крейду з щоки. «Ви... не стали принижувати мене перед кафедрою. У Москві за таке рвали заліковку. Можна я... приходитиму вечорами звіряти конспекти, Петре?»",
+            "When the zero denominator appears under his own chalk, Gena braces for humiliation—then exhales softly, rubbing chalk from his cheek. \"You... didn't humiliate me in front of the hall. Back in Moscow they'd shred a student's dossier for less. Could I... check my notes with you in the evenings, Petro?\""
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    },
+
+    gena_ch_1_hurt: {
+      bg: "lab",
+      music: "drama",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Ображена гордість", "Stung Pride"), emote: "💢" } },
+          speaker: "gena",
+          text: L(
+            "У залі лунає чийсь незручний смішок. Гена біліє, з тріском ламає крейду навпіл і зриває свій зошит із підставки. «Усі ви однакові, світила...» — кидає він пошепки й грюкає дверима. Професор Бергер сумно зітхає: «Петре, юнак кричить лише тому, що боїться здатися зайвим. Сьогодні ми втратили тиждень довіри».",
+            "An awkward snicker ripples through the hall. Gena goes pale, snaps the chalk in half, and snatches his notebook. \"You eminent professors are all the same...\" he mutters, slamming the door. Prof. Berger sighs sadly: \"Petro, the boy shouts only because he is terrified of not belonging. Today we lost more than an equation.\""
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    },
+
+    gena_ch_2: {
+      chapter: () => L("АСПІРАНТ ГЕНА • РОЗДІЛ 2: ХЛОПЧИК ІЗ ДИТБУДИНКУ", "ASPIRANT GENA • CH. 2: THE ORPHANAGE SCHOLAR"),
+      bg: "lab",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Нічні роздуми", "Midnight Confessions"), emote: "🕯️" } },
+          speaker: "gena",
+          text: L(
+            "Після півночі в холодній мансарді біля радіатора Гена засинає над підручником Ландау, притиснувши до грудей пошарпаний том. Коли я тихо накидаю на нього вовняний плед, він прокидається й шаріється аж до кінчиків вух.",
+            "Past midnight in the chilly attic loft, Gena nods off beside the radiator clutching a dog-eared Landau textbook. When I quietly drape a wool blanket over his shoulders, he blinks awake and blushes to the tips of his ears."
+          )
+        },
+        {
+          speaker: "gena",
+          text: L(
+            "«Я виріс у дніпровському дитбудинку, Петре», — зізнається він, крутячи в пальцях олівець. «Там, якщо не кричиш найголосніше, що знаєш відповідь, тебе відправляють у підмайстри без підручників. Я знаю, що часто мелю дурниці... але поруч із тобою мені вперше не страшно сказати: я не знаю, навчи мене».",
+            "\"I grew up in an orphanage on the Dnipro, Petro,\" he confesses softly, turning a stubby pencil in his fingers. \"There, if you didn't shout loudest that you knew the answer, they pulled your scholarship and sent you to the foundry. I know I talk big... yet beside you, for the first time, I'm not terrified to say: I don't know—teach me.\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Торкнутися його холодної руки на зошиті: «Твоя жага знати — найбільший талант тут. Я нікуди не піду, Гено».", "Cover his cold hand on the notebook: \"Your hunger to learn is the rarest gift here. I'm not going anywhere, Gena.\""),
+          tag: L("Тепла близькість", "Warm Closeness"),
+          effects: { affection: { gena: 18 }, bimba: 7, compass: 1 },
+          next: "gena_ch_2_end"
+        },
+        {
+          label: L("«Тільки менше емоцій, П'ятаков. Фізика любить дисципліну, а не сповіді».", "\"Keep emotion out of it, Pyatakov. Physics rewards discipline, not confessions.\""),
+          tag: L("Холодна дистанція", "Cold Distance"),
+          effects: { affection: { gena: -8 }, resentment: { gena: 1 }, compass: -1 },
+          next: "gena_ch_2_cold"
+        }
+      ]
+    },
+
+    gena_ch_2_end: {
+      bg: "lab",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Щасливий рум'янець", "Radiant Blush"), emote: "💗" } },
+          speaker: "gena",
+          text: L(
+            "Його пальці несміливо переплітаються з моїми над формулами. «Ти найдивовижніша людина в цій фортеці, Петре... Навіть коту Шредінгеру з тобою тепло. Пообіцяй, що у неділю ми втечемо в Зарічний-404 просто так — без жодної дошки!»",
+            "His fingers shyly lace with mine across the equations. \"You're the warmest soul in this entire stone fortress, Petro... Even Comrade Schrödinger curls up next to you. Promise me this Sunday we sneak into Zarechny-404 with zero blackboards!\""
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    },
+
+    gena_ch_2_cold: {
+      bg: "lab",
+      music: "drama",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Закритий погляд", "Guarded & Hurt"), emote: "❄️" } },
+          speaker: "gena",
+          text: L(
+            "Гена мовчки прибирає руку й застібає ґудзик на светрі. «Зрозумів, товаришу професоре. Більше не заважатиму». У мансарді враз стає так холодно, наче батарея замерзла.",
+            "Gena quietly pulls his hand back and buttons his sweater collar. \"Understood, Comrade Professor. I won't waste your time again.\" The attic suddenly feels ten degrees colder."
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    }
+  });
+})();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    gena_ch_3: {
+      chapter: () => L("АСПІРАНТ ГЕНА • РОЗДІЛ 3: ЗАХИСТ БІЛЯ ДОШКИ", "ASPIRANT GENA • CH. 3: STANDING UP TO KRUTOV"),
+      bg: "lab",
+      music: "tension",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "gena", mood: L("Рішучий захист", "Fierce Loyalty"), emote: "🔥" },
+            right: { char: "rajesh", mood: L("Схвальна усмішка", "Warm Support"), emote: "✨" }
+          },
+          speaker: "gena",
+          text: L(
+            "Коли інспектор із Москви намагається приписати похибку осцилографа «недбалості української групи Болбочана», Гена першим виходить до дошки — цього разу без жодної крикливості, зі спокійним, чистим виведенням, яке він перевірив тричі разом із професором Бергером і Раджешем.",
+            "When a Moscow auditor tries to blame an oscilloscope drift on 'sloppiness in Bolbochan's Ukrainian team,' Gena steps straight up to the blackboard—no bragging this time, just a spotless three-step proof triple-checked with Prof. Berger and Rajesh."
+          )
+        },
+        {
+          speaker: "gena",
+          text: L(
+            "«Помилка у заводському калібруванні московського блока, а не в розрахунках професора Болбочана! Ось усі шість рядків!» — карбує Гена. Інспектор мовчки закриває папку й виходить. Щойно двері зачиняються, Гена видихає й усміхається мені на все обличчя: «Ну як я? Жодного ділення на нуль!»",
+            "\"The drift comes from Moscow's factory calibration coil, not Professor Bolbochan's math! Here are all six lines!\" Gena states clearly. The auditor closes his binder in silence and leaves. The instant the door shuts, Gena lets out a huge breath and grins ear to ear: \"How was that? Zero divisions by zero!\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Обійняти його за плечі перед усіма: «Ти врятував нашу лабораторію, Гено. Я пишаюся тобою».", "Pull him into a warm shoulder-hug: \"You saved the whole lab today, Gena. I'm proud of you.\""),
+          tag: L("Визнання й тепло", "Pride & Devotion"),
+          effects: { affection: { gena: 18 }, bimba: 10, suspicion: -6 },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("«Молодець, але на майбутнє не влізай у конфлікт із комісією без мого дозволу».", "\"Good math, but next time don't challenge the commission without my permission.\""),
+          tag: L("Сувора пересторога", "Strict Caution"),
+          effects: { affection: { gena: -6 }, suspicion: -3, compass: -1 },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    gena_ch_4: {
+      chapter: () => L("АСПІРАНТ ГЕНА • РОЗДІЛ 4: ЗІРКИ НАД ДЗВІНИЦЕЮ", "ASPIRANT GENA • CH. 4: STARS ABOVE THE BELL TOWER"),
+      bg: "monastery_winter",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Щире зізнання", "Heartfelt Confession"), emote: "💗" } },
+          speaker: "gena",
+          text: L(
+            "На засніженому балкончику дзвіниці Гена простягає мені старий латунний компас — єдину річ, що залишилася від батька. «Я завжди думав, що треба бути залізним, аби тебе любили. А ти полюбив мене тоді, коли я помилявся. Петре... я хочу залишитися поруч із тобою і після зими, і після «Бімби», назавжди».",
+            "On the snow-dusted bell-tower gallery, Gena presses an old brass compass—his father's only keepsake—into my palm. \"I always thought I had to be flawless to deserve love. Yet you cared for me when I was stumbling. Petro... I want to stay by your side after this winter, after Bimba, for good.\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Притягнути його до себе й ніжно поцілувати під зорями: «Тоді тримайся за мене, мій упертий фізику».", "Draw him close and kiss him softly beneath the stars: \"Then hold onto me, my stubborn physicist.\""),
+          tag: L("Зізнання серця", "Heart's Promise"),
+          effects: { affection: { gena: 22 }, compass: 1, flags: { genaConfessed: true } },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Тепло стиснути його плече: «Ти мені як молодший брат, Гено. Бережи свій компас».", "Squeeze his shoulder gently: \"You're like a younger brother to me, Gena. Keep your compass safe.\""),
+          tag: L("Дружня межа", "Gentle Friendship"),
+          effects: { affection: { gena: -10 }, bimba: 4 },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    max_love_gena: {
+      chapter: () => L("ТАЄМНИЙ ВЕЧІР СЕРЦЯ • АСПІРАНТ ГЕНА П'ЯТАКОВ", "SECRET HEART-BOND • ASPIRANT GENA PYATAKOV"),
+      bg: "lab",
+      music: "lullaby",
+      clearStage: true,
+      lines: () => [
+        {
+          text: L(
+            "Пізно вночі, коли хуртовина вкриває стрілчасте вікно мансарди сріблястим інеєм, настільна лампа заливає золотим світлом розкриті конспекти й дві чашки гарячого чаю.",
+            "Late at night while drifting snow coats the arched attic window in silver frost, the brass desk lamp spills warm gold across open notebooks and two steaming mugs of tea."
+          )
+        },
+        {
+          cg: "cg_max_gena",
+          sfx: "heart",
+          speaker: "gena",
+          text: L(
+            "Без своєї звичної завзятої бравади, із теплим рум'янцем на щоках, Гена схиляє голову мені на плече й тихо торкається моїх пальців: «Здається, уперше в житті я нічого не намагаюся довести, Петре... Мені просто добре бути у твоїх обіймах. Не відпускай мене до світанку».",
+            "All of his usual loud bravado melted away, his cheeks warm with an honest blush, Gena rests his head gently against my shoulder and twines his fingers with mine: \"For the first time in my whole life, I'm not trying to prove anything, Petro... I just love being held by you. Don't let go until morning.\""
+          )
+        }
+      ],
+      effects: { affection: { gena: 15 }, noRivalry: true, flags: { maxLove_gena: true } },
+      next: "week_after_weekday"
+    },
+
+    finale_gena_1: {
+      chapter: () => L("ФІНАЛ • ЗОРІ ЧУСОВОЇ З ГЕНОЮ", "FINALE • CHUSOVAYA STARS WITH GENA"),
+      bg: "kupala_bg",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "gena", mood: L("Сяйво Купальської ночі", "Kupala Firelight"), emote: "💗" } },
+          speaker: "gena",
+          text: L(
+            "У білій вишитій сорочці, яку йому позичив Остап, Гена стоїть край берега з польовим вінком у руках. «Колись я боявся, що мене виженуть за першу ж помилку. А тепер ми разом запускаємо мирну науку, й ти — моя найдорожча опора, Петре».",
+            "Wearing a borrowed white embroidered shirt from Ostap, Gena stands beside the glowing river holding a woven wildflower wreath. \"I used to live in terror of one wrong line on a blackboard. Now we're building peaceful science together—and you are my home, Petro.\""
+          )
+        }
+      ],
+      next: "finale_gena_2"
+    },
+
+    finale_gena_2: {
+      bg: "river",
+      music: "tender",
+      lines: () => [
+        {
+          cg: "cg_max_gena",
+          sfx: "heart",
+          text: L(
+            "Через роки наші спільні статті з фізики плазми цитують у Києві, Празі й Калькутті. Гена більше ніколи не соромиться перепитати, а щовечора ставить на мій стіл дві чашки чаю й латунний компас — щоб нагадати, куди завжди повертається його серце.",
+            "Years later, our co-authored papers on peaceful plasma physics are taught from Kyiv to Prague and Calcutta. Gena never fears asking questions anymore—and every evening he sets two mugs of tea and his father's brass compass on our shared desk, reminding me where his heart always points."
+          )
+        }
+      ],
+      ending: "gena_end"
+    }
+  });
+})();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 2. SEMYON "BALAGANOV" BUBNOV — ROMANCE, COMEDY & "SOVA" CLUE ARC (Ch. 1–4)
+    // =========================================================================
+    bubnov_ch_1: {
+      chapter: () => L("СЕМЕН «БАЛАГАНОВ» • РОЗДІЛ 1: ВОЛЬТМЕТР З ОГІРКАМИ", "SEMYON 'BALAGANOV' • CH. 1: THE PICKLE VOLTMETER"),
+      bg: "cafeteria",
+      music: "comedy",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Хитра усмішка", "Playful Grin"), emote: "🥒" } },
+          speaker: "bubnov",
+          text: L(
+            "«Тихо-тихо, Петре! Це не контрабанда, це прилад підвищеної солоності!» — Семен «Балаганов» Бубнов, круглий, добродушний лисий рахівник із найхітрішими очима на Уралі, урочисто витягує з футляра старого вольтметра... трилітрову банку хрустких огірків із кропом і часником.",
+            "\"Easy, Petro! This isn't contraband—it's a high-salinity calibration instrument!\" Semyon 'Balaganov' Bubnov—our round, jovial, bald supply clerk with the merriest eyes in the Urals—solemnly pulls a three-liter jar of crisp dill pickles out of a wooden voltmeter box."
+          )
+        },
+        {
+          speaker: "bubnov",
+          text: L(
+            "Він кладе мені на долоню ще й зім'яту квитанцію з комори: «І глянь-но, друже: хтось під позивним **«Сова»** списав три котушки мідного дроту на пошту Зарічного. Я не герой, Петре, але наших кривдити не дам!»",
+            "Then he slips a crumpled supply voucher into my palm: \"And look here, friend—someone signing off as **'Sova' (Owl)** diverted three spools of copper wire to the Zarechny post office. I'm no action hero, Petro, but I won't let anyone hurt our crew!\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Скуштувати огірок і розсміятися: «Семене, ти справжній ангел-охоронець цієї комори! Тримаймося разом».", "Crunch a dill pickle and laugh warmly: \"Semyon, you're the guardian angel of this monastery! Let's stick together.\""),
+          tag: L("Тепла довіра й зачіпка «Сови»", "Warm Trust & 'Sova' Clue"),
+          effects: { affection: { bubnov: 16 }, moleClue: 1, rubles: 8, bimba: 4 },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Холодно пригрозити рапортом: «А якщо «Сова» — це ти сам, Бубнов? Не грай зі мною в дурня!»", "Coldly threaten a report: \"What if 'Sova' is *you*, Bubnov? Don't play the clown with me!\""),
+          tag: L("Підозра й образа", "Harsh Accusation"),
+          effects: { affection: { bubnov: -12 }, resentment: { bubnov: 2 }, suspicion: 8, moleClue: 1 },
+          next: "bubnov_ch_1_hurt"
+        }
+      ]
+    },
+
+    bubnov_ch_1_hurt: {
+      bg: "cafeteria",
+      music: "drama",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Сумна тиша", "Quietly Wounded"), emote: "…" } },
+          speaker: "bubnov",
+          text: L(
+            "Усмішка Семена згасає в одну мить. Він мовчки закриває банку кришкою й ховає назад у футляр. «Я ж до тебе з відкритим серцем, Петре... А ти як ті слідчі. Гаразд, квитанцію забери — а огірки їжте самі».",
+            "Semyon's easy smile vanishes in a heartbeat. He quietly lids the pickle jar and sets it back in the wooden box. \"I came to you with an open heart, Petro... and you sound just like the investigators. Keep the voucher—I'll leave you to your work.\""
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    },
+
+    bubnov_ch_2: {
+      chapter: () => L("СЕМЕН «БАЛАГАНОВ» • РОЗДІЛ 2: ЛИСТИ ДО СВЕРДЛОВСЬКА", "SEMYON 'BALAGANOV' • CH. 2: LETTERS TO SVERDLOVSK"),
+      bg: "boiler",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Щира ніжність", "Tender Vulnerability"), emote: "💌" } },
+          speaker: "bubnov",
+          text: L(
+            "Увечері я застаю Семена не з жартами, а біля теплої труби котельні з окулярами на кінчику носа — він акуратно пакує цукор із власного пайка й дві в'язані рукавиці у посилку на Свердловськ. Помітивши мене, він ніяково тре лисину й шаріється.",
+            "That evening I find Semyon without a single joke, perched beside a warm boiler pipe with reading glasses down his nose—neatly wrapping sugar from his own ration and knitted mittens for Sverdlovsk. Seeing me, he rubs his bald head bashfully and blushes."
+          )
+        },
+        {
+          speaker: "bubnov",
+          text: L(
+            "«Для молодшої сестрички Наді... У неї легені слабкі після евакуації», — тихо зізнається він. «Сміятися на людях легко, Петре — так ніхто не лізе в душу. А до речі, в посилковій книзі я знайшов другу зачіпку: **«Сова»** друкує нотатки на німецькій машинці з косою літерою 'е'!»",
+            "\"For my little sister Nadya... Her lungs never recovered after the evacuation,\" he admits softly. \"Playing the comic is easy, Petro—people laugh and never ask what hurts. Oh, and in the parcel ledger I spotted our second clue: **'Sova'** types messages on a German typewriter with a crooked letter 'e'!\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Покласти в його посилку свої апельсини й стиснути його теплу долоню: «Більше не носи все сам, Семене. Я поруч».", "Tuck your own oranges into his parcel and clasp his warm hand: \"Stop carrying everything alone, Semyon. I'm right here.\""),
+          tag: L("Серце до серця", "Heart to Heart"),
+          effects: { affection: { bubnov: 18 }, moleClue: 1, rubles: -4, compass: 1 },
+          next: "bubnov_ch_2_warm"
+        },
+        {
+          label: L("«Добре, зачіпку записав. Не засиджуйся тут, щоб комендатура не оштрафувала».", "\"Good, I logged the clue. Don't linger here or the duty officer will fine us.\""),
+          tag: L("Суха обережність", "Dry Caution"),
+          effects: { affection: { bubnov: -6 }, moleClue: 1 },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    bubnov_ch_2_warm: {
+      bg: "boiler",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Розчулений рум'янець", "Touched & Blushing"), emote: "💗" } },
+          speaker: "bubnov",
+          text: L(
+            "У куточках його добрих очей блищать сльози. Семен міцно обіймає мене — пахне теплим хлібом, чаєм і березовим димом. «Ох, Петре... Усі бачать у мені лише кумедного «Балаганова», а ти перший побачив просто чоловіка з серцем. Дякую тобі, рідний».",
+            "Tears glisten at the corners of his kind eyes. Semyon pulls me into a bear-warm embrace smelling of rye bread, tea, and birch smoke. \"Oh, Petro... Everyone only sees funny 'Balaganov,' and you're the very first person who saw a man with a heart. Thank you, my dear.\""
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    },
+
+    bubnov_ch_3: {
+      chapter: () => L("СЕМЕН «БАЛАГАНОВ» • РОЗДІЛ 3: ШИФР У ПІДСКЛЯННИКУ", "SEMYON 'BALAGANOV' • CH. 3: CIPHER IN THE TEACUP"),
+      bg: "town",
+      music: "jazz",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Зосереджений захисник", "Steady & Brave"), emote: "🔍" } },
+          speaker: "bubnov",
+          text: L(
+            "У трамвайному депо Зарічного Семен дістає третю й вирішальну зачіпку: таємний графік радіопередач **«Сови»**, який він переписав, вдавши, ніби рахує мішки з картоплею! «Тепер ніхто не підставить ні тебе, ні наших дівчат, Петре!»",
+            "By Zarechny's tram depot, Semyon produces the third decisive clue: **'Sova's'** secret dispatch schedule, copied by heart while pretending to count potato sacks! \"Now nobody can frame you or our friends, Petro!\""
+          )
+        }
+      ],
+      effects: { affection: { bubnov: 16 }, moleClue: 1, suspicion: -6 },
+      next: "week_after_weekday"
+    },
+
+    bubnov_ch_4: {
+      chapter: () => L("СЕМЕН «БАЛАГАНОВ» • РОЗДІЛ 4: ТЕПЛО БІЛЯ ГРУБКИ", "SEMYON 'BALAGANOV' • CH. 4: WARMTH BY THE STOVE"),
+      bg: "cafeteria",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Ніжне зізнання", "Shy Devotion"), emote: "💗" } },
+          speaker: "bubnov",
+          text: L(
+            "Пізно ввечері, коли їдальня тихо дихає теплом печі, Семен наливає нам по склянці міцного чаю з малиновим варенням і бере мою руку у свої широкі теплі долоні. «Знаєш, Петре, я не красень із кіноафіші й не академік... Але я вмію зігрівати людей у найлютіший мороз. Якщо дозволиш — я хочу бути твоїм домом».",
+            "Late at night as the stove radiates gentle warmth through the quiet dining hall, Semyon pours two glasses of raspberry tea and wraps my hand inside his broad, warm palms. \"I know I'm no matinee idol or academician, Petro... Yet I know how to keep the people I love warm through the fiercest frost. If you'll let me—I want to be your home.\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Схилити голову йому на груди й поцілувати його в щоку: «З тобою мені тепліше, ніж біля будь-якого вогнища, Семене».", "Rest your head against his chest and kiss his warm cheek: \"You make me warmer than any hearth on earth, Semyon.\""),
+          tag: L("Прийняти його любов", "Accept His Love"),
+          effects: { affection: { bubnov: 22 }, compass: 1, flags: { bubnovConfessed: true } },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Дружньо поплескати його по плечу: «Ти найкращий друг, Семене, але давай залишимося просто друзями».", "Pat his shoulder affectionately: \"You're my dearest friend, Semyon—let's keep it friendship.\""),
+          tag: L("Залишитися друзями", "Stay Friends"),
+          effects: { affection: { bubnov: -10 } },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    max_love_bubnov: {
+      chapter: () => L("ТАЄМНИЙ ВЕЧІР СЕРЦЯ • СЕМЕН «БАЛАГАНОВ» БУБНОВ", "SECRET HEART-BOND • SEMYON 'BALAGANOV' BUBNOV"),
+      bg: "cafeteria",
+      music: "lullaby",
+      clearStage: true,
+      lines: () => [
+        {
+          text: L(
+            "У тихому затишному закутку біля теплої кахляної грубки потріскують березові дрова, а над двома срібними підсклянниками в'ється ароматна пара яблучного чаю.",
+            "In a quiet corner beside the tiled birch-wood stove, glowing embers crackle softly while fragrant steam curls above two silver-rimmed tea glasses."
+          )
+        },
+        {
+          cg: "cg_max_bubnov",
+          sfx: "heart",
+          speaker: "bubnov",
+          text: L(
+            "Загорнувши нас обох в одну товсту картату вовняну ковдру, Семен із сором'язливим, неймовірно ніжним рум'янцем притуляє чоло до мого чола: «Ніяких жартів цієї ночі, Петре... Просто дозволь обіймати тебе й слухати, як за вікном співає зима — бо всередині у нас уже весна».",
+            "Tucking one thick plaid wool blanket snug around both our shoulders, Semyon blushes with unexpected, disarming tenderness and rests his forehead gently against mine: \"No jokes tonight, Petro... Just let me hold you and listen to the snow outside—because right here in your arms, it's already spring.\""
+          )
+        }
+      ],
+      effects: { affection: { bubnov: 15 }, noRivalry: true, flags: { maxLove_bubnov: true } },
+      next: "week_after_weekday"
+    },
+
+    finale_bubnov_1: {
+      chapter: () => L("ФІНАЛ • ЗОЛОТИЙ ВЕЧІР ІЗ СЕМЕНОМ «БАЛАГАНОВИМ»", "FINALE • GOLDEN EVENING WITH SEMYON 'BALAGANOV'"),
+      bg: "kupala_bg",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "bubnov", mood: L("Щаслива усмішка", "Radiant Smile"), emote: "💗" } },
+          speaker: "bubnov",
+          text: L(
+            "На березі Чусової Семен простягає мені щойно спечений пиріг із вишнями та польовий букет. «Надя одужує, «Сову» зупинено, а ми з тобою живі й вільні, Петре! Куди поїдемо після цього літа — до Одеси, Києва чи на тиху дачу з великим самоваром?»",
+            "By the glowing Chusovaya bank, Semyon offers me a fresh cherry pie and a fistful of meadow flowers. \"Nadya is recovering, 'Sova' is stopped, and we are alive and free, Petro! Where shall we go after this summer—Odessa, Kyiv, or a quiet cottage with the biggest brass samovar in Ukraine?\""
+          )
+        }
+      ],
+      next: "finale_bubnov_2"
+    },
+
+    finale_bubnov_2: {
+      bg: "river",
+      music: "tender",
+      lines: () => [
+        {
+          cg: "cg_max_bubnov",
+          sfx: "heart",
+          text: L(
+            "У світлому київському домі, де завжди пахне свіжими пиріжками, хрусткими огірками та малиновим чаєм, Семен щодня зустрічає наших друзів із шарашки своїм непереможним сміхом — а ввечері, коли гості розходяться, ділить зі мною один плед і найспокійніше щастя у світі.",
+            "In a sunlit Kyiv home that forever smells of warm cherry pies, crisp pickles, and raspberry tea, Semyon greets our old monastery friends every week with his invincible laugh—and every night after the guests depart, he shares one plaid blanket and the quietest happiness on earth with me."
+          )
+        }
+      ],
+      ending: "bubnov_end"
+    }
+  });
+})();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 3. DEEPENED NEW CAST: NINO CH. 4–5, PROF. BERGER 4, DR. RAJESH 1–2, CAT
+    // =========================================================================
+    nino_ch_4: {
+      chapter: () => L("НІНО КІПІАНІ • РОЗДІЛ 4: ВИНОГРАДНИК У КАХЕТІЇ", "NINO KIPIANI • CH. 4: THE KAKHETIAN VINEYARD"),
+      bg: "kitchen",
+      music: "tender",
+      lines: () => [
+        {
+          stage: { center: { char: "nino", mood: L("Світла туга", "Bittersweet Memory"), emote: "🍇" } },
+          speaker: "nino",
+          text: L(
+            "Ніно не просто куштує теплий сулугуні — цього вечора вона тихо виводить стару грузинську мелодію, розтираючи в долонях сушений чабрець. «Усі думають, що я лише сміюся й їм хачапурі, батоно Петре... А насправді я печу їх щоразу, коли боюся забути запах дідусевого виноградника під Телаві. Поки кухня пахне домом — нас не зможуть зламати».",
+            "Tonight Nino isn't just laughing over warm sulguni cheese—she softly hums an old Georgian polyphonic lullaby while crushing dried mountain thyme between her fingers. \"Everyone thinks I only smile and feast on khachapuri, Batono Petro... Truth is, I bake whenever I fear forgetting the scent of my grandfather's vineyard near Telavi. As long as this kitchen smells like home, they can never break us.\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Сісти поруч і попросити навчити тебе цієї грузинської пісні: «Твій дім живе у кожному, кого ти зігріла тут, Ніно».", "Sit beside her and ask her to teach you the melody: \"Your home lives inside every heart you warmed here, Nino.\""),
+          tag: L("Щира глибина", "Deep Understanding"),
+          effects: { affection: { nino: 18 }, compass: 1 },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Жартома перебити: «Облиш сум, принцесо — краще налий ще склянку «Сапераві»!»", "Tease lightly to brush it off: \"Drop the sadness, princess—just pour another Saperavi!\""),
+          tag: L("Незграбний жарт", "Missed Her Heart"),
+          effects: { affection: { nino: -8 }, resentment: { nino: 1 } },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    nino_ch_5: {
+      chapter: () => L("НІНО КІПІАНІ • РОЗДІЛ 5: ПІДТРИМКА ДЛЯ БАТОНО ПЕТРА", "NINO KIPIANI • CH. 5: TOAST OF TWO MOUNTAINS"),
+      bg: "kitchen",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: { center: { char: "nino", mood: L("Рум'янець кохання", "Radiant Devotion"), emote: "💗" } },
+          speaker: "nino",
+          text: L(
+            "Ніно підіймає маленький глиняний ріг із вином і ніжно торкається моєї щоки обома долонями. «Коли скінчиться ця довга зима, батоно Петре, я заберу тебе на перевал над Алазанською долиною — покажу сонце, яке ніколи не мерзне. Бо моє серце вже давно вибрало тебе».",
+            "Nino raises a small clay drinking horn and cups my face gently between both warm hands. \"When this endless winter finally melts, Batono Petro, I am taking you up the pass above Alazani Valley—to show you sunshine that never freezes. Because my heart chose you long ago.\""
+          )
+        }
+      ],
+      effects: { affection: { nino: 18 }, bimba: 5 },
+      next: "week_after_weekday"
+    },
+
+    lev_seminar_4: {
+      chapter: () => L("ПРОФ. ЛЕВ БЕРГЕР • СЕМІНАР 4: ПАМ'ЯТЬ ПРО УЧНІВ", "PROF. LEV BERGER • SEMINAR 4: NAMES IN THE MARGIN"),
+      bg: "lab",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: { center: { char: "lev", mood: L("Тиха гідність", "Quiet Dignity"), emote: "🕯️" } },
+          speaker: "lev",
+          text: L(
+            "Старий професор Лев Бергер відкриває обкладинку свого потертого зошита. На форзаці дрібним почерком виписано дванадцять імен. «Мої найкращі аспіранти з Києва й Ленінграда, Петре... Коли Московська академія викреслила мене через прізвище, я боявся, що мої формули помруть разом зі мною. Але тут — у Гени, Софії, Марти, Раджеша й тебе — наука знову жива. Бережи їхню гідність понад усе».",
+            "Old Professor Lev Berger opens the front flyleaf of his worn ledger. Twelve names are inscribed in tiny, neat ink. \"My brightest students from Kyiv and Leningrad, Petro... When the Moscow Academy blackballed me for my surname, I feared my life's work would vanish silently. Yet here—in Gena, Sofiya, Marta, Rajesh, and you—true science breathes again. Guard their dignity above all.\""
+          )
+        }
+      ],
+      effects: { bimba: 10, samizdat: 3, affection: { gena: 6, sofiya: 6 } },
+      next: "week_after_weekday"
+    },
+
+    rajesh_ch_1: {
+      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 1: СОНЦЕ СЕРЕД ЗАМЕТІЛІ", "DR. RAJESH 'RAJ' • CH. 1: SUMMER INSIDE A BLIZZARD"),
+      bg: "cafeteria",
+      music: "summer",
+      lines: () => [
+        {
+          stage: { center: { char: "rajesh", mood: L("Промениста усмішка", "Radiant Summer Smile"), emote: "☀️" } },
+          speaker: "rajesh",
+          text: L(
+            "Високий, завжди усміхнений доктор Раджеш із Університету дружби народів розливає по кухлях запашний калькуттський масала-чай із кардамоном і гвоздикою. «Професоре Петре! У вас на Уралі мінус тридцять, але ви грієтеся серцями, неначе біля Гангу в травні!»",
+            "Tall, perpetually radiant Dr. Rajesh from the People's Friendship University pours steaming Calcutta masala chai fragrant with cardamom and cloves. \"Professor Petro! Outside it is minus thirty in the Urals, yet inside this room everyone warms each other like May sunlight on the Ganges!\""
+          )
+        },
+        {
+          speaker: "rajesh",
+          text: L(
+            "Коли сміх вщухає, він на мить торкається складеного авіалиста у кишені пальта. «Моя мама в Калькутті пише, що зацвів манговий сад. Я усміхаюся щодня не тому, що не сумую, друже — а тому, що в цьому кам'яному замку хтось мусить бути літом».",
+            "When the laughter softens, his fingers briefly brush a folded airmail letter in his coat pocket. \"My mother in Calcutta writes that the mango trees are blooming. I smile every morning not because I never miss home, my friend—but because inside a winter castle, someone has to be summer.\""
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Підняти кухоль масала-чаю: «Сьогодні тобі не треба грати сонце одному, Радже. Розкажи мені про ваш манговий сад».", "Raise your mug of masala chai: \"You don't have to be summer alone tonight, Raj. Tell me about your mother's mango orchard.\""),
+          tag: L("Щире братерство", "True Brotherhood"),
+          effects: { bimba: 8, samizdat: 2, suspicion: -4, affection: { nino: 5, gena: 5 } },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("«Дякую за чай, Раджеше, але тримай закордонні листи подалі від столу — інспектори скрізь».", "\"Thanks for the chai, Rajesh, but hide foreign letters—auditors are everywhere.\""),
+          tag: L("Сувора пересторога", "Cautious Warning"),
+          effects: { suspicion: -6, compass: -1 },
+          next: "week_after_weekday"
+        }
+      ]
+    },
+
+    rajesh_ch_2: {
+      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 2: ВЕЧІР ІНДІЙСЬКОЇ ПОЕЗІЇ", "DR. RAJESH 'RAJ' • CH. 2: TAGORE BY CANDLELIGHT"),
+      bg: "lab",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "rajesh", mood: L("Тепла мудрість", "Warm Poet"), emote: "📖" },
+            right: { char: "lev", mood: L("Замислена посмішка", "Deeply Moved"), emote: "✨" }
+          },
+          speaker: "rajesh",
+          text: L(
+            "При світлі лампи Раджеш читає напам'ять вірші Рабіндраната Тагора, а поруч слухають Лев Бергер, Гена, Софія й Ніно: «Де розум без страху, і голова піднята високо...» Уперше за всю зиму навіть вітер за стінами монастиря здається лагіднішим.",
+            "By warm lamplight Rajesh recites Rabindranath Tagore from memory while Lev Berger, Gena, Sofiya, and Nino listen spellbound: *\"Where the mind is without fear and the head is held high...\"* For one luminous hour, even the Ural wind outside sounds gentle."
+          )
+        }
+      ],
+      effects: { bimba: 8, samizdat: 3, compass: 1 },
+      next: "week_after_weekday"
+    },
+
+    cat_shift_1: {
+      chapter: () => L("ТОВАРИШ ШРЕДІНГЕР • ТАЄМНА ІНСПЕКЦІЯ КОТА", "COMRADE SCHRÖDINGER • FELINE LAB INSPECTION"),
+      bg: "lab",
+      music: "comedy",
+      lines: () => [
+        {
+          stage: { center: { char: "cat", mood: L("Задоволене муркотіння", "Regal Purring"), emote: "🐾" } },
+          speaker: "cat",
+          text: L(
+            "Рудий пухнастий **товариш Шредінгер** у своєму в'язаному вишитому шарфику велично стрибає мені на коліна, а тоді рішуче веде мене за кожух старого трансформатора! Там, у теплій ніші, лежить його «таємний скарб»: забутий колись старий портсигар із талонами та рідкісний самвидавний вірш Тичини!",
+            "Fluffy ginger-and-white **Comrade Schrödinger** in his tiny knitted vyshyvanka scarf hops majestically onto my lap, then trots insistently behind the warm transformer casing! Tucked inside his secret cozy nook lies a forgotten tin holding extra canteen coupons and a precious handwritten poem!"
+          )
+        }
+      ],
+      choices: () => [
+        {
+          label: L("Почухати Шредінгера за вушком і пригостити шматочком сала з кишені!", "Scratch behind Schrödinger's ears and share a warm scrap of salo from your pocket!"),
+          tag: L("Дружба кота й знахідка!", "Feline Favor & Stash!"),
+          effects: { rubles: 15, samizdat: 2, suspicion: -4, flags: { catBestFriend: true } },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("Зігнати кота зі столу з приладами: «Брись, пухнастий диверсанте!»", "Shoo the cat off the instrument bench: \"Scat, you furry saboteur!\""),
+          tag: L("Кіт образився!", "Cat Offended!"),
+          effects: { bimba: -4, rubles: -2 },
+          next: "cat_shift_offended"
+        }
+      ]
+    },
+
+    cat_shift_offended: {
+      bg: "lab",
+      music: "comedy",
+      lines: () => [
+        {
+          stage: { center: { char: "cat", mood: L("Обурене «МЯУ!»", "Indignant Glare"), emote: "💢" } },
+          speaker: "cat",
+          text: L(
+            "Шредінгер ображено задирає хвіст трубою й «випадково» скидає лапою мій найкращий олівець просто в щілину підлоги. Навіть Клава сміється з порога: «Не сварися з головним начальником шарашки, Петре!»",
+            "Schrödinger raises his fluffy tail in offended majesty and 'accidentally' bats my best drafting pencil straight through a floorboard crack. Even Klava laughs from the doorway: \"Never cross the true director of Object-404, Petro!\""
+          )
+        }
+      ],
+      next: "week_after_weekday"
+    }
+  });
+})();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  // Hidden preference matrix (never shown in UI — players figure out each person's personality!)
+  const VENUE_STYLE = {
+    dancefloor: { bold: ["valeria", "darya", "klava", "nino"], shy: ["sofiya", "marta", "gena", "bubnov"] },
+    photo_atelier: { playful: ["klava", "nino", "bubnov", "marta"], tender: ["valeria", "sofiya", "darya", "gena"] },
+    chess_park: { serious: ["valeria", "marta", "gena", "sofiya"], rowdy: ["darya", "klava", "nino", "bubnov"] },
+    shooting_gallery: { competitive: ["valeria", "darya", "gena", "marta"], sweet: ["sofiya", "klava", "nino", "bubnov"] }
+  };
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 4. FOUR AUTHENTIC 1940s SOVIET CITY DATES (HIDDEN PREFERENCES + CONSEQUENCES)
+    // =========================================================================
+    date_any_dancefloor: {
+      chapter: () => L("ЗАРІЧНИЙ-404 • ТАНЦПЛОЩАДКА В ПАРКУ", "ZARECHNY-404 • PARK DANCE PAVILION"),
+      bg: "dancefloor",
+      music: "jazz",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Вогники гірлянд", "Fairy-Light Glow"), emote: "🪩" } },
+            text: L(
+              `На дерев'яній танцплощадці міського парку баяніст виводить «Ріо-Ріту», а над нашими головами погойдуються теплі лампочки. ${p.shortName} уважно дивиться на мене — чи запрошу на гучне коло танцюристів, чи на тихий повільний вальс край гірлянд?`,
+              `On the wooden park dance pavilion, an accordionist strikes up *Rio-Rita* beneath swaying fairy bulbs. ${p.shortName} glances toward me—wondering whether I'll whirl right into the lively center or lead a quiet slow waltz near the edge of the lights.`
+            )
+          }
+        ];
+      },
+      choices: (st) => {
+        const pid = st.selectedDatePartner || "valeria";
+        const likesBold = VENUE_STYLE.dancefloor.bold.includes(pid);
+        return [
+          {
+            label: L("Впевнено вивести у центр майданчика під оплески й закружляти в запальному танго!", "Sweep boldly into the center of the dancefloor under cheers for a spirited tango!"),
+            effects: { affection: { [pid]: likesBold ? 14 : -5 }, resentment: likesBold ? {} : { [pid]: 1 }, noRivalry: true },
+            next: likesBold ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Запросити на тихий повільний вальс у тіні лип, де ніхто не штовхається.", "Invite them to a quiet slow waltz under the glowing linden trees, away from the crowd."),
+            effects: { affection: { [pid]: !likesBold ? 14 : -4 }, noRivalry: true },
+            next: !likesBold ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Лишитися біля огорожі й буркнути, що «серйозним фізикам не личить танцювати».", "Hang back by the railing and mutter that 'serious physicists don't dance.'"),
+            effects: { affection: { [pid]: -12 }, resentment: { [pid]: 1 }, noRivalry: true },
+            next: "date_venue_cold"
+          }
+        ];
+      }
+    },
+
+    date_any_photo_atelier: {
+      chapter: () => L("ЗАРІЧНИЙ-404 • ФОТОАТЕЛЬЄ «ЗІРКА»", "ZARECHNY-404 • VINTAGE PHOTO ATELIER"),
+      bg: "photo_atelier",
+      music: "comedy",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "sofiya";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Перед об'єктивом", "Before the Camera"), emote: "📸" } },
+            text: L(
+              `У затишному фотоательє старий майстер ховається під чорним оксамитом великої камери на тринозі. Позаду нас — розмальоване полотно з пальмами Чорного моря й фанерний біплан! ${p.shortName} поправляє комір перед магнієвим спалахом.`,
+              `Inside the cozy photo atelier, an elderly photographer ducks beneath the black velvet hood of a wooden bellows camera. Behind us hangs a painted canvas of Black Sea palms and a cardboard biplane! ${p.shortName} straightens their collar before the flash.`
+            )
+          }
+        ];
+      },
+      choices: (st) => {
+        const pid = st.selectedDatePartner || "sofiya";
+        const likesPlay = VENUE_STYLE.photo_atelier.playful.includes(pid);
+        return [
+          {
+            label: L("Застрибнути за фанерний штурвал біплана й скорчити кумедну позу пілотів на морі!", "Hop behind the cardboard biplane controls and strike a wild holiday-pilot pose!"),
+            effects: { affection: { [pid]: likesPlay ? 14 : -4 }, noRivalry: true },
+            next: likesPlay ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Сісти поруч на оксамитову лавку й обережно пригорнути плечем на тихий пам'ятний портрет.", "Sit close on the velvet bench, resting shoulder-to-shoulder for a quiet keepsake portrait."),
+            effects: { affection: { [pid]: !likesPlay ? 14 : -4 }, noRivalry: true },
+            next: !likesPlay ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Заявити фотографу, що «зайві знімки — порушення режиму секретності» і вийти без фото.", "Tell the photographer 'photographs violate secrecy protocol' and walk out empty-handed."),
+            effects: { affection: { [pid]: -12 }, resentment: { [pid]: 1 }, suspicion: -3, noRivalry: true },
+            next: "date_venue_cold"
+          }
+        ];
+      }
+    },
+
+    date_any_chess_park: {
+      chapter: () => L("ЗАРІЧНИЙ-404 • ШАХИ Й ДОМІНО В АЛЬТАНЦІ", "ZARECHNY-404 • CHESS & DOMINO GAZEBO"),
+      bg: "chess_park",
+      music: "comedy",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "gena";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Азартна партія", "Match Ready"), emote: "♟️" } },
+            text: L(
+              `У різьбленій парковій альтанці лунає гучний стукіт кістяних фішок — пенсіонери кричать «РИБА!» за столом доміно, а поруч цокає механічний шаховий годинник. ${p.shortName} із цікавістю роззирається між двома столами.`,
+              `Inside the carved timber park gazebo, retired millworkers slam bone dominoes shouting 'RYBA!' while beside them a brass chess clock ticks quietly. ${p.shortName} eyes both tables curiously.`
+            )
+          }
+        ];
+      },
+      choices: (st) => {
+        const pid = st.selectedDatePartner || "gena";
+        const likesChess = VENUE_STYLE.chess_park.serious.includes(pid);
+        return [
+          {
+            label: L("Сісти за шахову дошку з годинником — чесна дуель розумів без піддавків!", "Take the tournament chess table with the brass clock—an honest duel of minds!"),
+            effects: { affection: { [pid]: likesChess ? 14 : -4 }, bimba: 3, noRivalry: true },
+            next: likesChess ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Влетіти парою в гучний «козел» у доміно проти місцевих дідів під регіт усієї альтанки!", "Team up in a raucous dominoes match against the local grandpas amid roaring laughter!"),
+            effects: { affection: { [pid]: !likesChess ? 14 : -4 }, rubles: 4, noRivalry: true },
+            next: !likesChess ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Зверхньо підказувати їм кожен хід, ніби вони новачки.", "Condescendingly dictate every move for them as if they were a beginner."),
+            effects: { affection: { [pid]: -12 }, resentment: { [pid]: 1 }, noRivalry: true },
+            next: "date_venue_cold"
+          }
+        ];
+      }
+    },
+
+    date_any_shooting_gallery: {
+      chapter: () => L("ЗАРІЧНИЙ-404 • ТИР ТА АВТОМАТ «ГАЗИРОВКА»", "ZARECHNY-404 • SHOOTING GALLERY & SODA STAND"),
+      bg: "shooting_gallery",
+      music: "jazz",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "darya";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Ярмарковий азарт", "Fairground Spark"), emote: "🎯" } },
+            text: L(
+              `Біля тиру Будинку культури дзвенять бляшані ведмедики, а поруч шипить хромований сифон із холодною грушевою «Газировкою» за три копійки. На полиці призів — крихітна порцелянова фігурка рудого котика! ${p.shortName} усміхається біля прилавка.`,
+              `Inside the Dom Kultury shooting booth, tin bears clang down on hinges while beside it a chrome gazirovka stand hisses cold pear-syrup soda into thick glass tumblers. On the prize shelf sits a tiny porcelain ginger cat! ${p.shortName} smiles beside the counter.`
+            )
+          }
+        ];
+      },
+      choices: (st) => {
+        const pid = st.selectedDatePartner || "darya";
+        const likesComp = VENUE_STYLE.shooting_gallery.competitive.includes(pid);
+        return [
+          {
+            label: L("Кинути виклик на точність із пневматичної гвинтівки — хто виб'є більше мішеней, той обирає приз!", "Challenge them to a friendly air-rifle shootout—highest score claims the porcelain cat!"),
+            effects: { affection: { [pid]: likesComp ? 14 : -4 }, noRivalry: true },
+            next: likesComp ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Виграти порцелянового котика в подарунок і купити дві склянки шипучої грушевої газировки з подвійним сиропом.", "Win the porcelain cat as a gift for them and buy two sparkling double-syrup pear sodas."),
+            effects: { affection: { [pid]: !likesComp ? 14 : -4 }, noRivalry: true },
+            next: !likesComp ? "date_venue_spark" : "date_venue_awkward"
+          },
+          {
+            label: L("Вихопити гвинтівку з рук і насуплено вимагати перегравання після промаху.", "Snatch the air-rifle back and grumpily argue with the booth keeper after missing a shot."),
+            effects: { affection: { [pid]: -12 }, resentment: { [pid]: 1 }, noRivalry: true },
+            next: "date_venue_cold"
+          }
+        ];
+      }
+    },
+
+    date_venue_spark: {
+      bg: "town",
+      music: "tender",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Щасливий рум'янець", "Radiant Blush"), emote: "💗" } },
+            text: L(
+              `Я вгадав просто в серце! ${p.shortName} щасливо сміється й дорогою назад до монастирської брами бере мене під руку, не приховуючи теплого рум'янцю. «Ти так тонко відчуваєш людей, Петре... Це була найкраща неділя за всю зиму»!`,
+              `I read their heart perfectly! ${p.shortName} laughs brightly and slips an arm warmly through mine on the walk back to the monastery gate, cheeks glowing. \"You understand me without a single word, Petro... This was the best Sunday all season!\"`
+            )
+          }
+        ];
+      },
+      next: "week_end_step"
+    },
+
+    date_venue_awkward: {
+      bg: "town",
+      music: "comedy",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Ніякова посмішка", "Polite Awkwardness"), emote: "😅" } },
+            text: L(
+              `Здається, я не зовсім влучив у настрій... ${p.shortName} ввічливо посміхається, хоч у погляді й промайнула легка розгубленість. Дорогою назад я мовчки запам'ятовую, що ж насправді до вподоби цій людині.`,
+              `Hmm—not quite their style. ${p.shortName} offers a polite smile, though a flicker of awkwardness crosses their eyes. Walking home, I make a quiet mental note to pay closer attention to what truly makes them light up.`
+            )
+          }
+        ];
+      },
+      next: "week_end_step"
+    },
+
+    date_venue_cold: {
+      bg: "town",
+      music: "drama",
+      lines: (st) => {
+        const pid = st.selectedDatePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Зіпсований вечір", "Quietly Disappointed"), emote: "❄️" } },
+            text: L(
+              `Атмосфера вмить крижаніє. ${p.shortName} відводить погляд і застібає пальто до підборіддя. «Якщо тобі було в тягар піти зі мною, Петре, міг просто сказати чесно». До самої брами ми йдемо в напруженій тиші.`,
+              `The warmth freezes instantly. ${p.shortName} looks away and buttons their coat up to the chin. \"If coming out with me felt like a chore, Petro, you could have just said so.\" We walk all the way back to the gate in stiff silence.`
+            )
+          }
+        ];
+      },
+      next: "week_end_step"
+    }
+  });
+})();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 5. THREE NON-OVERLAPPING EXCLUSIVE SEASONAL BRANCHES (HIGH REPLAYABILITY)
+    // =========================================================================
+    branch_autumn_split: {
+      chapter: () => L("ОСІННЯ РОЗВИЛКА (ТИЖДЕНЬ 5) • ДВА ШЛЯХИ", "AUTUMN EXCLUSIVE BRANCH (WEEK 5) • TWO PATHS"),
+      bg: "monastery_autumn",
+      music: "tension",
+      clearStage: true,
+      lines: () => [
+        {
+          protagMood: L("Важливий вибір", "Crossroads"),
+          text: L(
+            "Золотий листопад засипає подвір'я Свято-Миколаївського монастиря. У цей п'ятничний вечір в Об'єкті-404 відбуваються одразу дві таємні події — і **вибравши одну, ви назавжди пропустите іншу в цьому проходженні**!",
+            "Golden autumn birch leaves whirl across St. Nicholas Monastery courtyard. Tonight two secret gatherings unfold simultaneously at Object-404—and **choosing one permanently locks out the other for this entire playthrough**!"
+          )
+        }
+      ],
+      choicePrompt: () => L("ОСІННЯ РОЗВИЛКА — Оберіть ексклюзивну гілку!", "AUTUMN SPLIT — Choose Your Exclusive Branch!"),
+      choices: () => [
+        {
+          cardImg: "assets/bg/boiler.jpg",
+          cardSub: L("Остап, Клава, Семен «Балаганов» і Софія", "Ostap, Klava, Balaganov & Sofiya"),
+          label: L("Гілка А: Нічна підпільна друкарня самвидаву", "Path A: Midnight Underground Samizdat Press"),
+          tag: L("Ексклюзивна гілка", "Exclusive Branch"),
+          onSelect: (s) => { s.flags.branchAutumnDone = true; s.flags.branchAutumn = "press"; },
+          next: "branch_autumn_press"
+        },
+        {
+          cardImg: "assets/bg/lab.jpg",
+          cardSub: L("Проф. Бергер, Раджеш, Марта, Гена й Ніно", "Prof. Berger, Rajesh, Marta, Gena & Nino"),
+          label: L("Гілка Б: Таємний міжнародний симпозіум і масала-чай", "Path B: Secret International Physics & Chai Symposium"),
+          tag: L("Ексклюзивна гілка", "Exclusive Branch"),
+          onSelect: (s) => { s.flags.branchAutumnDone = true; s.flags.branchAutumn = "symposium"; },
+          next: "branch_autumn_symposium"
+        }
+      ]
+    },
+
+    branch_autumn_press: {
+      bg: "boiler",
+      music: "cossack",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "klava", mood: L("Чорнило на пальцях", "Ink-Stained Grin"), emote: "🗞️" },
+            right: { char: "bubnov", mood: L("Вартовий комори", "Lookout Smile"), emote: "🥒" }
+          },
+          speaker: "klava",
+          text: L(
+            "У глибині котельні ми разом із Остапом, Софією, Клавою та Семеном «Балагановим» запускаємо тихий ручний гектограф — друкуємо заборонені вірші Лесі Українки й історію українських мислителів для хлопців 312-го батальйону. Семен вартує коридор із «вольтметром» огірків!",
+            "Deep inside the warm boiler vault, Ostap, Sofiya, Klava, and Semyon 'Balaganov' run a whisper-quiet hectograph press—printing banned Ukrainian poetry and essays for the 312th Battalion while Semyon guards the corridor with his pickle voltmeter!"
+          )
+        }
+      ],
+      effects: { samizdat: 6, battalion: 10, compass: 2, suspicion: 6, affection: { klava: 8, sofiya: 8, bubnov: 10 }, noRivalry: true },
+      next: (st) => { st.week = 6; return "week_weekday_hub"; }
+    },
+
+    branch_autumn_symposium: {
+      bg: "lab",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "rajesh", mood: L("Аромат кардамону", "Warm Chai Glow"), emote: "☕" },
+            right: { char: "gena", mood: L("Захоплений блиск", "Inspired Spark"), emote: "📐" }
+          },
+          speaker: "lev",
+          text: L(
+            "За зачиненими віконницями професор Лев Бергер, Раджеш, Марта, Гена й Ніно влаштовують «Вільну Академію»: Раджеш заварює масала-чай, Ніно дістає гарячі хачапурі, а Гена й Марта разом знаходять блискучий мирний контур охолодження для «Бімби-1»!",
+            "Behind shuttered windows, Prof. Lev Berger, Rajesh, Marta, Gena, and Nino convene a 'Free Academy': Rajesh brews spiced masala chai, Nino brings warm khachapuri, and Gena and Marta co-derive a brilliant peaceful cooling loop for Bimba-1!"
+          )
+        }
+      ],
+      effects: { bimba: 14, rubles: 10, suspicion: -6, affection: { marta: 8, nino: 8, gena: 10 }, noRivalry: true },
+      next: (st) => { st.week = 6; return "week_weekday_hub"; }
+    },
+
+    branch_winter_split: {
+      chapter: () => L("ЗИМОВА РОЗВИЛКА (ТИЖДЕНЬ 14) • ЗАМЕТІЛЬ ЧИ ПІДЗЕМЕЛЛЯ", "WINTER EXCLUSIVE BRANCH (WEEK 14) • TOWN NIGHT OR DEEP CRYPT"),
+      bg: "monastery_winter",
+      music: "carol",
+      clearStage: true,
+      lines: () => [
+        {
+          protagMood: L("Зимове перехрестя", "Winter Crossroads"),
+          text: L(
+            "Лютий мороз сковує Урал. У цей вечір перед нами знову два взаємовиключні шляхи — теплий вечір у вогнях Зарічного-404 або таємничий спуск у найглибші склепи 1775 року слідом за котом Шредінгером!",
+            "Deep midwinter frost seals the Ural pass. Tonight offers two mutually exclusive adventures—a bright night out in snow-lit Zarechny-404, or a mysterious descent into the deepest 1775 monastery catacombs led by Comrade Schrödinger!"
+          )
+        }
+      ],
+      choicePrompt: () => L("ЗИМОВА РОЗВИЛКА — Обидві гілки не перетинаються!", "WINTER SPLIT — Pick One Exclusive Path!"),
+      choices: () => [
+        {
+          cardImg: "assets/bg/dancefloor.jpg",
+          cardSub: L("Танцплощадка, фотоательє та зимовий вечір", "Winter Dance, Photo Atelier & Town Lights"),
+          label: L("Гілка А: Зимовий вихід усією командою до Зарічного-404", "Path A: Full Crew Winter Night in Zarechny-404"),
+          tag: L("Ексклюзивна гілка", "Exclusive Branch"),
+          onSelect: (s) => { s.flags.branchWinterDone = true; s.flags.branchWinter = "town_night"; },
+          next: "branch_winter_town"
+        },
+        {
+          cardImg: "assets/cg/cg_catacombs_ghost.jpg",
+          cardSub: L("Кіт Шредінгер, Валерія, Софія й підземні скрижалі", "Comrade Schrödinger & the 1775 Crypt"),
+          label: L("Гілка Б: Експедиція у глибокі катакомби 1775 року", "Path B: Deep 1775 Catacombs Expedition with the Cat"),
+          tag: L("Ексклюзивна гілка", "Exclusive Branch"),
+          onSelect: (s) => { s.flags.branchWinterDone = true; s.flags.branchWinter = "deep_crypt"; },
+          next: "branch_winter_crypt"
+        }
+      ]
+    },
+
+    branch_winter_town: {
+      bg: "photo_atelier",
+      music: "jazz",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "nino", mood: L("Сміх перед камерою", "Beaming Pose"), emote: "📸" },
+            right: { char: "bubnov", mood: L("У паперовій пілотці", "Goofy Pilot Grin"), emote: "✨" }
+          },
+          text: L(
+            "У фотоательє Зарічного вся наша команда тиснеться перед намальованими пальмами Чорного моря, а потім танцює просто на снігу біля гірлянд танцплощадки! Семен і Гена сперечаються, хто краще позує, а Ніно сміється так дзвінко, що навіть черговий комендант усміхається!",
+            "Inside Zarechny's photo atelier our entire crew squeezes in front of the painted Black Sea palms before dancing in the falling snow beneath the pavilion fairy lights! Semyon and Gena bicker over who gets the cardboard airplane controls while Nino laughs so brightly even the duty officer smiles!"
+          )
+        }
+      ],
+      effects: { rubles: -6, affection: { valeria: 6, darya: 6, nino: 8, bubnov: 8, gena: 8 }, noRivalry: true },
+      next: (st) => { st.week = 15; return "week_weekday_hub"; }
+    },
+
+    branch_winter_crypt: {
+      bg: "catacombs",
+      music: "mystery",
+      lines: () => [
+        {
+          cg: "cg_catacombs_ghost",
+          stage: { center: { char: "cat", mood: L("Сяючі очі провідника", "Lantern-Eyed Guide"), emote: "🐾" } },
+          text: L(
+            "Кіт Шредінгер упевнено веде нас повз срібне марево старого літописця до потаємної ніші 1775 року! Там ми знаходимо козацьку мідну скриньку з літописом засланих київських майстрів і рідкісний архівний манускрипт — безцінний для нашої гідності й пам'яті.",
+            "Comrade Schrödinger trots fearlessly past the gentle silver apparition of the 1775 chronicler straight to a hidden stone alcove! Inside rests a copper Cossack box holding the chronicle of exiled Kyiv artisans—a priceless testament to quiet dignity."
+          )
+        }
+      ],
+      effects: { samizdat: 6, bimba: 6, affection: { valeria: 8, sofiya: 8, marta: 6 }, noRivalry: true, flags: { deepCryptSecret: true } },
+      next: (st) => { st.week = 15; return "week_weekday_hub"; }
+    },
+
+    branch_summer_split: {
+      chapter: () => L("ЛІТНЯ РОЗВИЛКА (ТИЖДЕНЬ 23) • РІЧКА ЧИ ОБСЕРВАТОРІЯ", "SUMMER EXCLUSIVE BRANCH (WEEK 23) • RIVER FEST OR OBSERVATORY"),
+      bg: "monastery_summer",
+      music: "summer",
+      clearStage: true,
+      lines: () => [
+        {
+          protagMood: L("Сонячне літо", "Midsummer Breeze"),
+          text: L(
+            "Золотий червень розквітчає монастирський сад польовими квітами. Перед Івана Купала на команду чекає остання ексклюзивна розвилка сезону!",
+            "Golden June covers the monastery orchard in meadow wildflowers. Ahead of Ivana Kupala, one final mutually exclusive summer branch awaits our team!"
+          )
+        }
+      ],
+      choicePrompt: () => L("ЛІТНЯ РОЗВИЛКА — Оберіть свій унікальний літній спогад!", "SUMMER SPLIT — Choose Your Exclusive Summer Memory!"),
+      choices: () => [
+        {
+          cardImg: "assets/bg/river.jpg",
+          cardSub: L("Співи, хачапурі, човни й 312-й батальйон", "Boats, Songs, Khachapuri & Solidarity"),
+          label: L("Гілка А: Великий пікнік солідарності на річці Чусовій", "Path A: Open Chusovaya River Solidarity Picnic"),
+          tag: L("Ексклюзивна гілка", "Exclusive Branch"),
+          onSelect: (s) => { s.flags.branchSummerDone = true; s.flags.branchSummer = "river_fest"; },
+          next: "branch_summer_river"
+        },
+        {
+          cardImg: "assets/bg/ural_forest_camp.jpg",
+          cardSub: L("Телескоп на скелі, зорі й тиха розмова", "Mountain Ridge Telescope & Quiet Stars"),
+          label: L("Гілка Б: Нічна гірська обсерваторія під зорями Уралу", "Path B: Quiet Mountain Ridge Stargazing Refuge"),
+          tag: L("Ексклюзивна гілка", "Exclusive Branch"),
+          onSelect: (s) => { s.flags.branchSummerDone = true; s.flags.branchSummer = "observatory"; },
+          next: "branch_summer_observatory"
+        }
+      ]
+    },
+
+    branch_summer_river: {
+      bg: "river",
+      music: "cossack",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "darya", mood: L("Сміх на воді", "Sunlit Laughter"), emote: "☀️" },
+            right: { char: "rajesh", mood: L("Гітара й чай", "Summer Joy"), emote: "🎸" }
+          },
+          text: L(
+            "На сонячному березі Чусової Клава, Ніно, Семен, Дар'я, Раджеш і хлопці з 312-го батальйону влаштовують справжнє свято дружби: човнові перегони, гарячі пиріжки, українські та грузинські пісні, від яких співає вся долина!",
+            "Along the sparkling Chusovaya bank, Klava, Nino, Semyon, Darya, Rajesh, and the 312th Battalion throw a joyful river picnic—rowboat races, warm pies, and Ukrainian and Georgian harmonies echoing across the valley!"
+          )
+        }
+      ],
+      effects: { battalion: 12, rubles: 10, affection: { darya: 8, klava: 8, nino: 8, bubnov: 8 }, noRivalry: true },
+      next: (st) => { st.week = 24; return "week_weekday_hub"; }
+    },
+
+    branch_summer_observatory: {
+      bg: "ural_forest_camp",
+      music: "lullaby",
+      lines: () => [
+        {
+          stage: {
+            left: { char: "marta", mood: L("Окуляри до зір", "Starlight Wonder"), emote: "🔭" },
+            right: { char: "gena", mood: L("Тихе захоплення", "Quiet Awe"), emote: "✨" }
+          },
+          text: L(
+            "Високо на гірському хребті, де повітря пахне живицею, професор Бергер, Валерія, Софія, Марта й Гена встановлюють старий латунний телескоп. Дивлячись на сузір'я Лебедя, ми даємо тиху клятву: нашу науку ніколи не використають для зла.",
+            "High on the pine-scented Ural ridge, Prof. Berger, Valeria, Sofiya, Marta, and Gena set up an antique brass telescope. Gazing up at Cygnus, we swear a quiet vow: our science will serve life and peace, never fear."
+          )
+        }
+      ],
+      effects: { bimba: 12, compass: 2, suspicion: -6, affection: { valeria: 8, sofiya: 8, marta: 8, gena: 10 }, noRivalry: true },
+      next: (st) => { st.week = 24; return "week_weekday_hub"; }
+    }
+  });
+})();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 6. SPRING URAL MOUNTAIN CAMPING & "TRAIL OF COURAGE" EPISODE (WEEK 21)
+    // =========================================================================
+    spring_ural_camping: {
+      chapter: () => L("ВЕСНЯНИЙ ПОХІД В УРАЛЬСЬКІ ГОРИ • СТЕЖКА ХОРОБРОСТІ", "SPRING URAL MOUNTAIN CAMPING • TRAIL OF COURAGE"),
+      bg: "monastery_spring",
+      music: "summer",
+      clearStage: true,
+      lines: () => [
+        {
+          protagMood: L("Весняна експедиція!", "Spring Expedition!"),
+          text: L(
+            "У травні 1944-го яблуні й черемха біля стін Свято-Миколаївського монастиря вибухають білим цвітом! Генерал Зубов із несподіваним добродушшям дає команді дводенну перепустку на «польові магнітні виміри» — себто справжній **весняний похід із наметами в Уральські гори**!",
+            "In May 1944, apple and bird-cherry blossoms burst snow-white around St. Nicholas Monastery! With rare gruff kindness, General Zubov signs a two-day pass for 'field geomagnetic surveys'—which means a real **spring camping trip into the Ural Mountains**!"
+          )
+        },
+        {
+          bg: "ural_forest_camp",
+          stage: {
+            left: { char: "gena", mood: L("Рюкзак і компас", "Eager Explorer"), emote: "🏕️" },
+            center: { char: "nino", mood: L("Шашлик і вино!", "Picnic Queen"), emote: "🔥" },
+            right: { char: "bubnov", mood: L("Гітара й казанок", "Campfire Bard"), emote: "🎸" }
+          },
+          speaker: "bubnov",
+          text: L(
+            "На сосновій галявині між моховими скелями вже стоять брезентові намети, у чорному казанку закипає чай із хвої та м'яти, а кіт Шредінгер велично вилазить просто з Гениного рюкзака! Коли сутінки огортають вікові сосни, Ніно й Клава оголошують традиційне випробування: **«Стежку хоробрості»** до Старого Каменя в лісі!",
+            "In a pine clearing among mossy boulders, canvas tents are pitched, spruce-and-mint tea boils over crackling embers, and Comrade Schrödinger pops regally out of Gena's knapsack! As twilight settles over the towering pines, Nino and Klava declare the classic spring tradition: the **'Trail of Courage'** to the Old Moss Stone deep in the woods!"
+          )
+        },
+        {
+          cg: "cg_forest_courage_test",
+          music: "mystery",
+          speaker: "gena",
+          text: L(
+            "«Правило просте!» — сяє Гена, підіймаючи латунний ліхтар над світлячками. «Ідемо парами без карти до Каменя Луни й назад — а хто з наших сміливців ховатиметься за соснами, щоб полоскотати нерви, дізнаємося дорогою! Петре, кого береш у пару на Стежку хоробрості?»",
+            "\"Simple rules!\" Gena grins, lifting a glowing brass lantern amid floating fireflies. \"We walk in pairs without a map to Echo Stone and back—and whoever hides behind the pines to spook us gets zero marshmallows! Petro, who's your partner on the Trail of Courage?\""
+          )
+        }
+      ],
+      choicePrompt: () => L("СТЕЖКА ХОРОБРОСТІ — Оберіть напарника для нічного лісу!", "TRAIL OF COURAGE — Choose Your Forest Partner!"),
+      choices: () => {
+        const uk = window.LANG === "uk";
+        const partners = [
+          { id: "valeria", ukName: "Майор Валерія", enName: "Major Valeria", subUk: "Спокій серед темних сосен", subEn: "Steady nerve in the dark" },
+          { id: "sofiya", ukName: "Д-р Софія", enName: "Dr. Sofiya", subUk: "Тримається за твій рукав", subEn: "Clutching your coat sleeve" },
+          { id: "darya", ukName: "Сержант Дар'я", enName: "Sgt. Darya", subUk: "Лякає навіть лісовиків", subEn: "Fears neither bear nor ghost" },
+          { id: "marta", ukName: "Марта «Фрау Бліц»", enName: "Marta Lindemann", subUk: "Вимірює привидів вольтметром", subEn: "Measuring ghosts by lantern" },
+          { id: "klava", ukName: "Клава Зайцева", enName: "Klava Zaitseva", subUk: "Сміється з усіх страшилок", subEn: "Laughing at every shadow" },
+          { id: "nino", ukName: "Ніно Кіпіані", enName: "Nino Kipiani", subUk: "Ховається за твоєю спиною", subEn: "Peeking over your shoulder" },
+          { id: "gena", ukName: "Аспірант Гена", enName: "Aspirant Gena", subUk: "Несе ліхтар і клянеться, що не боїться", subEn: "Lantern-bearer swearing he's fearless" },
+          { id: "bubnov", ukName: "Семен «Балаганов»", enName: "Semyon 'Balaganov'", subUk: "З ліхтариком і кружкою для сміливості", subEn: "Flashlight, mug & nervous jokes" }
+        ];
+        return partners.map((p) => ({
+          cardImg: window.CHARACTERS[p.id].img,
+          cardPortrait: true,
+          cardSub: uk ? p.subUk : p.subEn,
+          label: uk ? p.ukName : p.enName,
+          onSelect: (s) => { s.flags.couragePartner = p.id; s.flags.springCampingDone = true; },
+          next: "spring_camping_trail"
+        }));
+      }
+    },
+
+    spring_camping_trail: {
+      bg: "ural_forest_camp",
+      music: "tension",
+      lines: (st) => {
+        const pid = st.flags.couragePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Світло ліхтаря", "Lantern Glow"), emote: "🌲" } },
+            text: L(
+              `Глибоко під віковими уральськими соснами вітер раптом задуває наш ліхтар! У кущах щось голосно тріщить, блимають два зелені вогники, й лунає моторошне завивання! ${p.shortName} завмирає поруч зі мною в напівтемряві.`,
+              `Deep beneath ancient Ural pines, a mountain gust suddenly snuffs out our brass lantern! Twigs snap loudly in the ferns, two glowing eyes flash, and an eerie ghostly wail echoes! ${p.shortName} freezes beside me in the silver twilight.`
+            )
+          }
+        ];
+      },
+      choices: (st) => {
+        const pid = st.flags.couragePartner || "valeria";
+        return [
+          {
+            label: L("Спокійно взяти їх за руку, заступити собою й знову запалити сірник: «Я поруч — гляньмо разом, хто там!»", "Take their hand calmly, step beside them, and strike a match: \"I've got you—let's see who's there together!\""),
+            tag: L("Справжня хоробрість", "True Courage"),
+            effects: { affection: { [pid]: 18 }, compass: 1, noRivalry: true },
+            next: "spring_camping_reveal_brave"
+          },
+          {
+            label: L("Вдатися до жарту й крикнути в темряву: «Виходь на чай, лісовику, у нас є хачапурі!»", "Laugh into the dark and shout: \"Come out for tea, forest spirit—we brought khachapuri!\""),
+            tag: L("Весела кмітливість", "Witty Defusal"),
+            effects: { affection: { [pid]: 14 }, bimba: 4, noRivalry: true },
+            next: "spring_camping_reveal_brave"
+          },
+          {
+            label: L("З переляку висміяти їхнє здригання й рвонути назад до табору першим!", "Tease them for flinching and sprint back toward the campfire ahead of them!"),
+            tag: L("Егоїстична втеча", "Selfish Panic"),
+            effects: { affection: { [pid]: -12 }, resentment: { [pid]: 2 }, noRivalry: true },
+            next: "spring_camping_reveal_coward"
+          }
+        ];
+      }
+    },
+
+    spring_camping_reveal_brave: {
+      bg: "ural_forest_camp",
+      music: "tender",
+      lines: (st) => {
+        const pid = st.flags.couragePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: {
+              left: { char: pid, mood: L("Щасливий сміх і рум'янець", "Relieved Blush"), emote: "💗" },
+              right: { char: "cat", mood: L("Переможне «Мяу!»", "Triumphant Meow!"), emote: "🐾" }
+            },
+            text: L(
+              `Спалах сірника освітлює «лісового привида»: на моховому камені сидить пухнастий кіт Шредінгер у вишитому шарфику, а з-за сосни, давлячись від сміху, вилазять Раджеш і Дар'я з білим простирадлом! ${p.shortName} сміється крізь рум'янець і міцно стискає мою руку: «Ти не здригнувся ані на мить, Петре... Біля багаття посидиш сьогодні поруч зі мною?»`,
+              `The match flame reveals our 'forest phantom': fluffy Comrade Schrödinger perched royally on Echo Stone while Rajesh and Darya tumble out from behind a pine tree choking with laughter under a white bedsheet! ${p.shortName} laughs through a bright blush and squeezes my fingers tight: \"You didn't flinch once, Petro... Will you sit right beside me by the campfire tonight?\"`
+            )
+          }
+        ];
+      },
+      next: (st) => { st.week = 22; return "week_weekday_hub"; }
+    },
+
+    spring_camping_reveal_coward: {
+      bg: "ural_forest_camp",
+      music: "drama",
+      lines: (st) => {
+        const pid = st.flags.couragePartner || "valeria";
+        const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
+        return [
+          {
+            stage: { center: { char: pid, mood: L("Холодне розчарування", "Stung Disappointment"), emote: "❄️" } },
+            text: L(
+              `Коли за хвилину з лісу виходять усміхнені Раджеш із котом Шредінгером, а слідом — ображена ${p.shortName}, біля багаття западає незручна тиша. «Значить, у темряві ти кидаєш своїх, Петре?» — кидає ${p.shortName} і сідає на інший бік вогнища. Довго доведеться повертати цю довіру...`,
+              `A minute later Rajesh strolls out holding Comrade Schrödinger, followed by a quietly hurt ${p.shortName}. Awkward silence falls over the campfire. \"So when the dark closes in, you leave your partner behind, Petro?\" ${p.shortName} asks softly and sits on the far side of the fire. That trust won't heal easily...`
+            )
+          }
+        ];
+      },
+      next: (st) => { st.week = 22; return "week_weekday_hub"; }
+    }
+  });
+})();

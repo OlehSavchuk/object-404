@@ -29,9 +29,16 @@
       : `${monthsEn[mIdx]} • WEEK ${wInMonth}/4 (WK ${week}/28)`;
   }
 
+  function seasonalMonasteryBg(week) {
+    if (week <= 8) return "monastery_autumn";
+    if (week <= 18) return "monastery_winter";
+    if (week <= 22) return "monastery_spring";
+    return "monastery_summer";
+  }
+
   Object.assign(window.STORY_SCENES, {
     week_weekday_hub: {
-      bg: "lab",
+      bg: "monastery_autumn",
       music: "lab",
       clearStage: true,
       onEnter: (st) => {
@@ -39,18 +46,26 @@
       },
       lines: (st) => [
         {
-          bg: st.week >= 21 ? "river" : "lab",
+          bg: seasonalMonasteryBg(st.week),
           music: st.week >= 21 ? "summer" : "lab",
           protagMood: isUk()
-            ? st.week >= 21 ? "Літній бриз і вуса" : "Ранковий чай і вуса"
-            : st.week >= 21 ? "Summer Breeze & Mustache" : "Morning Mustache & Tea",
+            ? st.week >= 23 ? "Літнє сонце і вуса" : st.week >= 19 ? "Весняний цвіт" : "Ранковий чай і вуса"
+            : st.week >= 23 ? "Summer Sun & Mustache" : st.week >= 19 ? "Spring Blossoms" : "Morning Mustache & Tea",
           text: isUk()
-            ? st.week >= 21
-              ? `${weekLabel(st.week)}. Тепле уральське сонце виблискує на плесі річки Чусової, а «Бімба-1» гуде на ${st.bimba}%. До кого завітати на буденні зміни й вечірні розмови цього тижня?`
-              : `${weekLabel(st.week)}. Під склепінням монастирської зали «Бімба-1» гуде на ${st.bimba}% готовності, а за сторожовими вежами кружляє сніг. Із ким провести буденні зміни та вечірні розмови?`
-            : st.week >= 21
-              ? `${weekLabel(st.week)}. Warm Ural sunshine glitters across the Chusovaya River cooling station while Bimba-1 hums at ${st.bimba}%. Who should I spend my weekday shifts and summer evenings talking to?`
-              : `${weekLabel(st.week)}. Inside the vaulted monastery hall, Bimba-1 hums at ${st.bimba}% readiness while snow swirls past the watchtowers. Who should I spend my weekday laboratory and evening hours talking to?`
+            ? st.week >= 23
+              ? `${weekLabel(st.week)}. Літнє сонце золотить куполи Свято-Миколаївського монастиря й березовий гай, а «Бімба-1» гуде на ${st.bimba}%. До кого завітати на буденні зміни й вечірні розмови цього тижня?`
+              : st.week >= 19
+                ? `${weekLabel(st.week)}. Навколо кам'яних стін монастиря зацвіли білі яблуні й черемха, а «Бімба-1» гуде на ${st.bimba}%. Із ким провести весняні зміни та вечірні розмови?`
+                : st.week >= 9
+                  ? `${weekLabel(st.week)}. Глибокий зимовий сніг укрив бані монастиря, теплі вогники світяться у вікнах, а «Бімба-1» гуде на ${st.bimba}%. Із ким провести буденні зміни та вечірні розмови?`
+                  : `${weekLabel(st.week)}. Золотий осінній листопад кружляє над подвір'ям монастиря, а під склепінням «Бімба-1» гуде на ${st.bimba}% готовності. Із ким провести буденні зміни та вечірні розмови?`
+            : st.week >= 23
+              ? `${weekLabel(st.week)}. Golden June sunshine warms St. Nicholas Monastery's birch groves and meadow wildflowers while Bimba-1 hums at ${st.bimba}%. Who should I spend my weekday shifts and summer evenings talking to?`
+              : st.week >= 19
+                ? `${weekLabel(st.week)}. Snow has melted into bright puddles and white apple blossoms frame the monastery arches while Bimba-1 hums at ${st.bimba}%. Who should I spend my spring shifts talking to?`
+                : st.week >= 9
+                  ? `${weekLabel(st.week)}. Deep winter snow blankets the monastery domes as warm lantern light spills onto the courtyard and Bimba-1 hums at ${st.bimba}%. Who should I spend my weekday hours with?`
+                  : `${weekLabel(st.week)}. Golden autumn birch leaves whirl across St. Nicholas Monastery courtyard while Bimba-1 hums at ${st.bimba}% readiness. Who should I spend my weekday shifts talking to?`
         }
       ],
       choicePrompt: () =>
@@ -61,74 +76,18 @@
         const ch = st.charChapter;
         const uk = isUk();
         const items = [
-          {
-            id: "valeria",
-            icon: "📋",
-            labelEn: "Major Valeria Voronova — NKVD Overseer's Office (Tsundere Security Chief)",
-            labelUk: "Майор Валерія Воронова — Кабінет кураторки НКВС (Владна цундере)",
-            prefix: "valeria_ch_"
-          },
-          {
-            id: "sofiya",
-            icon: "🌸",
-            labelEn: "Dr. Sofiya Vyshnevska — Isotope Lab & Greenhouse (Nadeshiko Chemist)",
-            labelUk: "Д-р Софія Вишневська — Лабораторія та оранжерея (Ніжна хімікиня)",
-            prefix: "sofiya_ch_"
-          },
-          {
-            id: "darya",
-            icon: "💪",
-            labelEn: "Sgt. Darya 'Dasha' Gromova — Courtyard & Guard Gym (Muscular Bodyguard)",
-            labelUk: "Сержант Дар'я «Даша» Громова — Подвір'я та спортзал (Охоронниця)",
-            prefix: "darya_ch_"
-          },
-          {
-            id: "marta",
-            icon: "⚡",
-            labelEn: "Marta 'Frau Blitz' Lindemann — High-Voltage Choir Loft (Chuunibyou Prodigy)",
-            labelUk: "Марта «Фрау Бліц» Ліндеманн — Високовольтні хори (Вундеркіндка)",
-            prefix: "marta_ch_"
-          },
-          {
-            id: "klava",
-            icon: "🔧",
-            maxCh: 6,
-            labelEn: "Klavdiya 'Klava' Zaitseva — Boiler Room Speakeasy (Odessa Smuggler • ⚔️ Rival: Valeria)",
-            labelUk: "Клавдія «Клава» Зайцева — Підпільна котельня (Контрабандистка • ⚔️ Суперниця: Валерія)",
-            prefix: "klava_ch_"
-          },
-          {
-            id: "nino",
-            icon: "🍷",
-            maxCh: 3,
-            labelEn: "Nino Kipiani — Isotope Drying Ovens & Wine Cellar (Petite Khachapuri Gourmet • ⚔️ Rival: Darya)",
-            labelUk: "Ніно Кіпіані — Сушильна шафа й винний льох (Грузинська гурманка-тамада • ⚔️ Суперниця: Дар'я)",
-            prefix: "nino_ch_"
-          },
-          {
-            id: "lev",
-            icon: "📐",
-            maxCh: 3,
-            labelEn: "Prof. Lev Berger, Dr. Rajesh & Aspirant Gena — Theoretical Seminar (Wise PI, Chai Sunshine & Dunning-Kruger!)",
-            labelUk: "Проф. Лев Бергер, Д-р Раджеш і аспірант Гена — Теоретичний семінар (Мудрий шеф, масала-чай і самовпевнений Гена!)",
-            prefix: "lev_seminar_"
-          },
-          {
-            id: "bubnov",
-            icon: "🕵️",
-            maxCh: 3,
-            labelEn: "Semyon 'Baldy' Bubnov & Mole Hunt — Supply Vault (Sweaty Pickle Clerk & Unmasking Agent 'Sova'!)",
-            labelUk: "Семен «Лисий» Бубнов і пошук «Крота» — Комора обліку (Огірки у вольтметрі та слідство проти «Сови»!)",
-            prefix: "mole_hunt_"
-          },
-          {
-            id: "ostap",
-            icon: "📕",
-            maxCh: 6,
-            labelEn: "Prof. Ostap & Starshina Chumak — Barracks Stove (Ukrainian Dissidents & 312th Troops)",
-            labelUk: "Проф. Остап і старшина Чумак — Барачна пічка (Дисиденти й 312-й батальйон)",
-            prefix: "ostap_ch_"
-          }
+          { id: "valeria", maxCh: 6, labelEn: "Major Valeria", labelUk: "Майор Валерія", subEn: "Security Office", subUk: "Кабінет кураторки", prefix: "valeria_ch_" },
+          { id: "sofiya", maxCh: 6, labelEn: "Dr. Sofiya", labelUk: "Д-р Софія", subEn: "Isotope Lab & Greenhouse", subUk: "Лабораторія й оранжерея", prefix: "sofiya_ch_" },
+          { id: "darya", maxCh: 6, labelEn: "Sgt. Darya", labelUk: "Сержант Дар'я", subEn: "Courtyard & Guard Gym", subUk: "Подвір'я та спортзал", prefix: "darya_ch_" },
+          { id: "marta", maxCh: 6, labelEn: "Marta 'Frau Blitz'", labelUk: "Марта «Фрау Бліц»", subEn: "High-Voltage Choir Loft", subUk: "Високовольтні хори", prefix: "marta_ch_" },
+          { id: "klava", maxCh: 6, labelEn: "Klava Zaitseva", labelUk: "Клава Зайцева", subEn: "Boiler Speakeasy", subUk: "Підпільна котельня", prefix: "klava_ch_" },
+          { id: "nino", maxCh: 5, labelEn: "Nino Kipiani", labelUk: "Ніно Кіпіані", subEn: "Khachapuri Ovens & Cellar", subUk: "Хачапурі й винний льох", prefix: "nino_ch_" },
+          { id: "gena", maxCh: 4, labelEn: "Aspirant Gena", labelUk: "Аспірант Гена", subEn: "Blackboard & Attic Study", subUk: "Дошка та мансарда", prefix: "gena_ch_" },
+          { id: "bubnov", maxCh: 4, labelEn: "Semyon 'Balaganov'", labelUk: "Семен «Балаганов»", subEn: "Supply Vault & 'Sova' Clues", subUk: "Комора, огірки й «Сова»", prefix: "bubnov_ch_" },
+          { id: "lev", maxCh: 4, labelEn: "Prof. Lev Berger", labelUk: "Проф. Лев Бергер", subEn: "Theoretical Seminar", subUk: "Теоретичний семінар", prefix: "lev_seminar_" },
+          { id: "rajesh", maxCh: 2, labelEn: "Dr. Rajesh 'Raj'", labelUk: "Д-р Раджеш «Радж»", subEn: "Calcutta Masala Chai", subUk: "Калькуттський масала-чай", prefix: "rajesh_ch_" },
+          { id: "ostap", maxCh: 6, labelEn: "Prof. Ostap & Chumak", labelUk: "Проф. Остап і Чумак", subEn: "Barracks Stove & 312th", subUk: "Барак і 312-й батальйон", prefix: "ostap_ch_" },
+          { id: "cat", maxCh: 1, labelEn: "Comrade Schrödinger", labelUk: "Кіт Шредінгер", subEn: "Warm Vacuum Tubes", subUk: "Теплі лампи в залі", prefix: "cat_shift_" }
         ];
 
         const list = items.map((item) => {
@@ -137,13 +96,17 @@
           const hasStory = cur <= maxC;
           const res = (st.resentment && st.resentment[item.id]) || 0;
           const estranged = window.CHARACTERS[item.id] && window.CHARACTERS[item.id].romanceable && (res >= 3 || (st.affection[item.id] || 0) <= 10);
+          const cObj = window.CHARACTERS[item.id];
           return {
-            label: `${estranged ? "🥶 " : ""}${item.icon} ${uk ? item.labelUk : item.labelEn}`,
+            cardImg: cObj ? cObj.img : "assets/bg/lab.jpg",
+            cardPortrait: true,
+            cardSub: uk ? item.subUk : item.subEn,
+            label: `${estranged ? "🥶 " : ""}${uk ? item.labelUk : item.labelEn}`,
             tag: estranged
-              ? uk ? "Ображена! (Помиритися)" : "Estranged! (Make Amends)"
+              ? uk ? "Помиритися" : "Make Amends"
               : hasStory
-                ? uk ? `Розділ ${cur}/${maxC} ✨` : `Chapter ${cur}/${maxC} ✨`
-                : uk ? `Чай та зміна (+💗/+☢️)` : `Tea & Lab Shift (+💗/+☢️)`,
+                ? uk ? `Р.${cur}/${maxC} ✨` : `Ch.${cur}/${maxC} ✨`
+                : uk ? "Вечірній чай" : "Evening Tea",
             onSelect: (s) => {
               if (estranged) {
                 s.flags.reconcileTarget = item.id;
@@ -163,6 +126,8 @@
         );
         if (availCozy) {
           list.unshift({
+            cardImg: "assets/cg/cover_art.jpg",
+            cardSub: uk ? "Спільна сцена команди" : "Team Cozy Event",
             label: uk ? availCozy.titleUk : availCozy.titleEn,
             tag: (uk ? availCozy.tagUk : availCozy.tagEn) + " ✨",
             onSelect: (s) => {
@@ -177,10 +142,11 @@
           const res = (st.resentment && st.resentment[ml.id]) || 0;
           if (aff >= 90 && res < 3 && !(st.flags && st.flags["maxLove_" + ml.id])) {
             list.unshift({
-              label: uk
-                ? `💞 100💗 Таємний вечір серця: ${ml.uk} (Відкрити ексклюзивний CG!)`
-                : `💞 100💗 Secret Heart-Bond Night: ${ml.en} (Unlock Max-Love CG!)`,
-              tag: uk ? "100💗 Ексклюзивний CG ✨" : "100💗 Exclusive CG ✨",
+              cardImg: (window.CHARACTERS[ml.id] && window.CHARACTERS[ml.id].img) || "assets/cg/cover_art.jpg",
+              cardPortrait: true,
+              cardSub: uk ? "Таємний вечір серця ✨" : "Secret Heart-Bond ✨",
+              label: uk ? `💞 Таємний вечір: ${ml.uk}` : `💞 Secret Night: ${ml.en}`,
+              tag: uk ? "Особливий CG ✨" : "Special CG ✨",
               next: ml.scene
             });
           }
@@ -315,58 +281,32 @@
         const uk = isUk();
         const isEst = (id) => ((st.resentment && st.resentment[id]) || 0) >= 3 || (st.affection[id] || 0) <= 10;
         const heroines = [
-          {
-            id: "valeria",
-            icon: "📋",
-            ukText: `Майор Валерія Воронова (💗 ${st.affection.valeria} • ⚔️ Клава)`,
-            enText: `Major Valeria Voronova (💗 ${st.affection.valeria} • ⚔️ Rival: Klava)`
-          },
-          {
-            id: "sofiya",
-            icon: "🌸",
-            ukText: `Д-р Софія Вишневська (💗 ${st.affection.sofiya} • ⚔️ Марта)`,
-            enText: `Dr. Sofiya Vyshnevska (💗 ${st.affection.sofiya} • ⚔️ Rival: Marta)`
-          },
-          {
-            id: "darya",
-            icon: "💪",
-            ukText: `Сержант Дар'я Громова (💗 ${st.affection.darya} • ⚔️ Ніно)`,
-            enText: `Sgt. Darya Gromova (💗 ${st.affection.darya} • ⚔️ Rival: Nino)`
-          },
-          {
-            id: "marta",
-            icon: "⚡",
-            ukText: `Марта «Фрау Бліц» Ліндеманн (💗 ${st.affection.marta} • ⚔️ Софія)`,
-            enText: `Marta 'Frau Blitz' Lindemann (💗 ${st.affection.marta} • ⚔️ Rival: Sofiya)`
-          },
-          {
-            id: "klava",
-            icon: "🔧",
-            ukText: `Клавдія «Клава» Зайцева (💗 ${st.affection.klava} • ⚔️ Валерія)`,
-            enText: `Klavdiya 'Klava' Zaitseva (💗 ${st.affection.klava} • ⚔️ Rival: Valeria)`
-          },
-          {
-            id: "nino",
-            icon: "🍷",
-            ukText: `Ніно Кіпіані (💗 ${st.affection.nino || 16} • ⚔️ Дар'я) — Хачапурі, Сапераві й кахетинські тости`,
-            enText: `Nino Kipiani (💗 ${st.affection.nino || 16} • ⚔️ Rival: Darya) — Petite Georgian Gourmet`
-          }
+          { id: "valeria", ukText: "Майор Валерія", enText: "Major Valeria", subUk: "Кураторка об'єкта", subEn: "Facility Overseer" },
+          { id: "sofiya", ukText: "Д-р Софія", enText: "Dr. Sofiya", subUk: "Радіохімікиня з Харкова", subEn: "Kharkiv Radiochemist" },
+          { id: "darya", ukText: "Сержант Дар'я", enText: "Sgt. Darya", subUk: "Бойова охоронниця", subEn: "Powerhouse Guard" },
+          { id: "marta", ukText: "Марта «Фрау Бліц»", enText: "Marta Lindemann", subUk: "Празький вундеркінд", subEn: "Prague Prodigy" },
+          { id: "klava", ukText: "Клава Зайцева", enText: "Klava Zaitseva", subUk: "Одеська душа підпілля", subEn: "Odessa Smuggler" },
+          { id: "nino", ukText: "Ніно Кіпіані", enText: "Nino Kipiani", subUk: "Кахетинська гурманка", subEn: "Kakhetian Gourmet" },
+          { id: "gena", ukText: "Аспірант Гена", enText: "Aspirant Gena", subUk: "Запальний фізик", subEn: "Fiery Grad Student" },
+          { id: "bubnov", ukText: "Семен «Балаганов»", enText: "Semyon 'Balaganov'", subUk: "Добрий лисий рахівник", subEn: "Warm-Hearted Clerk" }
         ];
         const out = heroines
           .filter((h) => !isEst(h.id))
           .map((h) => ({
-            label: `${h.icon} ${uk ? h.ukText : h.enText}`,
-            tag: st.week < 16 ? ((st.affection[h.id] || 0) >= 45 ? (uk ? "Вірна 💗" : "Loyal 💗") : "45💗 до січня") : "💗",
+            cardImg: window.CHARACTERS[h.id].img,
+            cardPortrait: true,
+            cardSub: uk ? h.subUk : h.subEn,
+            label: uk ? h.ukText : h.enText,
             onSelect: (s) => {
               s.selectedDatePartner = h.id;
             },
             next: "week_date_venue_hub"
           }));
         out.push({
-          label: uk
-            ? "📐 Залишитися в монастирі на вечірній семінар із проф. Бергером і Раджем (Без ревнощів героїнь!)"
-            : "📐 Skip Dates for Chess & Chai with Prof. Berger & Dr. Rajesh (Zero Rivalry Jealousy!)",
-          tag: uk ? "+6% Бімба | -5% Підозра" : "+6% Bimba | -5% NKVD",
+          cardImg: "assets/chars/rajesh.jpg",
+          cardPortrait: true,
+          cardSub: uk ? "Проф. Бергер, Радж і кіт" : "Prof. Berger, Raj & Cat",
+          label: uk ? "Залишитися в монастирі на чай" : "Quiet Monastery Chai & Chess",
           effects: { bimba: 6, suspicion: -5, rubles: 6 },
           next: "week_end_step"
         });
@@ -404,66 +344,127 @@
         if (st.week >= 21) {
           venues.push({
             key: "river",
+            bgImg: "assets/bg/river.jpg",
             cost: 0,
             icon: "🏞️",
-            nameEn: "Sunny Chusovaya Mountain River — Swimming Pier, Rowboat & Wildflowers (Summer Special!)",
-            nameUk: "Сонячна річка Чусова — Купання з пірса, човен та польові квіти (Літній хіт!)"
+            nameEn: "Chusovaya River Pier",
+            nameUk: "Річка Чусова (Човен)",
+            subEn: "Rowboat, swimming & wildflowers",
+            subUk: "Купання, човен і польові квіти"
           });
         }
         venues.push(
           {
+            key: "dancefloor",
+            bgImg: "assets/bg/dancefloor.jpg",
+            cost: 4,
+            icon: "🪩",
+            nameEn: "Park Dance Pavilion",
+            nameUk: "Танцплощадка в парку",
+            subEn: "Fairy lights, waltzes & accordion",
+            subUk: "Гірлянди, вальси та баян"
+          },
+          {
+            key: "photo_atelier",
+            bgImg: "assets/bg/photo_atelier.jpg",
+            cost: 6,
+            icon: "📸",
+            nameEn: "Vintage Photo Atelier",
+            nameUk: "Фотоательє Зарічного",
+            subEn: "Painted Black Sea palms & flash!",
+            subUk: "Пальми Чорного моря і спалах!"
+          },
+          {
+            key: "chess_park",
+            bgImg: "assets/bg/chess_park.jpg",
+            cost: 0,
+            icon: "♟️",
+            nameEn: "Chess & Domino Gazebo",
+            nameUk: "Шахи й доміно в альтанці",
+            subEn: "Bone dominoes, clock chess & tea",
+            subUk: "«Риба!» в доміно, шахи і чай"
+          },
+          {
+            key: "shooting_gallery",
+            bgImg: "assets/bg/shooting_gallery.jpg",
+            cost: 5,
+            icon: "🎯",
+            nameEn: "Shooting Gallery & Soda",
+            nameUk: "Тир та «Газировка»",
+            subEn: "Win porcelain cats & pear soda",
+            subUk: "Призи у тирі й грушева газировка"
+          },
+          {
             key: "banya",
+            bgImg: "assets/bg/banya.jpg",
             cost: 5,
             icon: "♨️",
-            nameEn: "Reserved Cedar Steam Banya & Samovar Lounge — Herbal Veniki & Warm Tea",
-            nameUk: "Приватна кедрова баня з самоваром — Духмяні віники та трав'яний чай"
+            nameEn: "Cedar Steam Banya",
+            nameUk: "Кедрова парова баня",
+            subEn: "Birch veniki & warm samovar",
+            subUk: "Березові віники й самовар"
           },
           {
             key: "cafe",
+            bgImg: "assets/bg/cafe.jpg",
             cost: 8,
             icon: "☕",
-            nameEn: "Café 'Morozhenoye' — Custard Éclairs, Plombir Sundaes & Lace Curtains",
-            nameUk: "Кафе «Морозиво» — Заварні еклери, пломбір у креманках та мереживні фіранки"
+            nameEn: "Café 'Morozhenoye'",
+            nameUk: "Кафе «Морозиво»",
+            subEn: "Plombir coupes & custard éclairs",
+            subUk: "Пломбір у креманках та еклери"
           },
           {
             key: "cinema",
+            bgImg: "assets/bg/cinema.jpg",
             cost: 6,
             icon: "🎬",
-            nameEn: "Dom Kultury Velvet Cinema — Plush Red Seats & Silver-Screen Matinee",
-            nameUk: "Оксамитовий кінозал Будинку культури — Сьомий ряд та кіносеанс"
+            nameEn: "Velvet Cinema Hall",
+            nameUk: "Оксамитовий кінозал",
+            subEn: "Row Seven matinee film",
+            subUk: "Сьомий ряд Будинку культури"
           },
           {
             key: "town",
+            bgImg: "assets/bg/tram.jpg",
             cost: 4,
             icon: "🚋",
-            nameEn: "Zarechny-404 Tramway, Antiquarian Bookshop & Market",
-            nameUk: "Червоний трамвай Зарічного-404, букіністична книгарня та ярмарок"
+            nameEn: "Red Streetcar & Market",
+            nameUk: "Червоний трамвай №4",
+            subEn: "Bookshop, buns & winter tram",
+            subUk: "Букініст, булочки й трамвай"
           },
           {
             key: "park",
+            bgImg: st.week >= 21 ? "assets/bg/river.jpg" : "assets/bg/skating.jpg",
             cost: 0,
             icon: st.week >= 21 ? "🌲" : "⛸️",
-            nameEn: st.week >= 21 ? "Pine Overlook & Twilit Meadow Walk (Free!)" : "Frozen Millpond Skating Rink & Pine Overlook (Free!)",
-            nameUk: st.week >= 21 ? "Соснова круча та вечірня галявина (Безкоштовно!)" : "Ковзанка на ставку та засніжені сосни (Безкоштовно!)"
+            nameEn: st.week >= 21 ? "Pine Overlook Walk" : "Millpond Skating Rink",
+            nameUk: st.week >= 21 ? "Соснова круча" : "Ковзанка на ставку",
+            subEn: "Lanterns & quiet twilight talk",
+            subUk: "Ліхтарі й затишна прогулянка"
           }
         );
 
         return venues.map((v) => {
           const dateId = `date_${pid}_${v.key}`;
+          const genericNew = ["dancefloor", "photo_atelier", "chess_park", "shooting_gallery"].includes(v.key)
+            ? `date_any_${v.key}`
+            : null;
           const seen = !!(st.completedDates && st.completedDates[dateId]);
           const canAfford = st.rubles >= v.cost;
           return {
             condition: () => canAfford,
+            cardImg: v.bgImg,
+            cardPortrait: false,
+            cardSub: uk ? v.subUk : v.subEn,
             label: `${v.icon} ${uk ? v.nameUk : v.nameEn}`,
-            tag: `${v.cost > 0 ? `-${v.cost}🎟️ | ` : uk ? "Вільно | " : "Free | "}${
-              seen ? (uk ? "Повтор (+8💗)" : "Revisit (+8💗)") : uk ? "НОВА ІСТОРІЯ! (+12💗) ✨" : "NEW Story! (+12💗) ✨"
-            }`,
+            tag: v.cost > 0 ? `-${v.cost}🎟️` : (uk ? "Вільно" : "Free"),
             onSelect: (s) => {
               s.rubles = Math.max(0, s.rubles - v.cost);
               if (!s.completedDates) s.completedDates = {};
               const gain = seen ? 8 : 12;
               if (!seen) s.completedDates[dateId] = true;
-              // Apply date affection AND zero-sum rivalry sting!
               s.affection[pid] = Math.min(100, (s.affection[pid] || 0) + gain);
               if (s.resentment && s.resentment[pid] > 0) s.resentment[pid]--;
               const riv = window.RIVAL_PAIRS && window.RIVAL_PAIRS[pid];
@@ -473,7 +474,9 @@
                 s.resentment[riv] = Math.min(5, (s.resentment[riv] || 0) + 1);
               }
             },
-            next: seen || !window.STORY_SCENES[dateId] ? `revisit_${v.key}` : dateId
+            next: seen
+              ? (genericNew || `revisit_${v.key}`)
+              : (window.STORY_SCENES[dateId] ? dateId : genericNew || `revisit_${v.key}`)
           };
         });
       }
@@ -616,7 +619,7 @@
         }
         return [
           {
-            bg: st.week >= 21 ? "river" : "lab",
+            bg: seasonalMonasteryBg(st.week),
             protagMood: uk ? "Нова сторінка" : "Turning Calendar Page",
             text: uk
               ? `Вечірній дзвін лунає над Свято-Миколаївським монастирем: Тиждень ${st.week} добігає кінця, поступаючись новому тижню формул, інтриг і поглядів.`
@@ -627,13 +630,17 @@
       next: (st) => {
         if (st.week === 3 && !st.flags.clash1Done) return "clash_valeria_klava";
         if (st.week === 4) return "milestone_oct_zubov";
+        if (st.week === 5 && !st.flags.branchAutumnDone) return "branch_autumn_split";
         if (st.week === 7 && !st.flags.clash2Done) return "clash_sofiya_marta";
         if (st.week === 8) return "milestone_nov_parade";
         if (st.week === 11 && !st.flags.clash3Done) return "clash_darya_nino";
         if (st.week === 12) return "milestone_dec_newyear";
+        if (st.week === 14 && !st.flags.branchWinterDone) return "branch_winter_split";
         if (st.week === 16) return "milestone_jan_krutov";
         if (st.week === 18 && !st.flags.noirCoverup1Done) return "noir_investigation_coverup";
         if (st.week === 20) return "festival_maslianytsia";
+        if (st.week === 21 && !st.flags.springCampingDone) return "spring_ural_camping";
+        if (st.week === 23 && !st.flags.branchSummerDone) return "branch_summer_split";
         if (st.week === 24 && !st.flags.noirMoleShowdownDone) return "noir_mole_showdown";
         if (st.week >= 28) return "festival_ivana_kupala";
         st.week++;
