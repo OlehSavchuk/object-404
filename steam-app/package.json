@@ -1,0 +1,55 @@
+{
+  "name": "object-404-winter-of-warm-hearts",
+  "productName": "OBJECT-404: Winter of Warm Hearts",
+  "version": "1.0.0",
+  "description": "Four-season bilingual (Ukrainian & English) historical visual novel about warmth, dignity, and liberty vs. control.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:demo": "STEAM_DEMO=1 electron .",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:mac": "electron-builder --mac",
+    "build:steam-dir": "electron-builder --dir"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "steamworks.js": "^0.3.1"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.olehsavchuk.object404.winter",
+    "productName": "OBJECT-404 Winter of Warm Hearts",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "steam_appid.txt",
+      {
+        "from": "../sharashka-noir",
+        "to": "app",
+        "filter": [
+          "**/*",
+          "!.netlify/**",
+          "!play.sh"
+        ]
+      }
+    ],
+    "win": {
+      "target": ["nsis", "portable", "dir"]
+    },
+    "linux": {
+      "target": ["AppImage", "tar.gz", "dir"],
+      "category": "Game"
+    },
+    "mac": {
+      "target": ["dmg", "dir"],
+      "category": "public.app-category.adventure-games"
+    }
+  }
+}

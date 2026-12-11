@@ -2044,3 +2044,53 @@ kbd {
   color: var(--text-muted);
   margin-top: 3px;
 }
+
+
+/* STEAM DECK / GAMEPAD FOCUS & CREDITS MODAL */
+.choice-btn.pad-focus {
+  border-color: #ffd166 !important;
+  background: rgba(255, 209, 102, 0.24) !important;
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.45) !important;
+  transform: translateX(4px);
+}
+
+.credits-section {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(216, 178, 110, 0.28);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+
+.credits-section h3 {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.credits-section p {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.credits-music-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.credits-track-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 0.78rem;
+}
+
+.credits-track-row span {
+  color: var(--text-muted);
+}

@@ -1,0 +1,25 @@
+OBJECT-404: WINTER OF WARM HEARTS — AUDIO LICENSES & ATTRIBUTIONS
+===================================================================
+All bundled audio recordings in `assets/music/` are open-domain or Creative Commons works sourced from Wikimedia Commons and loudness-normalized to -18 LUFS. Individual unmodified audio tracks remain under their respective original licenses listed below:
+
+1. shchedryk_1922.mp3 — Mykola Leontovych, "Shchedryk" (1922 Ukrainian National Chorus, dir. O. Koshetz) | Public Domain
+2. carol.mp3 — Mykola Leontovych, "Shchedryk / Carol of the Bells" (Instrumental) | Public Domain
+3. troika_1908.mp3 — Traditional "Vot Mchitsya Troyka" (Mikhail Vavitch, 1908) | Public Domain
+4. tango.mp3 — Camille Saint-Saëns, Piano Concerto No. 2 in G Minor, I. Andante sostenuto | CC BY 3.0
+5. crisis.mp3 — Camille Saint-Saëns, Piano Concerto No. 2 in G Minor, III. Presto | CC BY 3.0
+6. summer.mp3 — Mykola Lysenko, "Barcarolle" | CC BY-SA 3.0 (Wikimedia Commons)
+7. lab.mp3 — Mykola Lysenko, "Impromptu in A-flat Major" | CC BY-SA 3.0 (Wikimedia Commons)
+8. tender.mp3 — Mykola Lysenko, "On Sweet Dreams, Op. 12" | CC BY-SA 3.0 (Wikimedia Commons)
+9. lullaby.mp3 — Mykola Lysenko, "Lullaby, Op. 33" | CC BY-SA 3.0 (Wikimedia Commons)
+10. mystery.mp3 — Mykola Lysenko, "Sacred Choral Concerto: Kamo Poidu" | CC BY-SA 3.0 (Wikimedia Commons)
+11. hymn.mp3 — Mykola Lysenko, "Prayer for Ukraine" | CC BY-SA 3.0 (Wikimedia Commons)
+12. cossack_march.mp3 — Mykola Lysenko, "Zaporozhian March" | CC BY-SA 3.0 / Open Domain (Wikimedia Commons)
+13. dnipro_rages.mp3 — Mykola Lysenko / T. Shevchenko, "The Wide Dnipro Roars and Groans" | CC BY-SA 3.0 / Open Domain (Wikimedia Commons)
+14. noir_elegy.mp3 — Mykola Lysenko, "Elegy of Sadness" | CC BY-SA 3.0 / Open Domain (Wikimedia Commons)
+15. valse_noir.mp3 — Mykola Lysenko, "Waltz of Farewell" | CC BY-SA 3.0 / Open Domain (Wikimedia Commons)
+16. comedy.mp3 — Pyotr Tchaikovsky, "The Seasons, Op. 37a No. 11: November (In the Troika)" | CC BY-SA 2.0 (Wikimedia Commons)
+17. jazz.mp3 — Scott Joplin, "Bethena — A Concert Waltz" | CC BY-SA 4.0 (Wikimedia Commons)
+
+Note for Steam Commercial Distribution:
+- All CC BY and CC BY-SA licenses explicitly permit commercial distribution provided attribution and license links are preserved and unmodified audio files are not restricted from reuse under their original CC licenses.
+- If you prefer 100% Public Domain / CC0-only recordings without Share-Alike notices on individual audio files, swap tracks #6–#17 with Musopen CC0 / pre-1923 PD piano recordings in `assets/music/`.

@@ -256,7 +256,7 @@ Object.assign(window.STORY_SCENES, {
           left: { char: "ostap", mood: "Adjusting Taped Glasses", emote: "📕" },
           right: { char: "taras", mood: "Friendly Nod at Door", emote: "🎖️" }
         },
-        text: "By the sacristy archway, elder Kharkiv dissident scholar **Prof. Ostap Kovalenko** and veteran **Starshina Taras Chumak** of the 312th Guard Battalion exchange a quiet, knowing nod with me. Twenty winter weeks ahead: daily sharashka talks, Saturday kitchen and underground quests, Sunday cinema and café dates in Zarechny-404, and outsmarting the entire Soviet empire."
+        text: "By the sacristy archway, elder Kharkiv dissident scholar **Prof. Ostap Kovalenko** and veteran **Starshina Taras Chumak** of the 312th Guard Battalion exchange a quiet, knowing nod with me. Twenty-eight four-season weeks ahead: daily sharashka talks, Saturday kitchen and underground quests, Sunday cinema, banya, and river dates, and surviving the winter together with our dignity intact."
       },
       {
         speaker: "bolbochan",
@@ -825,8 +825,8 @@ Object.assign(window.STORY_SCENES, {
       if (!anyEstranged && st.bimba >= 65 && highCount >= 5) {
         opts.unshift({
           label: uk
-            ? "☢️🌟 ТАЄМНИЙ ГАРЕМНИЙ ФІНАЛ — Об'єднати всіх п'ятьох героїнь та 312-й батальйон у «Великий Синдикат Вічної Бімби»!"
-            : "☢️🌟 SECRET TRUE HAREM ROUTE — Unite All Five Heroines & The 312th Battalion into 'The Grand Syndicate of the Eternal Bimba'!",
+            ? "☢️🌟 ТАЄМНИЙ ФІНАЛ ЄДНОСТІ — Об'єднати всіх шістьох героїнь, наукову раду та 312-й батальйон у «Великий Синдикат Вічної Бімби»!"
+            : "☢️🌟 SECRET TRUE HAREM ROUTE — Unite All Six Heroines, Your Winter Circle & The 312th Battalion into 'The Grand Syndicate of the Eternal Bimba'!",
           tag: uk ? "Синдикат Вічної Бімби 🌟" : "Grand Syndicate Finale 🌟",
           next: "finale_syndicate_1"
         });
@@ -841,14 +841,14 @@ Object.assign(window.STORY_SCENES, {
 
   // --- ROUTE 1: MAJOR VALERIA VORONOVA ---
   finale_valeria_1: {
-    chapter: "MARCH 1944 • VALERIA FINALE",
+    chapter: "JULY 1944 • VALERIA FINALE",
     bg: "office",
     music: "tango",
     clearStage: true,
     lines: [
       {
         stage: { center: { char: "valeria", mood: "Open Safe & Trembling Telegram", emote: "❗" } },
-        text: "March 15th, 1944. Sleet lashes the Gothic panes of Major Voronova's office. Her iron safe stands wide open, two leather valises sit packed behind the samovar, and a crimson cipher from Academician Krutov trembles in her gloved hand."
+        text: "July 7th, 1944 — dawn after Ivana Kupala. Warm summer rain taps the Gothic panes of Major Voronova's office. Her iron safe stands wide open, two leather valises sit packed behind the samovar, and a crimson cipher from Moscow trembles in her gloved hand."
       },
       {
         speaker: "valeria",
@@ -906,14 +906,14 @@ Object.assign(window.STORY_SCENES, {
 
   // --- ROUTE 2: DR. SOFIYA VYSHNEVSKA ---
   finale_sofiya_1: {
-    chapter: "MARCH 1944 • SOFIYA FINALE",
+    chapter: "JULY 1944 • SOFIYA FINALE",
     bg: "lab",
     music: "tender",
     clearStage: true,
     lines: [
       {
         stage: { center: { char: "sofiya", mood: "Serene Iron Courage", emote: "🌸" } },
-        text: "March 18th, 1944. Beneath the cyan shimmer of Bimba-1 in the quiet monastery nave, Sofiya lays out three flasks of harmless magnesium flash-powder, luminescent zinc sulfide, and rotten Northern Fleet pickled-herring phosphines."
+        text: "July 8th, 1944. Beneath the cyan shimmer of Bimba-1 in the quiet monastery nave, Sofiya lays out three flasks of harmless magnesium flash-powder, luminescent zinc sulfide, and rotten Northern Fleet pickled-herring phosphines."
       },
       {
         speaker: "sofiya",
@@ -962,7 +962,7 @@ Object.assign(window.STORY_SCENES, {
 
   // --- ROUTE 3: SGT. DARYA GROMOVA ---
   finale_darya_1: {
-    chapter: "MARCH 1944 • DARYA FINALE",
+    chapter: "JULY 1944 • DARYA FINALE",
     bg: "lab",
     music: "crisis",
     clearStage: true,
@@ -971,7 +971,7 @@ Object.assign(window.STORY_SCENES, {
         shake: true,
         sfx: "stamp",
         stage: { center: { char: "darya", mood: "Ripping Iron Cell Bars!", emote: "💪" } },
-        text: "March 17th, 1944. When I permanently fuse Bimba-1's core rather than sign weaponization blueprints for Beria's advance escort squad, they lock me inside the monastery's eighteenth-century iron solitary cell. At two AM, I hear two dull thuds in the hall—followed by wrought iron groaning under Siberian fury!"
+        text: "July 7th, 1944. When I permanently fuse Bimba-1's core rather than sign weaponization blueprints for Moscow's advance escort squad, they lock me inside the monastery's eighteenth-century iron solitary cell. At two AM, I hear two dull thuds in the hall—followed by wrought iron groaning under Siberian fury!"
       },
       {
         speaker: "darya",
@@ -1009,14 +1009,14 @@ Object.assign(window.STORY_SCENES, {
 
   // --- ROUTE 4: MARTA 'FRAU BLITZ' LINDEMANN ---
   finale_marta_1: {
-    chapter: "MARCH 1944 • MARTA FINALE",
+    chapter: "JULY 1944 • MARTA FINALE",
     bg: "lab",
     music: "comedy",
     clearStage: true,
     lines: [
       {
         stage: { center: { char: "marta", mood: "Brass Goggles Gleaming", emote: "⚡" } },
-        text: "March 18th, 1944. Up in the monastery belltower wired directly to Bimba-1's auxiliary cyclotron, Marta unveils the grandest electromagnetic illusion since Nikola Tesla."
+        text: "July 8th, 1944. Up in the monastery belltower wired directly to Bimba-1's auxiliary cyclotron, Marta unveils the grandest electromagnetic illusion since Nikola Tesla."
       },
       {
         speaker: "marta",
@@ -1059,14 +1059,14 @@ Object.assign(window.STORY_SCENES, {
 
   // --- ROUTE 5: KLAVDIYA 'KLAVA' ZAITSEVA ---
   finale_klava_1: {
-    chapter: "MARCH 1944 • KLAVA FINALE",
+    chapter: "JULY 1944 • KLAVA FINALE",
     bg: "boiler",
     music: "jazz",
     clearStage: true,
     lines: [
       {
         stage: { center: { char: "klava", mood: "Master Heist Blueprint", emote: "📻" } },
-        text: "March 16th, 1944. Behind Furnace Two, Klava spreads a stolen railway map of Trans-Siberian Junction 19 across two crates while our blue skull-X-ray record spins Duke Ellington softly."
+        text: "July 7th, 1944. Behind Furnace Two, Klava spreads a stolen railway map of Trans-Siberian Junction 19 across two crates while our blue skull-X-ray record spins Duke Ellington softly."
       },
       {
         speaker: "klava",
@@ -1116,7 +1116,7 @@ Object.assign(window.STORY_SCENES, {
           center: { char: "valeria", mood: "Stamping Quarantine Seal", emote: "📋" },
           right: { char: "klava", mood: "Spinning Bone-Jazz", emote: "🎶" }
         },
-        text: "At midnight on March 19th, I convene an Extraordinary Plenary Session inside Monastery Hall 'Bimba-1'—attended by Major Voronova, Dr. Vyshnevska, Sergeant Gromova, Fraulein Lindemann, Quartermaster Zaitseva, Prof. Ostap, and Starshina Chumak."
+        text: "At midnight on July 8th, 1944, I convene an Extraordinary Plenary Session inside Monastery Hall 'Bimba-1'—attended by Valeria, Sofiya, Darya, Marta, Klava, Nino (carrying molten khachapuri!), Prof. Lev Berger, beaming Dr. Rajesh pouring steaming masala chai, humbled Aspirant Gena, grateful Bubnov, Prof. Ostap, and Starshina Chumak."
       },
       {
         speaker: "bolbochan",

@@ -1,0 +1,39 @@
+name: Build Standalone Steam Desktop Apps (Windows & Linux)
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo_mode:
+        description: "Build Free 4-Week Steam Demo? (true/false)"
+        required: false
+        default: "false"
+
+jobs:
+  build-desktop:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: npm run build:win
+          - os: ubuntu-latest
+            cmd: npm run build:linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Electron & Builder
+        working-directory: steam-app
+        run: npm install --no-optional
+      - name: Build Standalone Executable & Steam Depot Folder
+        working-directory: steam-app
+        run: ${{ matrix.cmd }}
+      - name: Upload Desktop Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: object404-desktop-${{ matrix.os }}
+          path: |
+            steam-app/dist/*.exe
+            steam-app/dist/*.AppImage
+            steam-app/dist/*.tar.gz

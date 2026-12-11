@@ -154,6 +154,12 @@
       this.enabled = true;
       const savedVol = typeof localStorage !== "undefined" ? parseFloat(localStorage.getItem("object404_music_vol")) : NaN;
       this.volume = !isNaN(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.58;
+      const savedAmb = typeof localStorage !== "undefined" ? parseFloat(localStorage.getItem("object404_amb_vol")) : NaN;
+      this.ambienceVolume = !isNaN(savedAmb) ? Math.max(0, Math.min(1, savedAmb)) : 0.65;
+      const savedSfx = typeof localStorage !== "undefined" ? parseFloat(localStorage.getItem("object404_sfx_vol")) : NaN;
+      this.sfxVolume = !isNaN(savedSfx) ? Math.max(0, Math.min(1, savedSfx)) : 0.72;
+      this.ambienceGainNode = null;
+      this.ambienceBaseGain = 0.016;
       this.ambienceEnabled = typeof localStorage === "undefined" || localStorage.getItem("object404_ambience") !== "0";
       this.ambienceKey = null;
       this.ambienceNodes = [];
@@ -200,7 +206,7 @@
         if (AudioCtx) {
           this.ctx = new AudioCtx();
           this.sfxGain = this.ctx.createGain();
-          this.sfxGain.gain.value = 0.72;
+          this.sfxGain.gain.value = this.sfxVolume;
           this.sfxGain.connect(this.ctx.destination);
         }
       }
@@ -217,6 +223,26 @@
       const active = this.decks[this.activeDeckIdx];
       if (active && !active.paused) {
         active.volume = this.volume;
+      }
+    }
+
+    setAmbienceVolume(val) {
+      this.ambienceVolume = Math.max(0, Math.min(1, val));
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("object404_amb_vol", String(this.ambienceVolume));
+      }
+      if (this.ambienceGainNode) {
+        this.ambienceGainNode.gain.value = this.ambienceBaseGain * this.ambienceVolume;
+      }
+    }
+
+    setSfxVolume(val) {
+      this.sfxVolume = Math.max(0, Math.min(1, val));
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("object404_sfx_vol", String(this.sfxVolume));
+      }
+      if (this.sfxGain) {
+        this.sfxGain.gain.value = this.sfxVolume;
       }
     }
 
@@ -479,6 +505,10 @@
           filter.frequency.value = 190;
           gain.gain.value = 0.011;
         }
+
+        this.ambienceBaseGain = gain.gain.value;
+        gain.gain.value = this.ambienceBaseGain * this.ambienceVolume;
+        this.ambienceGainNode = gain;
 
         src.connect(filter);
         filter.connect(gain);

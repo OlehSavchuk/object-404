@@ -1,0 +1,166 @@
+// STEAMWORKS ACHIEVEMENT BRIDGE, GAMEPAD / STEAM DECK SUPPORT, CREDITS MODAL & DEMO MODE
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  window.STEAM_DEMO_MODE =
+    typeof window !== "undefined" &&
+    window.location &&
+    new URLSearchParams(window.location.search).get("demo") === "1";
+
+  const ACHIEVEMENTS = {
+    ACH_ZUBOV_PUMPKIN: { uk: "Гарбузовий атом", en: "Soviet Pumpkin Atom" },
+    ACH_SAMOVAR_DEBATE: { uk: "Між Свободою й Порядком", en: "Between Liberty & Order" },
+    ACH_SVIATYI_VECHIR: { uk: "Перша зірка Святвечора", en: "First Star of Sviatyi Vechir" },
+    ACH_KRUTOV_AUDIT: { uk: "Вірні серця Об'єкта-404", en: "Loyal Hearts of Object-404" },
+    ACH_SOVA_REDEEMED: { uk: "Людяність сильніша за страх", en: "Kindness Over Fear ('Sova')" },
+    ACH_GENA_MATH: { uk: "Крейда була мокра!", en: "The Chalk Was Damp!" },
+    ACH_BIMBA_99: { uk: "Ідеальні 99.2%", en: "Perfect 99.2% Resonance" },
+    ACH_KLAVA_RADIO: { uk: "Джаз на ребрах", en: "Midnight Bone-Music Radio" },
+    ACH_MAX_LOVE: { uk: "100💗 Тепло двох сердець", en: "100💗 Heart-Bond Unlocked" },
+    ACH_ENDING_ANY: { uk: "Крізь довгу зиму", en: "Through the Long Winter" },
+    ACH_SYNDICATE: { uk: "Великий Синдикат Бімби", en: "Grand Syndicate of Bimba" },
+    ACH_CODEX_8: { uk: "Хранитель Самвидаву", en: "Keeper of Samizdat" }
+  };
+
+  function getUnlockedAch() {
+    try {
+      return JSON.parse(localStorage.getItem("object404_steam_ach") || "[]");
+    } catch (_) {
+      return [];
+    }
+  }
+
+  window.SteamBridge = {
+    catalog: ACHIEVEMENTS,
+    isDesktop: () => !!(typeof window !== "undefined" && window.DESKTOP_BRIDGE),
+    getUnlocked: getUnlockedAch,
+    unlock(id, toastFn) {
+      if (!ACHIEVEMENTS[id]) return false;
+      const list = getUnlockedAch();
+      if (list.includes(id)) return false;
+      list.push(id);
+      localStorage.setItem("object404_steam_ach", JSON.stringify(list));
+      if (window.DESKTOP_BRIDGE && window.DESKTOP_BRIDGE.unlockAchievement) {
+        try { window.DESKTOP_BRIDGE.unlockAchievement(id); } catch (_) {}
+      }
+      if (typeof toastFn === "function") {
+        const meta = ACHIEVEMENTS[id];
+        toastFn(`🏆 ${L("Досягнення", "Achievement")}: ${L(meta.uk, meta.en)}`, "#ffd166");
+      }
+      return true;
+    },
+    toggleFullscreen() {
+      if (window.DESKTOP_BRIDGE && window.DESKTOP_BRIDGE.toggleFullscreen) {
+        window.DESKTOP_BRIDGE.toggleFullscreen();
+        return;
+      }
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  };
+
+  // Steam Deck / Gamepad Controller Loop (D-Pad, A/B/X/Y, Start)
+  let padCursor = 0;
+  let prevButtons = {};
+  function pollGamepad() {
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    const pad = pads && pads[0];
+    if (pad && pad.connected) {
+      const pressed = (idx) => {
+        const now = !!(pad.buttons[idx] && pad.buttons[idx].pressed);
+        const was = !!prevButtons[idx];
+        prevButtons[idx] = now;
+        return now && !was;
+      };
+      const choicesOpen = !document.getElementById("choice-overlay").classList.contains("hidden");
+      if (choicesOpen) {
+        const btns = [...document.querySelectorAll("#choice-list .choice-btn")];
+        if (btns.length > 0) {
+          if (pressed(12)) padCursor = (padCursor - 1 + btns.length) % btns.length; // D-Pad Up
+          if (pressed(13)) padCursor = (padCursor + 1) % btns.length; // D-Pad Down
+          btns.forEach((b, i) => b.classList.toggle("pad-focus", i === padCursor));
+          if (pressed(0) && btns[padCursor]) {
+            btns[padCursor].click();
+            padCursor = 0;
+          }
+        }
+      } else if (pressed(0)) {
+        // A button advances dialogue
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+      }
+      if (pressed(1)) {
+        // B button: close modal or rollback 1 line
+        if (window.triggerRollbackOrClose) window.triggerRollbackOrClose();
+      }
+      if (pressed(2)) window.dispatchEvent(new KeyboardEvent("keydown", { key: "h" })); // X = Log
+      if (pressed(3)) window.dispatchEvent(new KeyboardEvent("keydown", { key: "v" })); // Y = Hide UI
+      if (pressed(9)) {
+        const sm = document.getElementById("btn-save-menu");
+        if (sm) sm.click();
+      }
+    }
+    requestAnimationFrame(pollGamepad);
+  }
+  if (typeof requestAnimationFrame !== "undefined") {
+    requestAnimationFrame(pollGamepad);
+  }
+  window.openCreditsModal = function () {
+    const modal = document.getElementById("credits-modal");
+    const body = document.getElementById("credits-body");
+    if (!modal || !body) return;
+    const unlocked = getUnlockedAch();
+    const tracks = window.audio && window.audio.getTrackList ? window.audio.getTrackList() : [];
+
+    let html = `
+      <div class="credits-section">
+        <h3>🕯️ ${L("ПРО ГРУ — OBJECT-404: ЗИМА ТЕПЛИХ СЕРДЕЦЬ", "ABOUT — OBJECT-404: WINTER OF WARM HEARTS")}</h3>
+        <p>${L(
+          "Історична візуальна новела про людське тепло, взаємну гідність, українську пам'ять та зіткнення культур (Свобода проти Порядку) посеред довгої зими 1943–1944 років. Створено з любов'ю до української культури, гумору та історії науки.",
+          "A four-season historical visual novel about human warmth, mutual dignity, Ukrainian memory, and clashes of beliefs and cultures (Liberty vs. Order) across 1943–1944. Crafted with bilingual Ukrainian & English script."
+        )}</p>
+        <p style="margin-top:6px;color:#ffd166;font-size:0.8rem;">${L(
+          "Примітка для Steam: ілюстрації створені за допомогою генеративних AI-інструментів із ручним художнім доопрацюванням та дотриманням єдиного стилю. Усі текстові й програмні модулі відкриті та перевірені.",
+          "Steam Transparency Note: Illustrations were created using pre-generated AI art pipelines with custom artistic direction. Music recordings are sourced from public-domain / open-license archives listed below."
+        )}</p>
+      </div>
+
+      <div class="credits-section">
+        <h3>🏆 ${L(`ДОСЯГНЕННЯ STEAM (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`, `STEAM ACHIEVEMENTS (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`)}</h3>
+        <div class="fc-end-grid">
+          ${Object.entries(ACHIEVEMENTS)
+            .map(([id, m]) => {
+              const has = unlocked.includes(id);
+              return `<div class="fc-end-card ${has ? "open" : ""}">
+                <div class="fc-end-head">${has ? "🏆 " : "🔒 "}${L(m.uk, m.en)}</div>
+              </div>`;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="credits-section">
+        <h3>🎼 ${L("МУЗИЧНІ ЗАПИСИ ТА АВТОРСЬКІ КРЕДИТИ", "MUSIC CREDITS & ARCHIVE SOURCES")}</h3>
+        <div class="credits-music-list">
+          ${tracks
+            .map(
+              (tr) =>
+                `<div class="credits-track-row"><strong>${L(tr.uk, tr.en)}</strong><span>${L(tr.composerUk, tr.composerEn)} • ${tr.license || "Public Domain / Wikimedia Commons"}</span></div>`
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+    body.innerHTML = html;
+    modal.classList.remove("hidden");
+  };
+
+  window.showSteamDemoEndModal = function () {
+    const modal = document.getElementById("demo-end-modal");
+    if (modal) modal.classList.remove("hidden");
+  };
+})();

@@ -128,6 +128,36 @@
   let activeChoiceButtons = [];
   let textSpeed = localStorage.getItem("object404_text_speed") || "normal";
   let uiHidden = false;
+  let rollbackStack = [];
+  const EXPRESSION_HEROES = new Set(["valeria", "sofiya", "darya", "marta", "klava", "nino"]);
+
+  function resolvePortraitImg(charInfo, slotData) {
+    if (!charInfo || !EXPRESSION_HEROES.has(charInfo.id)) return charInfo.img;
+    if (slotData && slotData.expr && ["smile", "blush", "serious"].includes(slotData.expr)) {
+      return `assets/chars/${charInfo.id}_${slotData.expr}.jpg`;
+    }
+    const em = (slotData && slotData.emote) || "";
+    const mood = String((slotData && slotData.mood) || "").toLowerCase();
+    if (
+      /[😳💗💞❤️🥂]/.test(em) ||
+      /blush|shy|fluster|melt|bashful|kiss|tender|рум|шарі|збентеж|ніжн|закох|серц/.test(mood)
+    ) {
+      return `assets/chars/${charInfo.id}_blush.jpg`;
+    }
+    if (
+      /[❗💢💧🕯️📋🕵️🐍📐🥶]/.test(em) ||
+      /serious|stern|focus|grave|solemn|wary|guard|guard|threat|anger|crisis|серйоз|тривог|сувор|пильн|задум|спокійн|рішуч|ображ|туг/.test(mood)
+    ) {
+      return `assets/chars/${charInfo.id}_serious.jpg`;
+    }
+    if (
+      /[✨☀️☕🍷🎶😉🍨🌸🌻⚡💪🎉🥖🍨]/.test(em) ||
+      /smile|joy|happy|laugh|warm|grin|cheer|beam|wink|радіс|усміх|сміх|тепл|сяюч|щасл|весел/.test(mood)
+    ) {
+      return `assets/chars/${charInfo.id}_smile.jpg`;
+    }
+    return charInfo.img;
+  }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -410,6 +440,7 @@
     setTxt("btn-gallery-hud", "hudArt");
     setTxt("btn-notes", "hudCodex");
     setTxt("btn-history", "hudLog");
+    setTxt("btn-rollback", "hudRollback");
     setTxt("btn-auto", "hudAuto");
     setTxt("btn-skip", "hudSkip");
     setTxt("btn-save-menu", "hudSave");
@@ -419,6 +450,12 @@
     setTxt("btn-minigame-hud", "hudMinigame");
     setTxt("btn-flowchart-hud", "hudFlowchart");
     setTxt("btn-portal-flowchart", "btnPortalFlowchart");
+    setTxt("btn-portal-credits", "btnPortalCredits");
+    setTxt("credits-modal-title", "creditsModalTitle");
+    setTxt("btn-jukebox-fullscreen", "jukeboxFullscreen");
+    setTxt("btn-jukebox-credits", "jukeboxCredits");
+    setTxt("ui-amb-vol", "uiAmbVol");
+    setTxt("ui-sfx-vol", "uiSfxVol");
     setTxt("minigame-modal-title", "minigameModalTitle");
     setTxt("tab-mg-math", "tabMgMath");
     setTxt("tab-mg-reactor", "tabMgReactor");
@@ -779,8 +816,9 @@
       }
       slotEl.classList.remove("hidden");
       const img = slotEl.querySelector(".char-img");
-      if (img.getAttribute("src") !== charInfo.img) {
-        img.setAttribute("src", charInfo.img);
+      const resolvedSrc = resolvePortraitImg(charInfo, slotData);
+      if (img.getAttribute("src") !== resolvedSrc) {
+        img.setAttribute("src", resolvedSrc);
       }
       img.setAttribute("alt", charInfo.name);
       slotEl.querySelector(".char-caption").textContent = slotData.mood
@@ -1065,6 +1103,27 @@
     }
   }
 
+  function pushRollback() {
+    rollbackStack.push(JSON.parse(JSON.stringify(state)));
+    if (rollbackStack.length > 40) rollbackStack.shift();
+  }
+
+  function stepBack() {
+    if (!el.gameScreen.classList.contains("active")) return;
+    if (rollbackStack.length === 0) {
+      showToast(isUk() ? "Це початок поточного запису" : "At beginning of history buffer", "#b5aa99");
+      return;
+    }
+    clearInterval(typeTimer);
+    clearTimeout(autoTimer);
+    state = rollbackStack.pop();
+    el.choiceOverlay.classList.add("hidden");
+    setBackground(state.bg || "lab");
+    setEventCG(state.cg || null);
+    setItemShowcase(state.item || null, true);
+    runCurrentStep();
+  }
+
   function advanceDialogue() {
     window.audio.init();
     if (!el.choiceOverlay.classList.contains("hidden")) return;
@@ -1072,6 +1131,7 @@
       finishTyping();
       return;
     }
+    pushRollback();
     state.lineIndex++;
     saveSlot("autosave", true);
     runCurrentStep();
@@ -1137,6 +1197,19 @@
   }
 
   function jumpToScene(sceneId) {
+    if (window.STEAM_DEMO_MODE && state.week >= 5 && sceneId === "week_weekday_hub") {
+      if (window.showSteamDemoEndModal) window.showSteamDemoEndModal();
+      return;
+    }
+    pushRollback();
+    if (window.SteamBridge) {
+      if (sceneId === "milestone_oct_zubov_2") window.SteamBridge.unlock("ACH_ZUBOV_PUMPKIN", showToast);
+      if (sceneId === "clash_valeria_klava") window.SteamBridge.unlock("ACH_SAMOVAR_DEBATE", showToast);
+      if (sceneId === "festival_ukr_christmas_done") window.SteamBridge.unlock("ACH_SVIATYI_VECHIR", showToast);
+      if (sceneId === "milestone_jan_triumph") window.SteamBridge.unlock("ACH_KRUTOV_AUDIT", showToast);
+      if (sceneId === "noir_mole_redeemed") window.SteamBridge.unlock("ACH_SOVA_REDEEMED", showToast);
+      if (sceneId.startsWith("max_love_")) window.SteamBridge.unlock("ACH_MAX_LOVE", showToast);
+    }
     state.sceneId = sceneId;
     state.lineIndex = 0;
     saveSlot("autosave", true);
@@ -1146,6 +1219,10 @@
   function triggerEnding(endingId) {
     window.audio.sfxStamp();
     addUnique("endings", endingId);
+    if (window.SteamBridge) {
+      window.SteamBridge.unlock("ACH_ENDING_ANY", showToast);
+      if (endingId === "harem_end") window.SteamBridge.unlock("ACH_SYNDICATE", showToast);
+    }
     const endToHero = {
       valeria_end: "valeria",
       sofiya_end: "sofiya",
@@ -1850,6 +1927,11 @@
   const openMinigamesNow = () => {
     if (!window.openLabMinigame) return;
     window.openLabMinigame("math", (drillId, rewardFx) => {
+      if (window.SteamBridge) {
+        if (drillId === "math") window.SteamBridge.unlock("ACH_GENA_MATH", showToast);
+        if (drillId === "reactor") window.SteamBridge.unlock("ACH_BIMBA_99", showToast);
+        if (drillId === "radio") window.SteamBridge.unlock("ACH_KLAVA_RADIO", showToast);
+      }
       const key = `mg_${drillId}_wk_${state.week || 1}`;
       if (!state.flags[key]) {
         state.flags[key] = true;
@@ -1888,6 +1970,50 @@
       if (pctEl) pctEl.textContent = `${val}%`;
     });
   }
+  const ambSliderEl = document.getElementById("amb-volume-slider");
+  if (ambSliderEl) {
+    ambSliderEl.value = String(Math.round((window.audio.ambienceVolume || 0.65) * 100));
+    ambSliderEl.addEventListener("input", (e) => {
+      window.audio.setAmbienceVolume((parseInt(e.target.value, 10) || 0) / 100);
+    });
+  }
+  const sfxSliderEl = document.getElementById("sfx-volume-slider");
+  if (sfxSliderEl) {
+    sfxSliderEl.value = String(Math.round((window.audio.sfxVolume || 0.72) * 100));
+    sfxSliderEl.addEventListener("input", (e) => {
+      window.audio.setSfxVolume((parseInt(e.target.value, 10) || 0) / 100);
+    });
+  }
+  const btnRollback = document.getElementById("btn-rollback");
+  if (btnRollback) btnRollback.addEventListener("click", stepBack);
+  const btnFs = document.getElementById("btn-fullscreen");
+  if (btnFs) btnFs.addEventListener("click", () => window.SteamBridge && window.SteamBridge.toggleFullscreen());
+  const btnJbFs = document.getElementById("btn-jukebox-fullscreen");
+  if (btnJbFs) btnJbFs.addEventListener("click", () => window.SteamBridge && window.SteamBridge.toggleFullscreen());
+  const openCreds = () => window.openCreditsModal && window.openCreditsModal();
+  const btnPCred = document.getElementById("btn-portal-credits");
+  if (btnPCred) btnPCred.addEventListener("click", openCreds);
+  const btnJbCred = document.getElementById("btn-jukebox-credits");
+  if (btnJbCred) btnJbCred.addEventListener("click", openCreds);
+
+  // Mouse-wheel up over game stage rolls back 1 dialogue line (classic Steam VN feel)
+  el.gameScreen.addEventListener("wheel", (e) => {
+    if (e.deltaY < -35 && el.choiceOverlay.classList.contains("hidden") && !e.target.closest("#dialogue-text") && !e.target.closest("#affection-drawer")) {
+      stepBack();
+    }
+  }, { passive: true });
+
+  window.triggerRollbackOrClose = function () {
+    const modals = ["save-modal", "gallery-modal", "lightbox-modal", "history-modal", "codex-modal", "jukebox-modal", "minigame-modal", "map-modal", "flowchart-modal", "credits-modal"];
+    for (const mid of modals) {
+      const m = document.getElementById(mid);
+      if (m && !m.classList.contains("hidden")) {
+        m.classList.add("hidden");
+        return;
+      }
+    }
+    stepBack();
+  };
 
   document.querySelectorAll(".speed-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1960,6 +2086,7 @@
       !document.getElementById("minigame-modal").classList.contains("hidden") ||
       !document.getElementById("map-modal").classList.contains("hidden") ||
       !document.getElementById("flowchart-modal").classList.contains("hidden") ||
+      !document.getElementById("credits-modal").classList.contains("hidden") ||
       !el.endingModal.classList.contains("hidden");
     if (anyModalOpen) {
       if (e.key === "Escape") {
@@ -1972,10 +2099,17 @@
         document.getElementById("minigame-modal").classList.add("hidden");
         document.getElementById("map-modal").classList.add("hidden");
         document.getElementById("flowchart-modal").classList.add("hidden");
+        document.getElementById("credits-modal").classList.add("hidden");
       }
       return;
     }
     if (!el.gameScreen.classList.contains("active")) return;
+
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      stepBack();
+      return;
+    }
 
     if (e.key === "Escape" && uiHidden) {
       setUiHidden(false);
