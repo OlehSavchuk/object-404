@@ -1759,3 +1759,67 @@
     }
   });
 })();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 10. MIDWINTER 1944: TUNING INTO VOICE OF AMERICA (EST. 1942) & BBC LONDON (WK 13)
+    // =========================================================================
+    event_voa_bbc_1943: {
+      chapter: () => L("СІЧЕНЬ 1944 • ОПІВНІЧНИЙ ЕФІР «ГОЛОСУ АМЕРИКИ» ТА BBC", "JANUARY 1944 • MIDNIGHT VOICE OF AMERICA (EST. 1942) & BBC"),
+      bg: "boiler",
+      music: "jazz",
+      clearStage: true,
+      note: "western_radio_svoboda",
+      lines: () => [
+        {
+          item: "frontline_radio",
+          stage: {
+            left: { char: "klava", mood: L("Лампа шкали світиться!", "Amber Dial Glow"), emote: "📻" },
+            center: { char: "sofiya", mood: L("Затамований подих", "Spellbound"), emote: "✨" },
+            right: { char: "rajesh", mood: L("Вільне повітря!", "Beaming Wonder"), emote: "🗽" }
+          },
+          speaker: "klava",
+          text: L(
+            "Глухої січневої ночі за котлом №2 Клава піднімає мідну антену в димар і тихо передає мені бакелітові навушники. Крізь морозний тріск раптом чітко б'ють чотири легендарні ноти П'ятої симфонії Бетховена — позивний **BBC Лондон** («V — Перемога»)! А ще за пів поділки шкали лунає чистий голос із Нью-Йорка — **«Голос Америки» (Voice of America, заснований у лютому 1942 року)**!",
+            "Deep past midnight behind Boiler #2, Klava slips a copper wire up the chimney flue and hands me her Bakelite headphones. Through icy static rings the iconic four-note Beethoven Fifth Morse 'V' of **BBC London**—and half a notch further on the amber dial breaks a crisp broadcast straight from New York: **Voice of America**, launched in February 1942!"
+          )
+        },
+        {
+          speaker: "rajesh",
+          text: L(
+            "Раджеш і професор Бергер тихо перекладають диктора з-за океану, поки Гена завмирає біля дверей на варті: *«Говорить голос із Америки. Щодня о цій порі ми приносимо вам новини війни. Новини можуть бути добрими. Новини можуть бути поганими. Ми скажемо вам правду»*. А за мить котельню наповнює живий нью-йоркський свінг Гленна Міллера!",
+            "Dr. Rajesh and Prof. Berger softly translate the American announcer while Gena keeps watch by the door: *\"Here speaks a voice from America. Every day at this time we will bring you the news of the war. The news may be good. The news may be bad. We shall tell you the truth.\"* A heartbeat later, live New York Glenn Miller swing fills the warm boiler room!"
+          )
+        }
+      ],
+      choicePrompt: () => L("ОПІВНІЧНИЙ ЕФІР VOA ТА BBC — Патруль НКВС може пройти коридором щохвилини!", "VOA & BBC SHORTWAVE — An NKVD Patrol Could Pass Overhead Any Minute!"),
+      choices: () => [
+        {
+          cardImg: "assets/items/ribs.jpg",
+          cardSub: L("Записати джаз «Голосу Америки» на рентген-платівку", "Cut VOA swing jazz onto an X-ray disc"),
+          label: L("🎶 Нарізати свінг із «Голосу Америки» на рентген-платівку разом із Клавою", "🎶 Etch Voice of America Swing onto an X-Ray Plate with Klava"),
+          effects: { rubles: 12, affection: { klava: 10, rajesh: 6, gena: 6 }, suspicion: 5, noRivalry: true, flags: { voaBbcDone: true } },
+          next: (st) => { st.week = 14; return "week_weekday_hub"; }
+        },
+        {
+          cardImg: "assets/items/samizdat_book.jpg",
+          cardSub: L("Занотувати чесні новини BBC і VOA у самвидав (Ризик НКВС!)", "Transcribe uncensored BBC/VOA news (NKVD Risk!)"),
+          label: L("📕 Занотувати нецензуровані зведення BBC та VOA для барака (небезпечно!)", "📕 Transcribe Uncensored BBC & VOA News for the Barracks (Risky!)"),
+          effects: { samizdat: 3, compass: 3, suspicion: 7, affection: { sofiya: 8, valeria: -3 }, noRivalry: true, flags: { voaBbcDone: true } },
+          next: (st) => { st.week = 14; return "week_weekday_hub"; }
+        },
+        {
+          cardImg: "assets/chars/valeria_serious.jpg",
+          cardPortrait: true,
+          cardSub: L("Вчасно вимкнути лампи, поки патруль не помітив", "Cut power cleanly before patrols hear"),
+          label: L("🏛️ Послухати ще хвилину й обережно сховати приймач до приходу варти", "🏛️ Listen One Quiet Minute, Then Hide the Radio Before Patrols Pass"),
+          effects: { suspicion: -6, compass: -1, affection: { valeria: 6, sofiya: 5 }, noRivalry: true, flags: { voaBbcDone: true } },
+          next: (st) => { st.week = 14; return "week_weekday_hub"; }
+        }
+      ]
+    }
+  });
+})();

@@ -171,9 +171,9 @@
   function renderRadioGame(body, rewardFn) {
     stopActiveMinigameLoops();
     const stations = [
-      { freq: 4.3, found: false, uk: "🎷 4.30 МГц — Одеський джаз «на ребрах» (Клава підморгує: «За свободу!»)", en: "🎷 4.30 MHz — Odessa X-Ray Swing Jazz (Klava winks: 'To freedom!')" },
-      { freq: 6.8, found: false, uk: "🚂 6.80 МГц — Залізнична шифровка: батько Петрового роду Микола живий біля Роз'їзду №19!", en: "🚂 6.80 MHz — Rail Dispatch: Mykola Bolbochan spotted alive near Junction 19!" },
-      { freq: 8.6, found: false, uk: "📕 8.60 МГц — Пошепки передана поезія київських і харківських друзів!", en: "📕 8.60 MHz — Whispered poetry broadcast from Kharkiv and Kyiv!" }
+      { freq: 4.3, found: false, uk: "🗽 4.30 МГц — «Голос Америки» (Voice of America, засновано 1942): «Говорить голос із Америки... Новини можуть бути добрими чи поганими — ми скажемо вам правду» + джаз Дюка Еллінгтона!", en: "🗽 4.30 MHz — Voice of America (New York, est. Feb 1942): 'Here speaks a voice from America... The news may be good or bad. We shall tell you the truth.' + live swing jazz!" },
+      { freq: 6.8, found: false, uk: "🇬🇧 6.80 МГц — BBC Лондон (позивний Морзе «V» із П'ятої симфонії Бетховена): чесні зведення союзників про Західний і Український фронт!", en: "🇬🇧 6.80 MHz — BBC European Service (London, Beethoven 5th Morse 'V' signal): uncensored Allied front dispatches!" },
+      { freq: 8.6, found: false, uk: "🚂 8.60 МГц — Залізнична шифровка: батько Петрового роду Микола Болбочан живий біля Роз'їзду №19!", en: "🚂 8.60 MHz — Rail Dispatch: Mykola Bolbochan spotted alive near Junction 19!" }
     ];
 
     body.innerHTML = `

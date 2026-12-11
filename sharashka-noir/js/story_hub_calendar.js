@@ -738,6 +738,7 @@
         if (st.week === 9 && !st.flags.lendLeaseDone) return "event_lend_lease_america";
         if (st.week === 11 && !st.flags.clash3Done) return "clash_darya_nino";
         if (st.week === 12) return "milestone_dec_newyear";
+        if (st.week === 13 && !st.flags.voaBbcDone) return "event_voa_bbc_1943";
         if (st.week === 14 && !st.flags.branchWinterDone) return "branch_winter_split";
         if (st.week === 16) return "milestone_jan_krutov";
         if (st.week === 18 && !st.flags.noirCoverup1Done) return "noir_investigation_coverup";
