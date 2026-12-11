@@ -1201,10 +1201,10 @@
 
   Object.assign(window.STORY_SCENES, {
     // =========================================================================
-    // 6. SPRING URAL MOUNTAIN CAMPING & "TRAIL OF COURAGE" EPISODE (WEEK 21)
+    // 6. SPRING URAL MOUNTAIN CAMPING: RIVER SWIMSUIT COVE, FISHING, WATER GAMES & TRAIL OF COURAGE (WK 21)
     // =========================================================================
     spring_ural_camping: {
-      chapter: () => L("ВЕСНЯНИЙ ПОХІД В УРАЛЬСЬКІ ГОРИ • СТЕЖКА ХОРОБРОСТІ", "SPRING URAL MOUNTAIN CAMPING • TRAIL OF COURAGE"),
+      chapter: () => L("ВЕСНЯНИЙ ПОХІД В УРАЛ • СОНЯЧНА РІЧКА І КУПАЛЬНИКИ!", "SPRING URAL CAMPING • SUNLIT RIVER COVE & SWIMSUIT DAY!"),
       bg: "monastery_spring",
       music: "summer",
       clearStage: true,
@@ -1217,16 +1217,208 @@
           )
         },
         {
-          bg: "ural_forest_camp",
+          bg: "river",
+          cg: "cg_river_swim_ensemble",
+          sfx: "heart",
+          text: L(
+            "Щойно ми розбиваємо брезентові намети на сосновій галявині, за скелями відкривається справжній рай — **прогріта сонцем бірюзова річкова бухта**! За десять хвилин уся команда перевдягається в милі ретро-купальники: Валерія шаріється під солом'яним капелюшком, Софія обережно занурює ноги в іскристу воду, Дар'я підкидає смугастий м'яч, Марта запускає дерев'яний човник, Клава грайливо підморгує, Ніно вже нарізає кавун, а Гена з Раджешем регочуть у воді під пильним наглядом кота Шредінгера!",
+            "The moment our canvas tents go up in the pine clearing, we discover pure paradise beyond the boulders—a **sun-warmed turquoise mountain river cove**! Ten minutes later the whole crew emerges in charming vintage swimsuits: Valeria blushes beneath a straw sunhat, Sofiya dips her toes into sparkling water, Darya tosses a striped beach ball, Marta tests a wooden toy boat, Klava winks playfully, Nino slices sweet melon, and Gena and Dr. Rajesh laugh in the shallows while Comrade Schrödinger supervises from a warm rock!"
+          )
+        }
+      ],
+      onEnter: (st) => {
+        st.flags.riverActivitiesDone = [];
+      },
+      next: "spring_camping_river_hub"
+    },
+
+    spring_camping_river_hub: {
+      bg: "river",
+      music: "summer",
+      clearStage: true,
+      lines: (st) => {
+        const count = (st.flags.riverActivitiesDone || []).length;
+        return [
+          {
+            protagMood: L("Сонячні забави!", "Sunlit River Fun!"),
+            text: count === 0
+              ? L(
+                  "Сонце виблискує на бірюзовій воді, сміх лунає над уральськими соснами! Чим зайнятися спершу на нашому річковому пляжі? (Встигнете обрати дві розваги до заходу сонця!)",
+                  "Sunlight glitters across turquoise rapids while laughter rings through the Ural pines! Which riverside adventure should we jump into first? (You have time for two activities before sunset!)"
+                )
+              : L(
+                  "Сонце ще високо над соснами — встигнемо ще на одну веселу розвагу біля річки, перш ніж розпалювати вечірнє багаття!",
+                  "The sun is still bright above the pines—just enough time for one more riverside adventure before evening campfire!"
+                )
+          }
+        ];
+      },
+      choicePrompt: () => L("РІЧКОВИЙ ПЛЯЖ — Оберіть водяну гру, риболовлю чи волейбол!", "RIVER COVE — Choose Splash Games, Fishing, or Water Volleyball!"),
+      choices: (st) => {
+        const done = st.flags.riverActivitiesDone || [];
+        const uk = window.LANG === "uk";
+        const opts = [];
+        if (!done.includes("splash")) {
+          opts.push({
+            cardImg: "assets/cg/cg_river_splash_girls.jpg",
+            cardSub: uk ? "Валерія, Дар'я і Клава у бризках!" : "Valeria, Darya & Klava Splash Battle!",
+            label: uk ? "💦 Водяна битва та веселі бризки!" : "💦 All-Out River Splash Fight!",
+            onSelect: (s) => { s.flags.riverActivitiesDone.push("splash"); },
+            next: "river_act_splash"
+          });
+        }
+        if (!done.includes("fishing")) {
+          opts.push({
+            cardImg: "assets/cg/cg_river_fishing_cozy.jpg",
+            cardSub: uk ? "Софія, Ніно, Марта й кіт Шредінгер" : "Sofiya, Nino, Marta & Schrödinger",
+            label: uk ? "🎣 Затишна риболовля з бамбуковими вудками" : "🎣 Cozy Bamboo Pier Fishing & Cat Watch",
+            onSelect: (s) => { s.flags.riverActivitiesDone.push("fishing"); },
+            next: "river_act_fishing"
+          });
+        }
+        if (!done.includes("volleyball")) {
+          opts.push({
+            cardImg: "assets/cg/cg_river_volleyball_games.jpg",
+            cardSub: uk ? "Дар'я, Ніно, Гена, Раджеш і Валерія" : "Darya, Nino, Gena, Raj & Valeria",
+            label: uk ? "🏐 Водний волейбол і перегони на плоті!" : "🏐 River Water-Volleyball & Raft Race!",
+            onSelect: (s) => { s.flags.riverActivitiesDone.push("volleyball"); },
+            next: "river_act_volleyball"
+          });
+        }
+        return opts;
+      }
+    },
+
+    river_act_splash: {
+      bg: "river",
+      music: "comedy",
+      clearStage: true,
+      lines: () => [
+        {
+          cg: "cg_river_splash_girls",
+          speaker: "klava",
+          text: L(
+            "«Тримайся, професоре, на тебе йде чорноморський шторм!» — Клава грайливо хлюпає цілою хвилею райдужних бризок, Дар'я регоче й підіймає фонтан води, а розшаріла Валерія сміється, намагаючись урятувати свої біляві коси й одночасно оббризкати мене у відповідь!",
+            "\"Brace yourself, Professor—Black Sea squall incoming!\" Klava flicks a rainbow arc of sparkling spray, Darya bursts out laughing behind a tidal splash, and a blushing Valeria giggles furiously trying to shield her braids while splashing me right back!"
+          )
+        }
+      ],
+      choices: () => [
+        {
+          cardImg: "assets/chars/valeria_blush.jpg",
+          cardPortrait: true,
+          label: L("Встати щитом перед Валерією від хвилі Клави й зловити її щасливий погляд!", "Shield Valeria from Klava's splash wave & catch her dazzling flustered smile!"),
+          effects: { affection: { valeria: 12, klava: 5, darya: 5 }, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        },
+        {
+          cardImg: "assets/chars/klava_smile.jpg",
+          cardPortrait: true,
+          label: L("Об'єднатися з Клавою й Дар'єю у веселу «водну контратаку» проти всіх!", "Team up with Klava & Darya for a playful splash counter-attack!"),
+          effects: { affection: { klava: 10, darya: 10, valeria: 4 }, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        }
+      ]
+    },
+
+    river_act_fishing: {
+      bg: "river",
+      music: "summer",
+      clearStage: true,
+      lines: () => [
+        {
+          cg: "cg_river_fishing_cozy",
+          speaker: "nino",
+          text: L(
+            "«БАТОНО ПЕТРЕ, КЛЮЄ! ТЯГНИ!» — на сонячній дерев'яній кладці Ніно тріумфально витягає з прозорої води блискучу гірську форель! Поруч Софія ніжно сміється, тримаючи бамбукову вудку, Марта серйозно вивчає червоний поплавок крізь латунні окуляри, а кіт Шредінгер уже опустив пухнасту лапу просто до рибного відерця!",
+            "\"BATONO PETRO, IT'S BITING! PULL!\" On the sunlit timber pier, Nino triumphantly reels a gleaming silver mountain trout out of the crystal current! Beside her Sofiya laughs softly with her bamboo rod, Marta inspects her red cork bobber through brass goggles, and Comrade Schrödinger is already dipping a fluffy paw into the fish bucket!"
+          )
+        }
+      ],
+      choices: () => [
+        {
+          cardImg: "assets/chars/sofiya_smile.jpg",
+          cardPortrait: true,
+          label: L("Сісти поруч із Софією, накрити її плечі сонячною шаллю й тихо ловити рибу разом.", "Sit close beside Sofiya, share the bamboo rod & enjoy quiet sunlit laughter."),
+          effects: { affection: { sofiya: 12, nino: 6, marta: 5 }, rubles: 8, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        },
+        {
+          cardImg: "assets/chars/nino_smile.jpg",
+          cardPortrait: true,
+          label: L("Допомогти Ніно й Марті наловити повне відерце для юшки (і пригостити кота Шредінгера першою рибкою!).", "Help Nino & Marta fill the bucket for campfire fish soup (and toss Comrade Schrödinger the first minnow!)."),
+          effects: { affection: { nino: 12, marta: 10, sofiya: 5 }, rubles: 10, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        }
+      ]
+    },
+
+    river_act_volleyball: {
+      bg: "river",
+      music: "cossack",
+      clearStage: true,
+      lines: () => [
+        {
+          cg: "cg_river_volleyball_games",
+          speaker: "darya",
+          text: L(
+            "«ПРИЙМАЙТЕ ПОДАЧУ, ФІЗИКИ!» — у блискучих бризках Дар'я злітає над водою, посилаючи смугастий пляжний м'яч просто через річку! Гена й Раджеш із реготом стрибають наперебій у воду, Ніно підстрибує від захвату, Марта вболіває з плота, а Валерія в капелюшку сміється, дуючи в суддівський свисток!",
+            "\"RETURN THIS SERVE, PHYSICISTS!\" Leaping out of glittering spray, Darya spikes the striped beach ball straight across the river! Gena and Dr. Rajesh dive wildly in splashing arcs while Nino jumps cheering, Marta waves from the wooden raft, and Valeria laughs behind her brass referee whistle!"
+          )
+        }
+      ],
+      choices: () => [
+        {
+          cardImg: "assets/chars/gena_smile.jpg",
+          cardPortrait: true,
+          label: L("Стрибнути у воду пліч-о-пліч із Геною й Раджешем та витягти вирішальний м'яч!", "Dive into the sparkling spray beside Gena & Dr. Rajesh for the match-winning save!"),
+          effects: { affection: { gena: 12, rajesh: 12, darya: 6 }, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        },
+        {
+          cardImg: "assets/chars/darya_smile.jpg",
+          cardPortrait: true,
+          label: L("Зіграти в команді Дар'ї та Ніно — і відсвяткувати перемогу гучним стрибком із плота!", "Join Darya & Nino's powerhouse squad—and celebrate with a cannonball off the raft!"),
+          effects: { affection: { darya: 12, nino: 10, marta: 6 }, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        }
+      ]
+    },
+
+    spring_camping_river_sunset: {
+      bg: "river",
+      music: "tender",
+      clearStage: true,
+      lines: () => [
+        {
+          cg: "cg_river_sunset_swim",
+          sfx: "heart",
+          speaker: "sofiya",
+          text: L(
+            "Коли сонце сідає за уральські сосни, зафарбовуючи тиху річку золотом і трояндовим світлом, ми всі збираємося на теплій вишитій ковдрі край води. У м'яких рушниках після купання Валерія, Софія, Клава й Ніно розливають пахучий ягідний чай і діляться стиглими персиками: «Якби час міг зупинитися хоч на один такий вечір, Петре...» — шепоче Софія, поки в траві прокидаються перші світлячки.",
+            "As the sun sinks behind the Ural pines turning the ripples amber and rose, everyone gathers on a warm woven blanket along the shore. Wrapped in soft dry towels after swimming, Valeria, Sofiya, Klava, and Nino pour fragrant berry tea and pass golden peaches: \"If only time could pause on one evening just like this, Petro...\" Sofiya murmurs as the first fireflies wake in the grass."
+          )
+        }
+      ],
+      next: "spring_camping_courage_intro"
+    },
+
+    spring_camping_courage_intro: {
+      chapter: () => L("ВЕСНЯНИЙ ПОХІД В УРАЛ • СТЕЖКА ХОРОБРОСТІ", "SPRING URAL CAMPING • TRAIL OF COURAGE"),
+      bg: "ural_forest_camp",
+      music: "mystery",
+      clearStage: true,
+      lines: () => [
+        {
           stage: {
             left: { char: "gena", mood: L("Рюкзак і компас", "Eager Explorer"), emote: "🏕️" },
-            center: { char: "nino", mood: L("Шашлик і вино!", "Picnic Queen"), emote: "🔥" },
+            center: { char: "nino", mood: L("Шашлик і вогнище!", "Campfire Queen"), emote: "🔥" },
             right: { char: "bubnov", mood: L("Гітара й казанок", "Campfire Bard"), emote: "🎸" }
           },
           speaker: "bubnov",
           text: L(
-            "На сосновій галявині між моховими скелями вже стоять брезентові намети, у чорному казанку закипає чай із хвої та м'яти, а кіт Шредінгер велично вилазить просто з Гениного рюкзака! Коли сутінки огортають вікові сосни, Ніно й Клава оголошують традиційне випробування: **«Стежку хоробрості»** до Старого Каменя в лісі!",
-            "In a pine clearing among mossy boulders, canvas tents are pitched, spruce-and-mint tea boils over crackling embers, and Comrade Schrödinger pops regally out of Gena's knapsack! As twilight settles over the towering pines, Nino and Klava declare the classic spring tradition: the **'Trail of Courage'** to the Old Moss Stone deep in the woods!"
+            "Перевдягнувшись у теплі светри біля наметів, команда збирається коло вечірнього багаття, де в казанку вже парує свіжа форелева юшка! Щойно сутінки огортають вікові сосни, Ніно й Клава оголошують традиційне нічне випробування: **«Стежку хоробрості»** до Старого Каменя в лісі!",
+            "Changed back into cozy wool sweaters beside the glowing campfire where fresh trout soup steams in the kettle, the crew gathers as twilight blankets the towering pines. Right on cue, Nino and Klava declare the classic camping rite: the **'Trail of Courage'** to Echo Stone deep in the woods!"
           )
         },
         {

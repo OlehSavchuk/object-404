@@ -362,6 +362,36 @@ window.CG_CATALOG = {
     title: "2:00 AM Article 58 Interrogation",
     img: "assets/cg/cg_nkvd_interrogation.jpg",
     desc: "Blinding brass desk lamp, crimson dossier, and the chill shadow of Kolyma when NKVD Suspicion runs dangerously high."
+  },
+  cg_river_swim_ensemble: {
+    id: "cg_river_swim_ensemble",
+    title: "Ural River Cove: Vintage Swimsuit Day!",
+    img: "assets/cg/cg_river_swim_ensemble.jpg",
+    desc: "Sun-warmed turquoise mountain water, vintage 1940s swimwear, beach balls, watermelon, and Comrade Schrödinger watching butterflies on a warm boulder."
+  },
+  cg_river_splash_girls: {
+    id: "cg_river_splash_girls",
+    title: "River Splash Fight: Valeria, Darya & Klava!",
+    img: "assets/cg/cg_river_splash_girls.jpg",
+    desc: "Glittering river spray, sunlit rainbows, and giggling chaos as Valeria, Darya, and Klava declare an all-out water battle!"
+  },
+  cg_river_fishing_cozy: {
+    id: "cg_river_fishing_cozy",
+    title: "Bamboo Fishing Pier: Sofiya, Nino, Marta & Cat",
+    img: "assets/cg/cg_river_fishing_cozy.jpg",
+    desc: "Nino reels in a silver mountain trout while Sofiya smiles serenely, Marta examines a bobber through brass goggles, and Comrade Schrödinger eyes the fish bucket!"
+  },
+  cg_river_volleyball_games: {
+    id: "cg_river_volleyball_games",
+    title: "River Water-Volleyball & Raft Race!",
+    img: "assets/cg/cg_river_volleyball_games.jpg",
+    desc: "Darya spikes the striped beach ball while Nino cheers, Gena and Dr. Rajesh dive in the spray, and Valeria blows the referee whistle!"
+  },
+  cg_river_sunset_swim: {
+    id: "cg_river_sunset_swim",
+    title: "Golden-Hour Riverbank Towel & Tea Picnic",
+    img: "assets/cg/cg_river_sunset_swim.jpg",
+    desc: "Amber sunset light across calm ripples as Valeria, Sofiya, Klava, and Nino share warm berry tea, peaches, and laughter on a woven riverbank blanket."
   }
 };
 
