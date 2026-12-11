@@ -172,6 +172,19 @@
             next: availCozy.id
           });
         }
+        (window.MAX_LOVE_ROUTES || []).forEach((ml) => {
+          const aff = (st.affection && st.affection[ml.id]) || 0;
+          const res = (st.resentment && st.resentment[ml.id]) || 0;
+          if (aff >= 90 && res < 3 && !(st.flags && st.flags["maxLove_" + ml.id])) {
+            list.unshift({
+              label: uk
+                ? `💞 100💗 Таємний вечір серця: ${ml.uk} (Відкрити ексклюзивний CG!)`
+                : `💞 100💗 Secret Heart-Bond Night: ${ml.en} (Unlock Max-Love CG!)`,
+              tag: uk ? "100💗 Ексклюзивний CG ✨" : "100💗 Exclusive CG ✨",
+              next: ml.scene
+            });
+          }
+        });
         return list;
       }
     },

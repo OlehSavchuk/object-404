@@ -738,11 +738,14 @@
         const rivalId = window.RIVAL_PAIRS && window.RIVAL_PAIRS[c.id];
         const rivalMeta = rivalId ? getCharMeta(rivalId) : null;
         const statusClass = estranged ? "estranged" : loyal ? "loyal" : "risk";
+        const hasMaxCg = getList("cgs").includes(`cg_max_${c.id}`);
         const statusText = estranged
           ? (isUk() ? "🥶 Ображена" : "🥶 Estranged")
-          : loyal
-            ? tUI("loyalTag")
-            : `<45💗${res > 0 ? " ⚡".repeat(Math.min(2, res)) : ""}`;
+          : hasMaxCg
+            ? "💞 100💗 CG"
+            : loyal
+              ? tUI("loyalTag")
+              : `<45💗${res > 0 ? " ⚡".repeat(Math.min(2, res)) : ""}`;
         const row = document.createElement("div");
         row.className = "aff-row";
         row.innerHTML = `
@@ -1143,6 +1146,18 @@
   function triggerEnding(endingId) {
     window.audio.sfxStamp();
     addUnique("endings", endingId);
+    const endToHero = {
+      valeria_end: "valeria",
+      sofiya_end: "sofiya",
+      darya_end: "darya",
+      marta_end: "marta",
+      klava_end: "klava",
+      nino_end: "nino"
+    };
+    const hId = endToHero[endingId];
+    if (hId && (state.affection[hId] || 0) >= 85) {
+      addUnique("cgs", `cg_max_${hId}`);
+    }
 
     const baseMeta = window.ENDINGS_CATALOG[endingId] || {
       title: "Classified Dossier Closed",
@@ -1404,16 +1419,35 @@
     for (const id of Object.keys(window.CG_CATALOG)) {
       const cg = getCgMeta(id);
       const unlocked = cgsSeen.includes(id) || id === "cover_art";
-      html += `
-        <div class="gallery-tile" data-zoom="${cg.img}">
-          <img src="${cg.img}" alt="${cg.title}" />
-          <div style="font-weight:700;color:var(--gold-light);font-size:0.9rem;">${cg.title}</div>
-          <div style="font-size:0.75rem;color:#82ccdd;margin:2px 0 4px;">${
-            unlocked ? (uk ? "✓ Відкрито у сюжеті" : "✓ Witnessed in Story") : uk ? "Перегляд доступний" : "Preview Available"
-          }</div>
-          <div style="font-size:0.78rem;color:var(--text-muted);">${cg.desc}</div>
-        </div>
-      `;
+      if (cg.maxLove && !unlocked) {
+        const hMeta = cg.heroineId ? getCharMeta(cg.heroineId) : null;
+        const hName = hMeta ? hMeta.shortName : "";
+        html += `
+          <div class="gallery-tile" style="cursor:default;border-color:rgba(232,67,147,0.45);background:linear-gradient(135deg,rgba(40,18,36,0.75),rgba(18,16,28,0.85));">
+            <div style="height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:rgba(0,0,0,0.45);border:1px dashed rgba(232,67,147,0.5);">
+              <span style="font-size:2.2rem;">🔒💞</span>
+              <span style="font-family:var(--font-mono);font-size:0.76rem;color:#ff9ff3;">100💗 ${uk ? "ТАЄМНИЙ АРТ" : "SECRET MAX-LOVE CG"}</span>
+            </div>
+            <div style="font-weight:700;color:#ff9ff3;font-size:0.9rem;margin-top:6px;">${cg.title}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${
+              uk
+                ? `Досягніть максимуму симпатії (90–100💗) із ${hName}, щоб відкрити таємну романтичну сцену й цей арт!`
+                : `Reach Max Love (90–100💗) with ${hName} to unlock her secret Heart-Bond scene and this exclusive CG!`
+            }</div>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="gallery-tile" data-zoom="${cg.img}">
+            <img src="${cg.img}" alt="${cg.title}" />
+            <div style="font-weight:700;color:var(--gold-light);font-size:0.9rem;">${cg.title}</div>
+            <div style="font-size:0.75rem;color:${cg.maxLove ? "#ff9ff3" : "#82ccdd"};margin:2px 0 4px;">${
+              unlocked ? (cg.maxLove ? (uk ? "💞 Відкрито на 100💗!" : "💞 Unlocked at 100💗!") : (uk ? "✓ Відкрито у сюжеті" : "✓ Witnessed in Story")) : uk ? "Перегляд доступний" : "Preview Available"
+            }</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${cg.desc}</div>
+          </div>
+        `;
+      }
     }
 
     html += `</div><h3 style="color:#f4c095;font-family:var(--font-mono);font-size:0.9rem;margin-top:18px;">🥟 ${

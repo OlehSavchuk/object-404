@@ -229,6 +229,54 @@ window.CG_CATALOG = {
     title: "Winter Pact of Solidarity in the 1775 Crypt",
     img: "assets/cg/cg_krutov_noir.jpg",
     desc: "Gathered around a warm brass oil lantern beneath the cyan crystals of the 1775 catacombs, Petro, Prof. Berger, Sofiya, and Valeria seal away a dangerous secret together to protect their people through the winter."
+  },
+  cg_max_valeria: {
+    id: "cg_max_valeria",
+    maxLove: true,
+    heroineId: "valeria",
+    title: "100💗 Max Love: Valeria's Candlelit Heart-Bond",
+    img: "assets/cg/cg_max_valeria.jpg",
+    desc: "Unlocked at Max Love with Valeria — silver-blonde hair unbraided beside the glowing stove as walls melt away in quiet winter intimacy."
+  },
+  cg_max_sofiya: {
+    id: "cg_max_sofiya",
+    maxLove: true,
+    heroineId: "sofiya",
+    title: "100💗 Max Love: Sofiya's Jasmine Conservatory",
+    img: "assets/cg/cg_max_sofiya.jpg",
+    desc: "Unlocked at Max Love with Sofiya — loose chestnut waves, white jasmine blossoms, and a tender twilight embrace."
+  },
+  cg_max_darya: {
+    id: "cg_max_darya",
+    maxLove: true,
+    heroineId: "darya",
+    title: "100💗 Max Love: Darya's Warm Cedar Banya",
+    img: "assets/cg/cg_max_darya.jpg",
+    desc: "Unlocked at Max Love with Darya — rosy from birch steam in an embroidered linen towel, sharing a shy forehead-to-forehead embrace."
+  },
+  cg_max_marta: {
+    id: "cg_max_marta",
+    maxLove: true,
+    heroineId: "marta",
+    title: "100💗 Max Love: Marta Beneath Midnight Aurora",
+    img: "assets/cg/cg_max_marta.jpg",
+    desc: "Unlocked at Max Love with Marta — curled up in Petro's oversized white shirt under violet aurora light, holding his hand to her cheek."
+  },
+  cg_max_klava: {
+    id: "cg_max_klava",
+    maxLove: true,
+    heroineId: "klava",
+    title: "100💗 Max Love: Klava's Emerald Velvet Blues",
+    img: "assets/cg/cg_max_klava.jpg",
+    desc: "Unlocked at Max Love with Klava — tumbling dark waves, emerald satin dress, and a slow sultry smile beside X-ray jazz."
+  },
+  cg_max_nino: {
+    id: "cg_max_nino",
+    maxLove: true,
+    heroineId: "nino",
+    title: "100💗 Max Love: Nino's Candlelit Saperavi Toast",
+    img: "assets/cg/cg_max_nino.jpg",
+    desc: "Unlocked at Max Love with Nino — crimson shawl off one shoulder, warm Saperavi glow, and a quiet cellar embrace."
   }
 };
 
