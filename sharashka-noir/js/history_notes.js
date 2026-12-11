@@ -169,5 +169,21 @@ window.HISTORICAL_NOTES = {
     title: "A Foreign Player's Guide: Vyshyvanka, Borscht, Salo & Banya",
     category: "Cultural Primer for International Readers",
     summary: "New to Eastern European culture? A 'vyshyvanka' is a traditional Ukrainian embroidered shirt whose geometric patterns vary by region; 'borscht' (recognized by UNESCO as Ukrainian intangible cultural heritage) is a rich ruby beet-and-cabbage soup served with garlic buns ('pampushky'); 'salo' is cured pork fatback eaten thinly sliced with dark rye bread and garlic for winter warmth; 'khachapuri' is Georgia's famous boat-shaped melted-cheese bread; and a 'banya' is a wood-heated steam bathhouse using fragrant steamed birch branches ('veniki')."
+  },
+  national_dress_gala: {
+    id: "national_dress_gala",
+    wikiGroup: "culture",
+    img: "assets/cg/cg_theater_national_dress_ensemble.jpg",
+    title: "Traditional National Dress & Wartime Cultural Concerts",
+    category: "Cultural Heritage • Ukraine, Georgia, Bohemia & Bengal",
+    summary: "During WWII, Soviet Palaces of Culture frequently staged benefit concerts for wounded soldiers under the banner of 'Friendship of Peoples,' giving displaced communities a rare sanctioned venue to wear authentic heritage attire: Ukrainian regional 'vyshyvankas' (embroidered linen shirts paired with 'plakhta' skirts, 'kersetka' bodices, and coral 'namysto' beads), Georgia's graceful velvet 'kartuli kaba' gown with 'chikhtikopi' and lace 'mandili' veil, Czech/Moravian 'kroj' with puffed sleeves and laced bodices, Bengal's festive silk 'panjabi' (kurta) and 'dhoti,' and Eastern European Ashkenazi Klezmer violin traditions."
+  },
+  ukrainian_kalyna: {
+    id: "ukrainian_kalyna",
+    wikiGroup: "culture",
+    img: "assets/bg/kalyna_lake_sunset.jpg",
+    title: "Kalyna (Viburnum opulus) in Ukrainian Culture",
+    category: "Ukrainian Folklore & Botany",
+    summary: "The guelder-rose bush ('kalyna', Viburnum opulus) is one of Ukraine's most enduring cultural symbols, celebrated in folk songs and Taras Shevchenko's poetry. Botanically hardy across Eastern Europe, it blooms in late spring (May–June) with snowy-white lace-like flower clusters near rivers and lakes, and bears glowing ruby-red berries that cling to the branches deep into winter snow—symbolizing home, endurance, family roots, and love."
   }
 };

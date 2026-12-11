@@ -27,8 +27,9 @@
     { key: "shooting_gallery", x: 87, y: 49, icon: "🎯", uk: "Тир і Газировка", en: "Shooting & Soda" },
     { key: "cinema", x: 71, y: 65, icon: "🎬", uk: "Кінозал БК", en: "Velvet Cinema" },
     { key: "town", x: 87, y: 65, icon: "🚋", uk: "Трамвай №4", en: "Streetcar No. 4" },
-    { key: "park", x: 73, y: 82, icon: "⛸️", uk: "Ковзанка / Парк", en: "Skating / Park" },
-    { key: "river", x: 88, y: 82, icon: "🏞️", uk: "Річка Чусова", en: "Chusovaya River" }
+    { key: "park", x: 70, y: 82, icon: "⛸️", uk: "Ковзанка / Парк", en: "Skating / Park" },
+    { key: "kalyna_sunset", x: 80, y: 74, icon: "🌸", uk: "Калиновий берег", en: "Kalyna Shore" },
+    { key: "river", x: 90, y: 83, icon: "🏞️", uk: "Річка Чусова", en: "Chusovaya River" }
   ];
 
   window.openInteractiveMap = function (state, onPickChar, onPickVenue, onPickCozy) {
@@ -37,6 +38,7 @@
     const subtitle = document.getElementById("map-subtitle");
     if (!modal || !board) return;
 
+    const isSpring = (state.week || 1) >= 19;
     const isSummer = (state.week || 1) >= 21;
     const isWeekdayHub = state.sceneId === "week_weekday_hub";
     const isVenueHub = state.sceneId === "week_date_venue_hub";
@@ -75,9 +77,9 @@
     });
 
     TOWN_PINS.forEach((tp) => {
-      const lockedSummer = tp.key === "river" && !isSummer;
+      const lockedSeason = (tp.key === "river" && !isSummer) || (tp.key === "kalyna_sunset" && !isSpring);
       html += `
-        <button type="button" class="map-town-pin ${isVenueHub && !lockedSummer ? "clickable" : ""}" data-map-venue="${tp.key}" style="left:${tp.x}%;top:${tp.y}%;opacity:${lockedSummer ? 0.45 : 1};">
+        <button type="button" class="map-town-pin ${isVenueHub && !lockedSeason ? "clickable" : ""}" data-map-venue="${tp.key}" style="left:${tp.x}%;top:${tp.y}%;opacity:${lockedSeason ? 0.45 : 1};">
           <span>${tp.icon}</span>
           <small>${L(tp.uk, tp.en)}</small>
         </button>
@@ -109,6 +111,7 @@
       btn.addEventListener("click", () => {
         if (!isVenueHub) return;
         if (btn.dataset.mapVenue === "river" && !isSummer) return;
+        if (btn.dataset.mapVenue === "kalyna_sunset" && !isSpring) return;
         modal.classList.add("hidden");
         onPickVenue(btn.dataset.mapVenue);
       });
@@ -155,6 +158,7 @@
           { done: wk > 12, uk: "Тиж. 12: Новий рік, ключ Кравчука та Святвечір", en: "Wk 12: Kyiv Key & Sviatyi Vechir Supper" },
           { done: !!fl.branchWinterDone || wk > 14, uk: `Тиж. 14: Зимова розвилка (${fl.branchWinter === "town_night" ? "Ніч у місті" : fl.branchWinter === "deep_crypt" ? "Катакомби з котом" : "Не обрано"})`, en: `Wk 14: Winter Exclusive Split (${fl.branchWinter || "Open"})` },
           { done: wk > 16, uk: "Тиж. 16: Ревізія Крутова та Обітниця в крипті 1775 р.", en: "Wk 16: Krutov Audit & 1775 Crypt Pact", cp: "cp_jan" },
+          { done: !!fl.theaterNationalDressDone || wk > 17, uk: "Тиж. 17: Вечір національних костюмів у Театрі 🎭", en: "Wk 17: Palace of Culture National Dress Gala 🎭" },
           { done: !!fl.noirCoverup1Done || wk > 18, uk: "Тиж. 18: Ревізор Морозов і спільне алібі", en: "Wk 18: Inspector Morozov Cover-Up" },
           { done: wk > 20, uk: "Тиж. 20: Масниця (Колодій) і весняна телеграма", en: "Wk 20: Maslianytsia Bonfire & Spring Dispatch" }
         ]
@@ -167,6 +171,7 @@
         cpEn: "🌻 Jump to Summer",
         nodes: [
           { done: !!fl.springCampingDone || wk > 21, uk: "Тиж. 21: Весняний похід в Урал і Стежка хоробрості 🏕️", en: "Wk 21: Spring Ural Forest Camping & Courage Test 🏕️" },
+          { done: !!fl.springKalynaDone || wk > 22, uk: "Тиж. 22: Калиновий берег на заході сонця 🌸🌅", en: "Wk 22: Spring Kalyna Blossoms Sunset Date 🌸🌅" },
           { done: !!fl.branchSummerDone || wk > 23, uk: `Тиж. 23: Літня розвилка (${fl.branchSummer === "river_fest" ? "Річковий пікнік" : fl.branchSummer === "observatory" ? "Гірська обсерваторія" : "Не обрано"})`, en: `Wk 23: Summer Exclusive Split (${fl.branchSummer || "Open"})` },
           { done: !!fl.noirMoleShowdownDone || wk > 24, uk: `Тиж. 24: Таємниця «Сови» (${fl.moleUnmasked ? "✓ Врятовано!" : `${state.moleClues || 0}/3 доказів`})`, en: `Wk 24: Unmasking 'Sova' (${fl.moleUnmasked ? "✓ Redeemed!" : `${state.moleClues || 0}/3 clues`})` },
           { done: wk >= 28, uk: "Тиж. 28: Ніч на Івана Купала — Фінальний вибір!", en: "Wk 28: Ivana Kupala Midnight Finale!", cp: "cp_kupala" }

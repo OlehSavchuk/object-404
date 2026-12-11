@@ -429,6 +429,18 @@
         const uk = isUk();
         const venues = [];
 
+        if (st.week >= 19) {
+          venues.push({
+            key: "kalyna_sunset",
+            bgImg: "assets/bg/kalyna_lake_sunset.jpg",
+            cost: 0,
+            icon: "🌸",
+            nameEn: "Kalyna Shore at Sunset",
+            nameUk: "Калиновий берег (Захід сонця)",
+            subEn: "Blooming kalyna & sunset over the lake",
+            subUk: "Білий цвіт калини й захід над озером"
+          });
+        }
         if (st.week >= 21) {
           venues.push({
             key: "river",
@@ -542,7 +554,7 @@
 
         return venues.map((v) => {
           const dateId = `date_${pid}_${v.key}`;
-          const genericNew = ["dancefloor", "photo_atelier", "chess_park", "shooting_gallery"].includes(v.key)
+          const genericNew = ["kalyna_sunset", "dancefloor", "photo_atelier", "chess_park", "shooting_gallery"].includes(v.key)
             ? `date_any_${v.key}`
             : null;
           const seen = !!(st.completedDates && st.completedDates[dateId]);
@@ -742,9 +754,11 @@
         if (st.week === 13 && !st.flags.voaBbcDone) return "event_voa_bbc_1943";
         if (st.week === 14 && !st.flags.branchWinterDone) return "branch_winter_split";
         if (st.week === 16) return "milestone_jan_krutov";
+        if (st.week === 17 && !st.flags.theaterNationalDressDone) return "event_theater_national_dress";
         if (st.week === 18 && !st.flags.noirCoverup1Done) return "noir_investigation_coverup";
         if (st.week === 20) return "festival_maslianytsia";
         if (st.week === 21 && !st.flags.springCampingDone) return "spring_ural_camping";
+        if (st.week === 22 && !st.flags.springKalynaDone) return "event_spring_kalyna_sunset";
         if (st.week === 23 && !st.flags.branchSummerDone) return "branch_summer_split";
         if (st.week === 24 && !st.flags.noirMoleShowdownDone) return "noir_mole_showdown";
         if (st.week >= 28) return "festival_ivana_kupala";

@@ -130,6 +130,11 @@ window.BACKGROUNDS = {
     url: "assets/bg/ural_forest_camp.jpg",
     title: "Ural Mountain Pine Forest — Spring Camp",
     particles: "embers"
+  },
+  kalyna_lake_sunset: {
+    url: "assets/bg/kalyna_lake_sunset.jpg",
+    title: "Kalyna Shore Outside the Monastery — Spring Sunset",
+    particles: "dust"
   }
 };
 
@@ -416,6 +421,24 @@ window.CG_CATALOG = {
     title: "Grand Banya Chaos: Sofiya, Marta, Klava & Nino!",
     img: "assets/cg/cg_banya_all_four.jpg",
     desc: "The ultimate schedule mix-up: all four heroines reacting in four completely different ways across the warm cedar steam from unshakeable Bolbochan!"
+  },
+  cg_theater_backstage_dress: {
+    id: "cg_theater_backstage_dress",
+    title: "Palace of Culture Backstage: National Dresses",
+    img: "assets/cg/cg_theater_backstage_dress.jpg",
+    desc: "Warm tungsten dressing-room glow as Valeria in her Kyiv vyshyvanka adjusts Nino's Georgian mandili veil, Marta fastens her Prague kroj brooch beside Sofiya, and Dr. Rajesh brings tea in his Bengali silk panjabi."
+  },
+  cg_theater_national_dress_ensemble: {
+    id: "cg_theater_national_dress_ensemble",
+    title: "Theater Gala Curtain Call: Friendship of Peoples",
+    img: "assets/cg/cg_theater_national_dress_ensemble.jpg",
+    desc: "Taking a radiant, dignified bow together in authentic Ukrainian vyshyvankas, Georgian kartuli kaba, Prague Bohemian kroj, and Bengali silk panjabi before a standing ovation!"
+  },
+  cg_kalyna_sunset_date: {
+    id: "cg_kalyna_sunset_date",
+    title: "Spring Sunset Beneath the Blossoming Kalyna",
+    img: "assets/cg/cg_kalyna_sunset_date.jpg",
+    desc: "Snowy-white Ukrainian kalyna blossoms overhanging the golden sunset lake, two steaming tea glasses on an embroidered rushnyk, and quiet peace by the water."
   }
 };
 
