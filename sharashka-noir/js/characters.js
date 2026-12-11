@@ -392,6 +392,12 @@ window.CG_CATALOG = {
     title: "Golden-Hour Riverbank Towel & Tea Picnic",
     img: "assets/cg/cg_river_sunset_swim.jpg",
     desc: "Amber sunset light across calm ripples as Valeria, Sofiya, Klava, and Nino share warm berry tea, peaches, and laughter on a woven riverbank blanket."
+  },
+  cg_river_boys_krutov: {
+    id: "cg_river_boys_krutov",
+    title: "Boys' River Swim & Krutov's Cringe Swim-Ring!",
+    img: "assets/cg/cg_river_boys_krutov.jpg",
+    desc: "Bolbochan, Chumak, Ostap, Gena, and Dr. Rajesh enjoy the Ural river in vintage trunks while pompous Academician Krutov slips on a mossy rock in an absurd 1910s striped bathing singlet and inflatable swim ring!"
   }
 };
 

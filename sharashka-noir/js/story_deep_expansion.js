@@ -1285,8 +1285,49 @@
             next: "river_act_volleyball"
           });
         }
+        if (!done.includes("boys_krutov")) {
+          opts.push({
+            cardImg: "assets/cg/cg_river_boys_krutov.jpg",
+            cardSub: uk ? "Чумак, Остап, Гена, Раджеш і крінжовий Крутов!" : "Chumak, Ostap, Gena, Raj & Cringe Krutov!",
+            label: uk ? "🤣 Чоловічий заплив і «гідродинаміка» Крутова" : "🤣 Boys' River Swim & Krutov's Cringe Float!",
+            onSelect: (s) => { s.flags.riverActivitiesDone.push("boys_krutov"); },
+            next: "river_act_boys_krutov"
+          });
+        }
         return opts;
       }
+    },
+
+    river_act_boys_krutov: {
+      bg: "river",
+      music: "comedy",
+      clearStage: true,
+      lines: () => [
+        {
+          cg: "cg_river_boys_krutov",
+          speaker: "krutov",
+          text: L(
+            "«НЕ СМІЯТИСЯ! ЦЕ НАУКОВА ПЕРЕВІРКА ПЛАВУЧОСТІ!» — на протилежному березі раптом виринає блідий московський кар'єрист **академік Крутов** у безглуздому смугастому трико 1910 року, велетенському надувному колі на животі та з прищіпкою на носі! Щойно він підіймає палець із лекцією про «пролетарський закон Архімеда», як із хлюпотом послизається на моховому камені — доки Чумак, Остап, Гена й Раджеш регочуть аж до сліз, а я зберігаю незворушні вуса!",
+            "\"STOP LAUGHING! THIS IS AN OFFICIAL BUOYANCY INSPECTION!\" Across the cove appears pale Moscow careerist **Academician Krutov** squeezed into an absurd 1910s horizontal-striped Victorian bathing singlet, an oversized inflatable swim ring, and a clothespin on his nose! Mid-lecture on 'proletarian Archimedes principles,' he slips spectacularly on a mossy stone—sending Chumak, Ostap, Gena, and Dr. Rajesh into roaring tears of laughter while I raise one aristocratic eyebrow!"
+          )
+        }
+      ],
+      choices: () => [
+        {
+          cardImg: "assets/chars/rajesh_smile.jpg",
+          cardPortrait: true,
+          label: L("По-джентльменськи підтримати Раджеша й Остапа, сухо зауваживши: «Блискуча демонстрація центру тяжіння, академіку!»", "Trade grins with Dr. Rajesh & Ostap and deadpan: \"A textbook demonstration of unstable equilibrium, Academician!\""),
+          effects: { affection: { rajesh: 12, gena: 8 }, dignity: 10, suspicion: -4, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        },
+        {
+          cardImg: "assets/chars/taras.jpg",
+          cardPortrait: true,
+          label: L("Дати Чумаку й Гені влаштувати гігантську хвилю просто під рятівне коло Крутова!", "Let Starshina Chumak & Gena launch a colossal splash wave straight under Krutov's swim ring!"),
+          effects: { affection: { gena: 12, rajesh: 8 }, battalion: 10, suspicion: 3, noRivalry: true },
+          next: (st) => ((st.flags.riverActivitiesDone || []).length >= 2 ? "spring_camping_river_sunset" : "spring_camping_river_hub")
+        }
+      ]
     },
 
     river_act_splash: {
