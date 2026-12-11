@@ -44,8 +44,19 @@
       onEnter: (st) => {
         st.chapter = weekLabel(st.week);
       },
-      lines: (st) => [
-        {
+      lines: (st) => {
+        const out = [];
+        const disp = window.FRONTLINE_DISPATCHES && window.FRONTLINE_DISPATCHES[st.week];
+        if (disp) {
+          out.push({
+            bg: "barracks",
+            music: "tension",
+            note: disp.note,
+            protagMood: isUk() ? "Зведення з фронту" : "Frontline Radio Bulletin",
+            text: isUk() ? disp.uk : disp.en
+          });
+        }
+        out.push({
           bg: seasonalMonasteryBg(st.week),
           music: st.week >= 21 ? "summer" : "lab",
           protagMood: isUk()
@@ -66,8 +77,9 @@
                 : st.week >= 9
                   ? `${weekLabel(st.week)}. Deep winter snow blankets the monastery domes as warm lantern light spills onto the courtyard and Bimba-1 hums at ${st.bimba}%. Who should I spend my weekday hours with?`
                   : `${weekLabel(st.week)}. Golden autumn birch leaves whirl across St. Nicholas Monastery courtyard while Bimba-1 hums at ${st.bimba}% readiness. Who should I spend my weekday shifts talking to?`
-        }
-      ],
+        });
+        return out;
+      },
       choicePrompt: () =>
         isUk()
           ? "БУДНІ У ШАРАШЦІ — Оберіть, до кого завітати на розмову!"
@@ -260,25 +272,68 @@
       bg: "town",
       music: "jazz",
       clearStage: true,
-      lines: (st) => [
-        {
-          bg: st.week >= 21 ? "river" : "town",
-          protagMood: isUk() ? "Чепурний вигляд" : "Brushing Coat Lapels",
-          text: isUk()
-            ? st.week >= 21
-              ? `Недільний ранок сяє літнім золотом! Відкрито перепустки до **Зарічного-404, пристані на річці Чусовій та кедрової бані** (у кишені ${st.rubles} рублів). Кого запросити на недільне побачення?`
-              : `Недільний ранок над **закритим містом Зарічний-404**! Відкрито вихідні перепустки у місто та теплу кедрову баню (у кишені ${st.rubles} рублів). Кого запросити на прогулянку сьогодні?`
-            : st.week >= 21
-              ? `Sunday morning blazes golden and warm! Weekend passes to **Zarechny-404, the Chusovaya River Pier, and the Cedar Banya** are open (${st.rubles} Rubles in pocket). Who should I invite out today?`
-              : `Sunday morning dawns crisp over **Closed Town Zarechny-404**! Escorted weekend passes—and the warm Cedar Banya—are open (${st.rubles} Rubles in pocket). Who should I invite out today?`
+      lines: (st) => {
+        if ((st.suspicion || 0) >= 80) {
+          return [
+            {
+              bg: "courtyard",
+              music: "crisis",
+              sfx: "stamp",
+              protagMood: isUk() ? "Карантин НКВС!" : "NKVD Lockdown!",
+              text: isUk()
+                ? `🚨 **ОСОБЛИВИЙ РЕЖИМ НКВС (Підозра ${st.suspicion}%)!** Через критичну загрозу арешту за статтею 58 усі вихідні перепустки до Зарічного-404 **АКТУАЛЬНО СКАСОВАНО**! Вартові біля брами не випускають мене з території — треба терміново збити підозру, доки не підписали етап на Колиму!`
+                : `🚨 **ARTICLE 58 NKVD LOCKDOWN (Suspicion ${st.suspicion}%)!** Because your GULAG arrest file is nearly complete, **all Sunday weekend passes to Zarechny-404 have been REVOKED**! Armed sentries bar the gate—you must urgently lower suspicion before the Kolyma warrant is signed!`
+            }
+          ];
         }
-      ],
-      choicePrompt: () =>
-        isUk()
+        return [
+          {
+            bg: st.week >= 21 ? "river" : "town",
+            protagMood: isUk() ? "Чепурний вигляд" : "Brushing Coat Lapels",
+            text: isUk()
+              ? st.week >= 21
+                ? `Недільний ранок сяє літнім золотом! Відкрито перепустки до **Зарічного-404, пристані на річці Чусовій та кедрової бані** (у кишені ${st.rubles} рублів). Кого запросити на недільне побачення?`
+                : `Недільний ранок над **закритим містом Зарічний-404**! Відкрито вихідні перепустки у місто та теплу кедрову баню (у кишені ${st.rubles} рублів). Кого запросити на прогулянку сьогодні?`
+              : st.week >= 21
+                ? `Sunday morning blazes golden and warm! Weekend passes to **Zarechny-404, the Chusovaya River Pier, and the Cedar Banya** are open (${st.rubles} Rubles in pocket). Who should I invite out today?`
+                : `Sunday morning dawns crisp over **Closed Town Zarechny-404**! Escorted weekend passes—and the warm Cedar Banya—are open (${st.rubles} Rubles in pocket). Who should I invite out today?`
+          }
+        ];
+      },
+      choicePrompt: (st) => {
+        if ((st.suspicion || 0) >= 80) {
+          return isUk()
+            ? "🚨 ПЕРЕПУСТКИ СКАСОВАНО — Як терміново уникнути етапу в ГУЛАГ?"
+            : "🚨 PASSES REVOKED — How Will You Defuse the GULAG Warrant?";
+        }
+        return isUk()
           ? "НЕДІЛЬНА ПЕРЕПУСТКА — Крок 1: Кого запрошуєте на побачення?"
-          : "SUNDAY WEEKEND PASS — Step 1: Who Do You Invite Out?",
+          : "SUNDAY WEEKEND PASS — Step 1: Who Do You Invite Out?";
+      },
       choices: (st) => {
         const uk = isUk();
+        if ((st.suspicion || 0) >= 80) {
+          return [
+            {
+              cardImg: "assets/bg/lab.jpg",
+              cardSub: uk ? "Понаднормові креслення під наглядом" : "Supervised Lab Overtime",
+              label: uk ? "☢️ Безвідмовно відпрацювати неділю біля «Бімби-1»" : "☢️ Work Supervised Sunday Overtime on Bimba-1",
+              tag: uk ? "-12% Підозра | +6% Бімба" : "-12% NKVD | +6% Bimba",
+              effects: { suspicion: -12, bimba: 6, compass: -1 },
+              next: "week_end_step"
+            },
+            {
+              cardImg: "assets/chars/valeria.jpg",
+              cardPortrait: true,
+              cardSub: uk ? "Таємно підчистити журнал (-8 руб.)" : "Quietly Scrub the Ledger (-8 Rubles)",
+              label: uk ? "📋 Здати 8 рублів і тихо підчистити протоколи змін" : "📋 Spend 8 Rubles to Quietly Clear Shift Logs",
+              tag: uk ? "-18% Підозра" : "-18% NKVD",
+              condition: () => st.rubles >= 8,
+              effects: { rubles: -8, suspicion: -18 },
+              next: "week_end_step"
+            }
+          ];
+        }
         const isEst = (id) => ((st.resentment && st.resentment[id]) || 0) >= 3 || (st.affection[id] || 0) <= 10;
         const heroines = [
           { id: "valeria", ukText: "Майор Валерія", enText: "Major Valeria", subUk: "Кураторка об'єкта", subEn: "Facility Overseer" },
@@ -628,6 +683,15 @@
         ];
       },
       next: (st) => {
+        if ((st.suspicion || 0) >= 100) return "ending_bad_kolyma";
+        if ((st.suspicion || 0) >= 68 && !st.flags.nkvdCrisisDone) {
+          st.flags.nkvdCrisisDone = true;
+          return "nkvd_article58_crisis";
+        }
+        if ((st.suspicion || 0) >= 82 && !st.flags.nkvdCrisis2Done) {
+          st.flags.nkvdCrisis2Done = true;
+          return "nkvd_article58_crisis";
+        }
         if (st.week === 3 && !st.flags.clash1Done) return "clash_valeria_klava";
         if (st.week === 4) return "milestone_oct_zubov";
         if (st.week === 5 && !st.flags.branchAutumnDone) return "branch_autumn_split";

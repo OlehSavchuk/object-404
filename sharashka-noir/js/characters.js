@@ -584,9 +584,9 @@ window.ENDINGS_CATALOG = {
     summary: "Quarantined behind your secret Kyiv key and guarded by the 312th Battalion, Object-404 and Zarechny-404 became an untouchable four-season paradise of river swims, banya steam, samizdat, and five devoted women."
   },
   bad_kolyma: {
-    title: "Chief Snow-Thermodynamicist of Kolyma",
-    heroine: "Comrade Polar Bear",
-    summary: "NKVD Suspicion hit 100%, shipping you to Arctic Weather Hut #19—where three attentive polar bears attend your Tuesday quantum lectures and your mustache gleams with walrus tallow."
+    title: "Article 58: Transport to Kolyma GULAG",
+    heroine: "Stolypin Railcar East",
+    summary: "NKVD Suspicion reached 100%. Arrested at 3:00 AM under Article 58 for sabotage and 'Ukrainian bourgeois nationalism,' you were sent east toward Kolyma—a grim reminder of how thin the margin of survival is inside Stalin's empire."
   },
   nino_end: {
     title: "Saperavi Dawn Over Free Kakheti",

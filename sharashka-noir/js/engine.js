@@ -614,8 +614,20 @@
       window.audio.sfxGeiger();
     }
     if (typeof effects.suspicion === "number" && effects.suspicion !== 0) {
-      state.suspicion = clamp(state.suspicion + effects.suspicion, 0, 100);
-      showToast(`👁️ ${uk ? "Підозра НКВС" : "NKVD Suspicion"} ${effects.suspicion > 0 ? "+" : ""}${effects.suspicion}%`, effects.suspicion > 0 ? "#e63946" : "#2ed573");
+      const prevSusp = state.suspicion;
+      const delta = effects.suspicion > 0 ? Math.max(effects.suspicion + 1, Math.round(effects.suspicion * 1.4)) : effects.suspicion;
+      state.suspicion = clamp(state.suspicion + delta, 0, 100);
+      showToast(
+        `👁️ ${uk ? "Підозра НКВС" : "NKVD Suspicion"} ${delta > 0 ? "+" : ""}${delta}%`,
+        delta > 0 ? "#e63946" : "#2ed573"
+      );
+      if (delta > 0 && state.suspicion >= 85 && prevSusp < 85) {
+        window.audio.sfxStamp();
+        showToast(uk ? "⛓️ СТАТТЯ 58! ОРДЕР НА ГУЛАГ МАЙЖЕ ПІДПИСАНО — ПЕРЕПУСТКИ СКАСОВАНО!" : "⛓️ ARTICLE 58! GULAG WARRANT IMMINENT — TOWN PASSES REVOKED!", "#ff2e44");
+      } else if (delta > 0 && state.suspicion >= 65 && prevSusp < 65) {
+        window.audio.sfxStamp();
+        showToast(uk ? "🚨 ПИЛЬНЕ СЛІДСТВО НКВС! ЩЕ КІЛЬКА НЕОБЕРЕЖНИХ КРОКІВ — І КОЛИМА!" : "🚨 NKVD UNDER INVESTIGATION! ONE MORE SLIP MEANS KOLYMA GULAG!", "#e63946");
+      }
     }
     if (typeof effects.rubles === "number" && effects.rubles !== 0) {
       state.rubles = Math.max(0, state.rubles + effects.rubles);
@@ -624,6 +636,10 @@
     if (typeof effects.samizdat === "number" && effects.samizdat !== 0) {
       state.samizdat = Math.max(0, state.samizdat + effects.samizdat);
       showToast(`📕 ${uk ? "Самвидав" : "Samizdat"} ${effects.samizdat > 0 ? "+" : ""}${effects.samizdat}`, "#82ccdd");
+      if (effects.samizdat > 0 && !(typeof effects.suspicion === "number" && effects.suspicion < 0)) {
+        state.suspicion = clamp(state.suspicion + 4, 0, 100);
+        showToast(uk ? "👁️ Заборонений самвидав! Підозра НКВС +4%" : "👁️ Banned Samizdat Risk! NKVD Suspicion +4%", "#e63946");
+      }
     }
     if (typeof effects.battalion === "number" && effects.battalion !== 0) {
       state.battalion = clamp(state.battalion + effects.battalion, 0, 100);
@@ -687,7 +703,13 @@
     el.barBimba.style.width = `${state.bimba}%`;
     el.valBimba.textContent = `${state.bimba}%${state.phaseKeyInstalled ? "🔑" : ""}`;
     el.barSuspicion.style.width = `${state.suspicion}%`;
-    el.valSuspicion.textContent = `${state.suspicion}%`;
+    const suspPrefix = state.suspicion >= 85 ? "⛓️ " : state.suspicion >= 65 ? "🚨 " : state.suspicion >= 45 ? "⚠️ " : "";
+    el.valSuspicion.textContent = `${suspPrefix}${state.suspicion}%`;
+    el.valSuspicion.classList.toggle("nkvd-danger-val", state.suspicion >= 65);
+    if (el.gameScreen) {
+      el.gameScreen.classList.toggle("nkvd-alert-warn", state.suspicion >= 55 && state.suspicion < 75);
+      el.gameScreen.classList.toggle("nkvd-alert-danger", state.suspicion >= 75);
+    }
     el.valRubles.textContent = `${state.rubles}`;
     el.valSamizdat.textContent = `${state.samizdat}`;
     el.valBattalion.textContent = `${state.battalion}`;

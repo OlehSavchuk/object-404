@@ -90,5 +90,17 @@ window.HISTORICAL_NOTES = {
     title: "Maslianytsia (Kolodiy) & Ivana Kupala Night",
     category: "Ukrainian Tradition",
     summary: "Ancient pre-Christian seasonal rites deeply woven into Ukrainian folk life: spring-welcoming Maslianytsia/Kolodiy celebrated with cheese varenyky, buttered blini, playful bachelor 'kolodka' ribbons, and burning winter's straw effigy; and midsummer Ivana Kupala night, when youths and maidens wear wildflower vinky, float candlelit wreaths on rivers to divine love, leap hand-in-hand over bonfires, and seek the mythical midnight Fern Flower."
+  },
+  bandera_upa_history: {
+    id: "bandera_upa_history",
+    title: "Stepan Bandera, the UPA & NKVD Article 58 (1941–1944)",
+    category: "Ukrainian History",
+    summary: "On June 30, 1941 in Lviv, Stepan Bandera's OUN-B proclaimed the Act of Restoration of the Ukrainian State—prompting the Gestapo to arrest Bandera and imprison him in Sachsenhausen concentration camp until late 1944. Meanwhile across Volyn, Galicia, and the Carpathians, the Ukrainian Insurgent Army (UPA) fought against both Nazi occupation and the returning Soviet regime. Inside the USSR and sharashkas, the NKVD weaponized the label 'Banderite' under Article 58 to send Ukrainian scholars, writers, and villagers straight to 25-year GULAG sentences in Kolyma and Norilsk."
+  },
+  ukraine_front_1943_44: {
+    id: "ukraine_front_1943_44",
+    title: "The Ukrainian Front: Dnipro to Carpathians (1943–1944)",
+    category: "World War II History",
+    summary: "Between October 1943 and July 1944, titanic battles swept across Ukraine: the bloody Dnipro crossings (where hundreds of thousands of hastily mobilized Ukrainian village youths—'Chornosvytnyky'—were sent in without uniforms), the liberation of ruined Kyiv (Nov 6, 1943), the Korsun-Cherkasy encirclement, the liberation of Rivne, Lutsk, and Odessa (April 1944), and the tragic May 1944 Soviet deportation of the entire Crimean Tatar people."
   }
 };

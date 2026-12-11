@@ -1164,29 +1164,40 @@ Object.assign(window.STORY_SCENES, {
     ending: "harem_end"
   },
 
-  // --- COMEDY BAD ENDING: KOLYMA WEATHER HUT ---
+  // --- SERIOUS BAD ENDING: ARTICLE 58 GULAG ARREST & KOLYMA SPECIAL CAMP ---
   ending_bad_kolyma: {
-    chapter: "CASE FILE TERMINATED",
-    bg: "courtyard",
-    music: "comedy",
+    chapter: () => (window.LANG === "uk" ? "⛓️ СТАТТЯ 58 • ЕТАП У ГУЛАГ (КОЛИМА)" : "⛓️ ARTICLE 58 • GULAG TRANSPORT TO KOLYMA"),
+    bg: "monastery_winter",
+    music: "crisis",
     clearStage: true,
-    lines: [
-      {
-        sfx: "stamp",
-        shake: true,
-        protagMood: "Frozen Mustache",
-        protagEmote: "❄️",
-        text: "Alas! NKVD Suspicion reached 100%, and Moscow discovered our beloved Bimba-1 was heating rosehip tea, pressing jazz onto skull X-rays, and locked behind Kyiv polynomials!"
-      },
-      {
-        stage: { center: { char: "valeria", mood: "Exasperated Sigh", emote: "💢" } },
-        speaker: "valeria",
-        text: "\"I burned as many files as I could, Bolbochan—at least I pulled strings so you're running Arctic Weather Hut #19 instead of a mine shaft, you impossible man!\""
-      },
-      {
-        text: "On the bright side, three polar bears now attend my Tuesday quantum lectures, and my mustache remains impeccably waxed with walrus tallow."
-      }
-    ],
+    note: "bandera_upa_history",
+    lines: () => {
+      const uk = window.LANG === "uk";
+      return [
+        {
+          sfx: "stamp",
+          shake: true,
+          protagMood: uk ? "Наручники НКВС" : "In Irons",
+          protagEmote: "⛓️",
+          text: uk
+            ? "О третій годині ночі під вікнами Свято-Миколаївського монастиря гуркоче чорний «воронок». **Підозра НКВС сягнула 100%!** Конвой заходить до барака з червоним ордером, на якому чорнилом виведено: **«СТАТТЯ 58-1а / 58-10 — УКРАЇНСЬКИЙ БУРЖУАЗНИЙ НАЦІОНАЛІЗМ, САБОТАЖ, СИМПАТІЇ ДО БАНДЕРІВСЬКОГО ПІДПІЛЛЯ. 25 РОКІВ КОЛИМИ»**."
+            : "At 3:00 AM a black NKVD prison van rumbles through the snow outside St. Nicholas Monastery. **NKVD Suspicion has reached 100%!** Armed escorts burst in with a crimson warrant stamped: **'ARTICLE 58-1a / 58-10 — UKRAINIAN BOURGEOIS NATIONALISM, SABOTAGE, BANDERITE SYMPATHY. 25 YEARS KOLYMA SPECIAL CAMP.'**"
+        },
+        {
+          stage: { center: { char: "valeria", mood: uk ? "Безсилий відчай" : "Helpless Despair", emote: "💧" } },
+          speaker: "valeria",
+          text: uk
+            ? "У сніговому коридорі Валерія стоїть біла як полотно — її власний наказ анульовано телеграмою з Москви. «Я спалила все, що змогла, Петре... пробач мені...» — шепоче вона, поки конвоїри виводять мене на мороз, а за ґратами тихо плачуть Софія, Ніно й Гена."
+            : "In the snowy corridor Valeria stands pale as frost—her authority overridden by Moscow's telegram. \"I burned every report I could, Petro... forgive me...\" she whispers as the guards push me into the freezing night while Sofiya, Nino, and Gena watch helplessly behind the lit windows."
+        },
+        {
+          clearStage: true,
+          text: uk
+            ? "Залізні двері столыпінського вагона зачиняються з глухим гуркотом, і поїзд бере курс на схід — крізь нескінченну сибірську тайгу до колимських рудників. «Бімба-1» лишається за спиною незавершеною, а в кишені моєї ватянки ховається єдиний зім'ятий клаптик вірша. Свобода й гідність вимагали обережності..."
+            : "The iron door of the Stolypin prison railcar slams shut and the locomotive pulls east across endless Siberian snow toward the gold mines of Kolyma. Bimba-1 stands silent behind you, and only one crumpled scrap of poetry survives sewn into your coat lining. Inside Stalin's empire, dignity required watching every shadow..."
+        }
+      ];
+    },
     ending: "bad_kolyma"
   }
 });

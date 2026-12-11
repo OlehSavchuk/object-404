@@ -1332,3 +1332,149 @@
     }
   });
 })();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  // =========================================================================
+  // 7. PROGRESSIVE FRONTLINE RADIO & SHORTWAVE NEWS DISPATCHES (OCT 1943–JUNE 1944)
+  // =========================================================================
+  window.FRONTLINE_DISPATCHES = {
+    2: {
+      note: "ukraine_front_1943_44",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (ЖОВТЕНЬ 1943 • БИТВА ЗА ДНІПРО):** Чорний репродуктор у їдальні хрипить про криваві плацдарми на Букрині й Лютіжі. Увечері старшина Чумак пошепки розповідає, як сотні тисяч українських хлопців-«чорносвитників» кидають на переправу без одностроїв. За столом западає важка тиша.",
+      en: "📻 **FRONTLINE DISPATCH (OCTOBER 1943 • BATTLE OF THE DNIPRO):** The canteen loudspeaker crackles with reports of fierce fighting at the Bukryn and Lyutezh bridgeheads. That evening, Starshina Chumak whispers of hastily mobilized Ukrainian village youths—the *Chornosvytnyky*—sent across the freezing river without uniforms. A heavy silence settles over the hall."
+    },
+    6: {
+      note: "ukraine_front_1943_44",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (6 ЛИСТОПАДА 1943 • ВИЗВОЛЕННЯ КИЄВА):** З репродуктора лунає салют — Червона армія увійшла до Києва! Софія й Остап плачуть із полегшенням, але потайне короткохвильове радіо Клави приносить гірку правду: Хрещатик у руїнах, а слідом за піхотою вже йдуть трибунали НКВС.",
+      en: "📻 **FRONTLINE DISPATCH (NOVEMBER 6, 1943 • KYIV LIBERATED):** The state radio booms with Moscow's victory salute—Kyiv has been retaken! Sofiya and Prof. Ostap weep with relief, yet Klava's hidden shortwave brings the bitter truth: Khreshchatyk lies in ruins, and NKVD tribunals are already rolling in behind the infantry."
+    },
+    10: {
+      note: "ukraine_front_1943_44",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (ГРУДЕНЬ 1943 • ЖИТОМИР І ВОЛИНЬ):** Фронт просувається на захід до Житомира й Бердичева. У бараці з'являється свіжа московська газета з грізною статтею про «буржуазних націоналістів на Волині» — політруки в Зарічному-404 раптом починають підозріло прислухатися до кожного українського слова.",
+      en: "📻 **FRONTLINE DISPATCH (DECEMBER 1943 • ZHYTOMYR & VOLYN):** The front pushes west toward Zhytomyr and Berdychiv. A fresh Moscow newspaper arrives with a furious editorial condemning 'bourgeois nationalists in Volyn'—and suddenly every political officer in Zarechny-404 listens twice as sharply whenever Ukrainian is spoken."
+    },
+    14: {
+      note: "bandera_upa_history",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (СІЧЕНЬ 1944 • КОРСУНЬ І ШЕПІТ ПРО БАНДЕРУ):** Поки на Черкащині точиться Корсунь-Шевченківська битва, на коротких хвилях у котельні Клави чути тривожні вісті із Західної України: у лісах Волині й Карпат загони УПА б'ються і проти німців, і проти НКВС, а ім'я **Степана Бандери** — хоч самого його нацисти тримають у концтаборі Заксенгаузен ще з 1941-го — доводить московських слідчих до панічної люті. «Будьте вдесятеро обережніші, Петре, — шепоче Остап. — Сьогодні ярлик \"бандерівця\" — це миттєвий етап на Колиму».",
+      en: "📻 **FRONTLINE DISPATCH (JANUARY 1944 • KORSUN & WHISPERS OF BANDERA):** While the Korsun-Cherkasy pocket rages in central Ukraine, Klava's shortwave catches urgent whispers from western Ukraine: in the forests of Volyn and the Carpathians, UPA insurgents fight both Nazi forces and returning NKVD units—and the mere name **Stepan Bandera** (though the Gestapo itself locked him in Sachsenhausen concentration camp back in 1941!) sends Moscow's investigators into a frenzy. \"Watch every single word, Petro,\" Ostap murmurs. \"Right now, getting stamped a 'Banderite' means an instant one-way train to Kolyma.\""
+    },
+    17: {
+      note: "bandera_upa_history",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (ЛЮТИЙ 1944 • РІВНЕ, ЛУЦЬК І НАКАЗ НКВС):** Після взяття Рівного й Луцька до Об'єкта-404 приходить таємний циркуляр Берії: посилити перевірки всіх українських фахівців на «симпатії до бандерівського підпілля». Навіть Гена й Дар'я стишують голос, коли повз проходять патрулі — кожна зайва папірчина самвидаву тепер пахне ГУЛАГом.",
+      en: "📻 **FRONTLINE DISPATCH (FEBRUARY 1944 • RIVNE, LUTSK & NKVD DIRECTIVE):** Following the capture of Rivne and Lutsk, a secret Beria circular reaches Object-404 ordering tightened vetting of all Ukrainian specialists for 'sympathy toward the Banderite underground.' Even Gena and Darya lower their voices near patrols—every loose scrap of samizdat now carries the cold shadow of the GULAG."
+    },
+    20: {
+      note: "ukraine_front_1943_44",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (БЕРЕЗЕНЬ–КВІТЕНЬ 1944 • ПРОРИВ ДО ОДЕСИ):** Весняне бездоріжжя не спиняє фронту — армія виходить до Дністра й наближається до рідної Клавиної Одеси! Клава цілу ніч не відходить від радіоприймача, доки Раджеш підливає їй гарячий масала-чай.",
+      en: "📻 **FRONTLINE DISPATCH (MARCH–APRIL 1944 • DRIVE ON ODESSA):** Spring mud cannot stall the offensive—frontline divisions reach the Dniester and close in on Klava's beloved Odessa! Klava sits glued to her shortwave all night while Dr. Rajesh quietly refills her glass with hot masala chai."
+    },
+    22: {
+      note: "ukraine_front_1943_44",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (ТРАВЕНЬ 1944 • КРИМ І ЧОРНА ЗВІСТКА):** З репродуктора лунають марші про визволення Севастополя — того самого Криму, який колись у 1918-му брав полковник Петро Болбочан. Та за кілька днів залізничники приносять страшну звістку: цілий кримськотатарський народ уночі вивозять у товарняках на схід. У бараці ніхто не спить до світанку.",
+      en: "📻 **FRONTLINE DISPATCH (MAY 1944 • CRIMEA & A DARK SHADOW):** State loudspeakers celebrate the retaking of Sevastopol—the very peninsula Colonel Petro Bolbochan liberated in 1918. Yet days later, railwaymen whisper a chilling report: the entire Crimean Tatar people are being deported east in cattle cars overnight. Nobody in the barracks sleeps until dawn."
+    },
+    25: {
+      note: "ukraine_front_1943_44",
+      uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (ЧЕРВЕНЬ 1944 • НОРМАНДІЯ Й ОПЕРАЦІЯ «БАГРАТІОН»):** Союзники висадилися в Нормандії, а на Східному фронті почався грандіозний наступ! Кінець світової війни вже видніється на обрії — і всі в Об'єкті-404 відчувають, що Москва скоро вирішить нашу долю назавжди.",
+      en: "📻 **FRONTLINE DISPATCH (JUNE 1944 • NORMANDY & OPERATION BAGRATION):** Allied troops have landed in Normandy while a massive Eastern Front offensive rolls west! The end of the war is finally in sight—and everyone at Object-404 knows Moscow will soon seal our fate forever."
+    }
+  };
+
+  // =========================================================================
+  // 8. SERIOUS NKVD ARTICLE 58 MIDNIGHT INTERROGATION CRISIS (SUSPICION >= 68%)
+  // =========================================================================
+  Object.assign(window.STORY_SCENES, {
+    nkvd_article58_crisis: {
+      chapter: () => L("🚨 НІЧНИЙ ДОПИТ НКВС • СТАТТЯ 58 (ЗАГРОЗА ГУЛАГУ!)", "🚨 2:00 AM NKVD INTERROGATION • ARTICLE 58 (GULAG RISK!)"),
+      bg: "office",
+      music: "crisis",
+      clearStage: true,
+      note: "bandera_upa_history",
+      lines: (st) => [
+        {
+          sfx: "stamp",
+          shake: true,
+          protagMood: L("Крижаний піт", "Cold Sweat"),
+          text: L(
+            `О другій ночі різкий стукіт у двері барака зриває мене з ліжка! **Підозра НКВС сягнула критичної позначки (${st.suspicion}%)!** Озброєний конвой заводить мене до сліпучо освітленого кабінету під портретом Берії. На зеленому сукні лежить товста червона папка з моїм прізвищем і печаткою **«СТАТТЯ 58-10 / АНТИРАДЯНСЬКА АГІТАЦІЯ»**.`,
+            `At 2:00 AM a sharp rifle-butt knock tears me from sleep! **NKVD Suspicion has hit critical mass (${st.suspicion}%)!** Armed escorts march me beneath a blinding desk lamp. On the green baize sits a thick crimson dossier bearing my name and a fresh stamp: **'ARTICLE 58-10 / ANTI-SOVIET AGITATION.'**`
+          )
+        },
+        {
+          stage: {
+            left: { char: "krutov", mood: L("Крижаний допит", "Cold Interrogation"), emote: "📋" },
+            right: { char: "valeria", mood: L("Бліде занепокоєння", "Pale Tension"), emote: "💧" }
+          },
+          speaker: "krutov",
+          text: L(
+            "«Поясніть-но слідству, в'язню Болбочан! Випадкові розмови про **Степана Бандеру** і фронт, зниклий папір, заборонені вірші — і затримки з \"Бімбою-1\"! Один підпис — і завтра вранці ви в наручниках їдете у вагонзаку на **Колиму на двадцять п'ять років без права листування**! Що скажете на свій захист?»",
+            "\"Explain yourself to State Security, Prisoner Bolbochan! Whispered frontline rumors about **Stepan Bandera**, missing paper, banned verses—and endless delays on Bimba-1! One signature and at dawn you ride in irons inside a Stolypin railcar to **Kolyma for twenty-five years without correspondence**! What do you say?\""
+          )
+        }
+      ],
+      choicePrompt: () => L("🚨 ПІД ЗАГРОЗОЮ ГУЛАГУ — ОДИН НЕВІРНИЙ КРОК ОЗНАЧАЄ АРЕШТ!", "🚨 GULAG WARRANT ON THE DESK — ONE WRONG WORD MEANS KOLYMA!"),
+      choices: (st) => [
+        {
+          label: L("Пожертвувати частиною таємних запасів (віддати 12 рублів «компенсації» й знищити 2 зошити самвидаву), перевівши все у сухий фізичний звіт.", "Sacrifice contraband (pay 12 Rubles 'material audit' & burn 2 Samizdat notebooks) to bury the charge under dry physics logs."),
+          tag: L("Важка жертва заради порятунку", "Heavy Sacrifice for Survival"),
+          condition: () => st.rubles >= 10 || st.samizdat >= 2,
+          effects: { rubles: -12, samizdat: -2, suspicion: -18, bimba: 4, compass: -2 },
+          next: "nkvd_crisis_survived"
+        },
+        {
+          label: L("Звернутися поглядом до Валерії й холоднокровно довести формулами на дошці, що затримка рятує реактор від вибуху (ризикований блеф!).", "Lock eyes with Valeria and launch a razor-sharp physics counter-bluff proving the delay prevents a catastrophic meltdown!"),
+          tag: L("Ризикований блеф (залежить від довіри Валерії й «Бімби»)", "High-Stakes Bluff"),
+          effects: {
+            suspicion: (st.affection.valeria >= 35 || st.bimba >= 55) ? -14 : 18,
+            bimba: 3
+          },
+          next: (s) => (s.suspicion >= 100 ? "ending_bad_kolyma" : (s.affection.valeria >= 35 || s.bimba >= 55) ? "nkvd_crisis_survived" : "nkvd_crisis_worse")
+        },
+        {
+          label: L("Гнівно кинути слідчому правду в очі: «Ваш терор і табори не зламали Україну і не зламають мене!»", "Defiantly throw the truth in his face: \"Your terror and GULAG camps never broke Ukraine and won't break me!\""),
+          tag: L("Смертельний ризик ГУЛАГу!", "Extreme GULAG Risk!"),
+          effects: { suspicion: 24, compass: 4, samizdat: 1 },
+          next: (s) => (s.suspicion >= 100 ? "ending_bad_kolyma" : "nkvd_crisis_worse")
+        }
+      ]
+    },
+
+    nkvd_crisis_survived: {
+      bg: "office",
+      music: "tension",
+      lines: () => [
+        {
+          stage: { center: { char: "valeria", mood: L("Тремтячий видих", "Trembling Relief"), emote: "💧" } },
+          speaker: "valeria",
+          text: L(
+            "Коли слідчий нарешті неохоче зачиняє червону папку, Валерія зачиняє за ним двері й притуляється чолом до одвірка. «Ти ходиш по лезу бритви, Петре... Ще раз дійде до такого — і навіть я не зможу зупинити етап на Колиму. Тримай підозру нижче, благаю тебе!»",
+            "When the investigator finally snaps the crimson folder shut, Valeria closes the door behind him and presses her forehead against the frame. \"You're walking on a razor's edge, Petro... One more night like this and even I won't be able to stop the Kolyma transport. Keep your head down, I beg you!\""
+          )
+        }
+      ],
+      next: (st) => { st.week++; return "week_weekday_hub"; }
+    },
+
+    nkvd_crisis_worse: {
+      bg: "courtyard",
+      music: "crisis",
+      lines: () => [
+        {
+          sfx: "stamp",
+          shake: true,
+          text: L(
+            "Мене відпускають до барака лише під посиленим конвоєм — червона папка лишається відкритою на столі слідчого! Усі вихідні перепустки під загрозою, а похмура тінь ГУЛАГу нависає над кожним наступним кроком...",
+            "Guards march me back to the barracks under double escort—the crimson dossier stays open on the investigator's desk! Weekend town passes hang by a thread, and the cold shadow of the GULAG looms over every choice ahead..."
+          )
+        }
+      ],
+      next: (st) => {
+        if (st.suspicion >= 100) return "ending_bad_kolyma";
+        st.week++;
+        return "week_weekday_hub";
+      }
+    }
+  });
+})();
