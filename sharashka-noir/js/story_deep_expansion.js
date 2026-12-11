@@ -524,30 +524,44 @@
     },
 
     rajesh_ch_2: {
-      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 2: ТАГОР ПРИ СВІЧКАХ", "DR. RAJESH 'RAJ' • CH. 2: TAGORE BY CANDLELIGHT"),
+      chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 2: ТАЄМНИЦЯ «ДРУЖБИ НАРОДІВ» І ТАГОР", "DR. RAJESH 'RAJ' • CH. 2: ESCAPING MOSCOW'S 'FRIENDSHIP' HALLS"),
       bg: "lab",
       music: "lullaby",
+      note: "druzhba_narodov_history",
       lines: () => [
         {
-          stage: { center: { char: "rajesh", mood: L("Тепла мудрість", "Warm Poet"), emote: "📖" } },
+          stage: { center: { char: "rajesh", mood: L("Тиха серйозність", "Quiet Confession"), emote: "🕯️" } },
           speaker: "rajesh",
           text: L(
-            "При світлі свічки Раджеш тихо читає напам'ять вірші Рабіндраната Тагора, а потім просить мене прочитати у відповідь український вірш: «Де розум без страху, і голова піднята високо...» Коли я вимовляю рядки Лесі Українки, його очі спалахують теплом, а щоки ледь помітно шаріються.",
-            "By warm candlelight Rajesh recites Rabindranath Tagore from memory, then asks me to answer with a Ukrainian poem: *\"Where the mind is without fear and the head is held high...\"* As I speak Lesya Ukrainka's lines, his dark eyes glow and a soft blush warms his cheeks."
+            "При світлі свічки Раджеш тихо читає напам'ять вірші Рабіндраната Тагора: «Де розум без страху, і голова піднята високо...» А тоді вперше за всю зиму його сонячна усмішка стихає, і він дивиться в темне вікно. «Ти ніколи не питав, Петре, чому я добровільно попросився сюди — у глухий засніжений уральський монастир — замість теплої Москви?»",
+            "By warm candlelight Rajesh recites Rabindranath Tagore from memory: *\"Where the mind is without fear and the head is held high...\"* Then, for the first time all winter, his famous summer smile softens into quiet gravity as he looks toward the frosted pane. \"Have you ever wondered, Petro, why I volunteered for this remote frozen Ural monastery instead of staying in Moscow?\""
+          )
+        },
+        {
+          speaker: "rajesh",
+          text: L(
+            "«У московському Інституті \"Дружби народів\" нам обіцяли чисту науку й братерство — електростанції й лікарні для вільної Індії. Та за зачиненими дверима спецсемінарів куратори НКВС вербували іноземних студентів не у фізики, а у диверсантів і терористів — навчали підривати, вербувати й сіяти кров по світу... Мене нудило від тієї брехні. Мій учитель Бозе вчив запалювати світло, а не нести терор. Тож я втік сюди — у сніги, до справжніх учених, які бережуть людське життя».",
+            "\"At Moscow's 'Peoples' Friendship' institute they promised pure science and brotherhood—power stations and hospitals for a free India. Yet behind locked doors in late-night 'special seminars,' NKVD handlers weren't training physicists—they were recruiting foreign students as saboteurs, underground agitators, and terrorists to export bloodshed abroad... It turned my stomach. My teacher Bose taught us to bring light, never terror. So I asked for the farthest laboratory on the map—and found real scientists here who still guard human life.\""
           )
         }
       ],
       choices: () => [
         {
-          label: L("Взяти його за руку поверх розгорнутої книжки: «Наші мови звучать як одна пісня, Радже».", "Lay your hand over his on the open book: \"Our two languages sound like one song, Raj.\""),
-          tag: L("Єдність душ", "Kindred Hearts"),
-          effects: { affection: { rajesh: 18 }, bimba: 6, samizdat: 3, compass: 1 },
+          label: L("Взяти його за руку поверх розгорнутого томика Тагора: «Ти зберіг чисту совість, Радже. Саме тому ти й є нашим сонцем».", "Cover his hand gently atop the open volume of Tagore: \"You kept your conscience clean, Raj. That is why you are our sunshine.\""),
+          tag: L("Єдність сумління й серця", "Kindred Conscience & Heart"),
+          effects: { affection: { rajesh: 20 }, bimba: 6, samizdat: 2, compass: 2 },
           next: "week_after_weekday"
         },
         {
-          label: L("«Гарні вірші, але нам ще треба перевірити інтеграли для ранкового звіту».", "\"Lovely poetry, though we really ought to finish the morning integrals instead.\""),
-          tag: L("Суха дистанція", "All Business"),
-          effects: { affection: { rajesh: -6 }, bimba: 5 },
+          label: L("«Ти зробив правильний вибір, але говори про ті московські семінари тихіше — за такі слова тут дають 58-му статтю».", "\"You made the right choice, but whisper it—talking about those Moscow recruitment halls can earn Article 58 here.\""),
+          tag: L("Обачна підтримка", "Cautious Solidarity"),
+          effects: { affection: { rajesh: 10 }, suspicion: -4 },
+          next: "week_after_weekday"
+        },
+        {
+          label: L("«Наївність, Раджеше. Велика політика завжди брудна — нам краще просто мовчки рахувати інтеграли».", "\"Naive, Rajesh. Great-power politics is always dirty—better we just shut up and solve integrals.\""),
+          tag: L("Холодний цинізм", "Cold Cynicism"),
+          effects: { affection: { rajesh: -10 }, resentment: { rajesh: 1 }, bimba: 4, compass: -2 },
           next: "week_after_weekday"
         }
       ]

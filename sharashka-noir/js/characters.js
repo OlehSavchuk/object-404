@@ -500,7 +500,7 @@ window.CHARACTERS = {
     glow: "rgba(255, 190, 118, 0.55)",
     img: "assets/chars/rajesh.jpg",
     romanceable: true,
-    bio: "Six-foot-three of radiant Calcutta summer sunshine walking through a frozen Ural monastery. An ever-smiling pupil of Satyendra Nath Bose on Moscow's 'Druzhba Narodov' fellowship, Raj greets minus-thirty blizzards with booming optimism, pours steaming cardamom masala chai, recites Tagore by candlelight, and carries a quiet longing for home—and for someone who sees past his invincible smile."
+    bio: "Six-foot-three of radiant Calcutta summer sunshine walking through a frozen Ural monastery. A pupil of Satyendra Nath Bose who came to Moscow's 'Peoples' Friendship' program for peaceful physics—only to discover covert political seminars recruiting foreign students as ideological militants and saboteurs. Refusing violence, Raj volunteered for the farthest laboratory on the map, warming Object-404 with spiced cardamom masala chai, Tagore poetry, and quiet courage."
   },
   bubnov: {
     id: "bubnov",

@@ -102,5 +102,11 @@ window.HISTORICAL_NOTES = {
     title: "The Ukrainian Front: Dnipro to Carpathians (1943–1944)",
     category: "World War II History",
     summary: "Between October 1943 and July 1944, titanic battles swept across Ukraine: the bloody Dnipro crossings (where hundreds of thousands of hastily mobilized Ukrainian village youths—'Chornosvytnyky'—were sent in without uniforms), the liberation of ruined Kyiv (Nov 6, 1943), the Korsun-Cherkasy encirclement, the liberation of Rivne, Lutsk, and Odessa (April 1944), and the tragic May 1944 Soviet deportation of the entire Crimean Tatar people."
+  },
+  druzhba_narodov_history: {
+    id: "druzhba_narodov_history",
+    title: "Moscow's 'Peoples' Friendship' Campuses (KUTV & RUDN)",
+    category: "Cold War & Soviet History",
+    summary: "From the 1920s–30s Communist University of the Toilers of the East (KUTV) to its famous 1960 successor, Peoples' Friendship (Patrice Lumumba) University in Moscow, the USSR presented its foreign fellowships as peaceful anti-colonial education. While many genuine doctors and engineers studied there, Soviet intelligence (Comintern, NKVD, and later KGB) notoriously used those campuses as covert recruiting grounds to cultivate ideological agents, underground saboteurs, and armed militants (including figures like Carlos the Jackal)—a dark reality peaceful scholars like Dr. Rajesh chose to flee."
   }
 };
