@@ -545,6 +545,101 @@
         ];
       },
       next: "week_end_step"
+    },
+
+    // =========================================================================
+    // 4. SATURDAY KITCHEN QUEST: CARPATHIAN BANOSH, KOVBASA & BOGRACH FEAST
+    // =========================================================================
+    quest_carpathian_feast: {
+      chapter: () => L("СУБОТНЯ КУХНЯ • КАРПАТСЬКИЙ БАНОШ, КОВБАСА Й БОГРАЧ", "SATURDAY KITCHEN • CARPATHIAN BANOSH, KOVBASA & BOGRACH"),
+      bg: "kitchen",
+      music: "bukovyna_hearth",
+      lines: () => [
+        {
+          item: "banosh",
+          note: "carpathian_cuisine",
+          stage: {
+            left: { char: "nino", mood: L("Гурманський захват!", "Gourmet Delight!"), emote: "🧀" },
+            right: { char: "sofiya", mood: L("Тепла усмішка", "Warm Smile"), emote: "🍄" }
+          },
+          speaker: "nino",
+          text: L(
+            "«Вах, Петре, це ж справжня магія Карпат!» У монастирській пекарні над живим жаром у чавунці повільно булькає золотий гуцульський **банош** — кукурудзяна каша, зварена суто на густій домашній сметані без жодної краплі води! Зверху парують крихти овечої бринзи, хрумкі шкварки та лісові білі гриби!",
+            "'Vakh, Petro, this is pure Carpathian magic!' Over live kitchen embers, golden Hutsul **banosh** simmers inside a heavy cast-iron pot—cornmeal slow-stirred exclusively in thick farm sour cream without a single drop of water, crowned with snowy crumbled sheep *brynza*, crispy golden *shkvarky*, and wild porcini mushrooms!"
+          )
+        },
+        {
+          item: "kovbasa",
+          stage: {
+            left: { char: "ostap", mood: L("Козацький апетит", "Cossack Appetite"), emote: "🧄" },
+            right: { char: "darya", mood: L("Задоволений сміх", "Hearty Grin"), emote: "🔥" }
+          },
+          speaker: "ostap",
+          text: L(
+            "Старшина Чумак і професор Остап урочисто розгортають на дубовій дошці контрабандний скарб із західноукраїнського ешелону: рум'яне копчене кільце часникової **домашньої ковбаси**, пряну карпатську **пікницю** з паприкою, кров'янку та глиняний слоїк пекучого рубінового хрону з буряком!",
+            "Starshina Chumak and Prof. Ostap unroll a smuggled parcel on the oak table: a gleaming wood-smoked ring of garlicky Ukrainian **domashnia kovbasa**, smoky paprika-spiced Carpathian **piknytsia** sausage, dark *krovianka*, and a clay crock of fiery ruby beetroot horseradish (*khrin*)!"
+          )
+        },
+        {
+          item: "bograch_deruny",
+          stage: {
+            left: { char: "valeria", mood: L("Сувора інспекція... майже", "Stern Inspection... Almost"), emote: "😳" },
+            right: { char: "rajesh", mood: L("Щасливий подив", "Delighted Wonder"), emote: "✨" }
+          },
+          speaker: "valeria",
+          text: L(
+            "Двері кухні рвучко відчиняються: на порозі у своєму бездоганно суворому темно-чорному мундирі НКВС, накинутій на плечі шинелі й кашкеті з'являється майор Валерія. Вона хмурить брови... але аромат паприкового закарпатського **бограчу** й хрустких **дерунів** із грибною мачанкою змушує її на мить забути про протокол: «Товаришу Болбочан... я мушу... кхм... негайно продегустувати ці стратегічні калорії!»",
+            "The kitchen door swings open: Major Valeria strides in wearing her razor-sharp dark NKVD officer uniform, draped greatcoat, and peaked cap, black leather gloves crisp. Her brow furrows—until the aroma of paprika-rich Transcarpathian **bograch** stew and crispy potato **deruny** with wild mushroom gravy hits her: 'Comrade Bolbochan... I am officially required to... ahem... confiscate a sample for caloric inspection!'"
+          )
+        }
+      ],
+      choicePrompt: () => L("КАРПАТСЬКИЙ ВЕЧІР НА КУХНІ — Яку страву подати першою?", "CARPATHIAN HEARTH FEAST — Which Dish Do You Serve First?"),
+      choices: () => [
+        {
+          cardImg: "assets/items/banosh.jpg",
+          cardSub: L("На густій сметані з бринзою та білими грибами", "Slow-cooked in sour cream with sheep brynza & porcini"),
+          label: L("🍲 Подати гарячий гуцульський банош Валерії, Софії та Ніно", "🍲 Serve steaming Hutsul Banosh to Valeria, Sofiya & Nino"),
+          tag: "🧀✨",
+          effects: { affection: { valeria: 9, sofiya: 9, nino: 10 }, rubles: 16, suspicion: -4, noRivalry: true },
+          next: "quest_carpathian_feast_end"
+        },
+        {
+          cardImg: "assets/items/kovbasa.jpg",
+          cardSub: L("Копчене кільце ковбаси, пікниця й рубіновий хрін", "Smoked garlic kovbasa, Carpathian piknytsia & ruby horseradish"),
+          label: L("🌭 Нарізати домашню ковбасу з хроном для Дар'ї, Клави й 312-го батальйону", "🌭 Carve smoked Domashnia Kovbasa & Khrin for Darya, Klava & the 312th"),
+          tag: "🔥💪",
+          effects: { affection: { darya: 10, klava: 8, gena: 8 }, rubles: 16, battalion: 12, noRivalry: true },
+          next: "quest_carpathian_feast_end"
+        },
+        {
+          cardImg: "assets/items/bograch_deruny.jpg",
+          cardSub: L("Вогняний закарпатський бограч і хрусткі деруни зі сметаною", "Paprika-rich bograch stew & crispy deruny with mushroom gravy"),
+          label: L("🥘 Розлити пряний бограч і деруни Раджешу, Марті та всій команді!", "🥘 Ladle spicy Bograch & crispy Deruny for Rajesh, Marta & the whole team!"),
+          tag: "🌶️💗",
+          effects: { affection: { rajesh: 10, marta: 9, gena: 8, valeria: 6 }, rubles: 16, dignity: 8, noRivalry: true },
+          next: "quest_carpathian_feast_end"
+        }
+      ]
+    },
+
+    quest_carpathian_feast_end: {
+      chapter: () => L("СУБОТНЯ КУХНЯ • ТЕПЛО КАРПАТ УЗИМКУ", "SATURDAY KITCHEN • CARPATHIAN WARMTH"),
+      bg: "kitchen",
+      music: "bukovyna_hearth",
+      lines: () => [
+        {
+          item: "banosh",
+          stage: {
+            left: { char: "valeria", mood: L("Смачно й сором'язливо", "Secretly Delighted"), emote: "💗" },
+            right: { char: "nino", mood: L("Тост за Карпати!", "Toast to the Carpathians!"), emote: "🍷" }
+          },
+          text: L(
+            "За пів години від чавунця баношу, кільця домашньої ковбаси й казана бограчу лишаються самі теплі посмішки. Раджеш захоплено записує рецепт карпатської паприки, Ніно визнає овечу бринзу «рідною сестрою кахетинського сулугуні», а майор Валерія потайки бере другу порцію баношу — не знімаючи свого грізного чорного кашкета.",
+            "Half an hour later, only warm smiles remain of the cast-iron *banosh*, smoked *kovbasa*, and *bograch* cauldron. Rajesh enthusiastically copies down the Carpathian paprika blend, Nino declares sheep *brynza* 'the blood sister of Georgian sulguni,' and Major Valeria quietly helps herself to a second bowl of *banosh*—without taking off her stern dark officer cap."
+          )
+        }
+      ],
+      next: "week_after_quest"
     }
   });
 })();

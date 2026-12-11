@@ -185,5 +185,13 @@ window.HISTORICAL_NOTES = {
     title: "Kalyna (Viburnum opulus) in Ukrainian Culture",
     category: "Ukrainian Folklore & Botany",
     summary: "The guelder-rose bush ('kalyna', Viburnum opulus) is one of Ukraine's most enduring cultural symbols, celebrated in folk songs and Taras Shevchenko's poetry. Botanically hardy across Eastern Europe, it blooms in late spring (May–June) with snowy-white lace-like flower clusters near rivers and lakes, and bears glowing ruby-red berries that cling to the branches deep into winter snow—symbolizing home, endurance, family roots, and love."
+  },
+  carpathian_cuisine: {
+    id: "carpathian_cuisine",
+    wikiGroup: "culture",
+    img: "assets/items/banosh.jpg",
+    title: "Carpathian & Ukrainian Hearth Cuisine: Banosh, Kovbasa & Bograch",
+    category: "Ukrainian Regional Gastronomy",
+    summary: "Western Ukraine's Carpathian mountain regions (Hutsulshchyna, Bukovyna, and Transcarpathia) boast some of Europe's heartiest winter cuisine: 'banosh'—cornmeal slow-cooked exclusively in rich sour cream over live embers and topped with salty sheep 'brynza', crispy pork 'shkvarky', and wild porcini mushrooms; wood-smoked garlicky coiled 'domashnia kovbasa' and spicy paprika Carpathian 'piknytsia' sausages served with ruby beetroot horseradish ('khrin'); and steaming cauldron 'bograch' stew alongside crispy grated potato 'deruny' with wild mushroom gravy."
   }
 };

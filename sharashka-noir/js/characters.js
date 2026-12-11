@@ -198,6 +198,24 @@ window.ITEMS_CATALOG = {
     title: "American Lend-Lease Parcel & Warm Letter",
     img: "assets/items/lend_lease_parcel.jpg",
     desc: "Red-and-gold tins of U.S. pork tushonka, dark chocolate, thick cream wool socks, and a warm handwritten airmail letter from a family in Pittsburgh wishing courage and peace across the ocean."
+  },
+  banosh: {
+    id: "banosh",
+    title: "Carpathian Hutsul Banosh with Brynza & Porcini",
+    img: "assets/items/banosh.jpg",
+    desc: "Velvety golden cornmeal slow-stirred in rich sour cream inside a Hutsul clay bowl, crowned with snowy sheep brynza cheese, crispy golden pork shkvarky, and wild Carpathian porcini mushrooms."
+  },
+  kovbasa: {
+    id: "kovbasa",
+    title: "Smoked Ukrainian Domashnia Kovbasa, Piknytsia & Horseradish",
+    img: "assets/items/kovbasa.jpg",
+    desc: "Coiled wood-smoked garlicky Ukrainian homemade pork sausage alongside smoky paprika Carpathian piknytsia, krovianka, ruby beetroot horseradish (khrin), pickled tomatoes, and dark rye."
+  },
+  bograch_deruny: {
+    id: "bograch_deruny",
+    title: "Transcarpathian Bograch Stew & Golden Potato Deruny",
+    img: "assets/items/bograch_deruny.jpg",
+    desc: "Paprika-rich Carpathian cauldron bograch stew paired with crispy golden potato pancakes (deruny) topped with thick farm sour cream and wild forest mushroom machanka gravy."
   }
 };
 

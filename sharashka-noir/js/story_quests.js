@@ -6,6 +6,13 @@ window.STORY_SCENES = window.STORY_SCENES || {};
 
 window.QUEST_CATALOG = [
   {
+    id: "q_carpathian_feast",
+    scene: "quest_carpathian_feast",
+    title: "🔥 Carpathian Hearth Feast: Hutsul Banosh, Kovbasa & Bograch!",
+    tag: "+16 Rubles | 3 Dish Artworks | All Companions 💗",
+    minWeek: 1
+  },
+  {
     id: "q_potatoes",
     scene: "quest_potatoes",
     title: "🥔 Kitchen Duty: The 400-Kilo Potato Mountain",

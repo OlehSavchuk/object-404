@@ -245,6 +245,7 @@
         );
 
         const QUEST_ART = {
+          q_carpathian_feast: "assets/items/banosh.jpg",
           q_potatoes: "assets/bg/kitchen.jpg",
           q_varenyky: "assets/items/dishes.jpg",
           q_cutlery: "assets/bg/cafeteria.jpg",
