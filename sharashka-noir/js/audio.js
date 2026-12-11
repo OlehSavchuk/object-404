@@ -124,10 +124,58 @@
       en: "Mykola Lysenko — 'Waltz of Farewell' (Rivalry & Drama)",
       composerUk: "Микола Лисенко",
       composerEn: "Mykola Lysenko"
+    },
+    carpathian_bloom: {
+      file: "assets/music/carpathian_bloom.mp3",
+      uk: "«Карпатський цвіт» (Ориг. присвята буковинській естраді)",
+      en: "'Carpathian Meadow Bloom' (Original Bukovynian Folk-Estrada Tribute)",
+      composerUk: "Ориг. композиція (CC0 / Steam-safe)",
+      composerEn: "Original Tribute (Royalty-Free)"
+    },
+    mountain_echoes: {
+      file: "assets/music/mountain_echoes.mp3",
+      uk: "«Гомін синіх гір» (Карпатська лірична балада)",
+      en: "'Echo of the Blue Peaks' (Original Carpathian Mountain Ballad)",
+      composerUk: "Ориг. композиція (CC0 / Steam-safe)",
+      composerEn: "Original Tribute (Royalty-Free)"
+    },
+    bukovyna_hearth: {
+      file: "assets/music/bukovyna_hearth.mp3",
+      uk: "«Родинний вогник» (Буковинський гімн тепла і дому)",
+      en: "'Bukovynian Family Hearth' (Original Anthem of Home & Dignity)",
+      composerUk: "Ориг. композиція (CC0 / Steam-safe)",
+      composerEn: "Original Tribute (Royalty-Free)"
+    },
+    verkhovyno: {
+      file: "assets/music/verkhovyno.mp3",
+      uk: "«Верховино, світку ти наш» (Карпатська класика XIX ст.)",
+      en: "'Verkhovyno, Svitku Ty Nash' (19th-Century Carpathian Folk Classic)",
+      composerUk: "Народна / М. Устиянович (Public Domain)",
+      composerEn: "Traditional Carpathian Folk (Public Domain)"
+    },
+    nich_misiachna: {
+      file: "assets/music/nich_misiachna.mp3",
+      uk: "«Ніч яка місячна» (Український романс XIX ст.)",
+      en: "'Nich Yaka Misiachna' (1870s Ukrainian Moonlit Romance)",
+      composerUk: "М. Лисенко / Народна (Public Domain)",
+      composerEn: "Traditional / Lysenko (Public Domain)"
+    },
+    vyshnevyi_sad: {
+      file: "assets/music/vyshnevyi_sad.mp3",
+      uk: "«Ой у вишневому саду» (Українська народна пісня)",
+      en: "'Oi u Vyshnevomu Sadu' (In the Cherry Orchard — Folk Song)",
+      composerUk: "Українська народна (Public Domain)",
+      composerEn: "Ukrainian Traditional Folk (Public Domain)"
     }
   };
 
   const TRACK_ORDER = [
+    "carpathian_bloom",
+    "mountain_echoes",
+    "bukovyna_hearth",
+    "verkhovyno",
+    "nich_misiachna",
+    "vyshnevyi_sad",
     "cossack",
     "noir",
     "valse_noir",

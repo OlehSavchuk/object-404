@@ -199,7 +199,7 @@
     gena_ch_4: {
       chapter: () => L("АСПІРАНТ ГЕНА • РОЗДІЛ 4: ЗІРКИ НАД ДЗВІНИЦЕЮ", "ASPIRANT GENA • CH. 4: STARS ABOVE THE BELL TOWER"),
       bg: "monastery_winter",
-      music: "tender",
+      music: "nich_misiachna",
       lines: () => [
         {
           stage: { center: { char: "gena", mood: L("Щире зізнання", "Heartfelt Confession"), emote: "💗" } },
@@ -600,7 +600,7 @@
     rajesh_ch_4: {
       chapter: () => L("Д-Р РАДЖЕШ «РАДЖ» • РОЗДІЛ 4: ОБІТНИЦЯ ПІД СНІГОМ", "DR. RAJESH 'RAJ' • CH. 4: VOW BENEATH THE SNOW"),
       bg: "monastery_spring",
-      music: "tender",
+      music: "vyshnevyi_sad",
       lines: () => [
         {
           stage: { center: { char: "rajesh", mood: L("Щирий рум'янець", "Heartfelt Blush"), emote: "💗" } },
@@ -1206,7 +1206,7 @@
     spring_ural_camping: {
       chapter: () => L("ВЕСНЯНИЙ ПОХІД В УРАЛ • СОНЯЧНА РІЧКА І КУПАЛЬНИКИ!", "SPRING URAL CAMPING • SUNLIT RIVER COVE & SWIMSUIT DAY!"),
       bg: "monastery_spring",
-      music: "summer",
+      music: "verkhovyno",
       clearStage: true,
       lines: () => [
         {
@@ -1234,7 +1234,7 @@
 
     spring_camping_river_hub: {
       bg: "river",
-      music: "summer",
+      music: "carpathian_bloom",
       clearStage: true,
       lines: (st) => {
         const count = (st.flags.riverActivitiesDone || []).length;
@@ -1428,7 +1428,7 @@
 
     spring_camping_river_sunset: {
       bg: "river",
-      music: "tender",
+      music: "mountain_echoes",
       clearStage: true,
       lines: () => [
         {
@@ -1737,7 +1737,7 @@
     event_lend_lease_america: {
       chapter: () => L("ГРУДЕНЬ 1943 • АМЕРИКАНСЬКА ПОСИЛКА Й ГОЛОС ІЗ-ЗА ОКЕАНУ", "DECEMBER 1943 • AMERICAN LEND-LEASE PARCEL & SHORTWAVE VOICE"),
       bg: "barracks",
-      music: "jazz",
+      music: "bukovyna_hearth",
       clearStage: true,
       note: ["lend_lease_america", "western_radio_svoboda"],
       lines: () => [
