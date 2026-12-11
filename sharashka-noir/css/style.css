@@ -2220,3 +2220,54 @@ kbd {
   font-weight: 800;
   text-shadow: 0 0 8px rgba(230, 57, 70, 0.75);
 }
+
+.hud-season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(216, 178, 110, 0.14);
+  border: 1px solid rgba(216, 178, 110, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.season-mini-track {
+  display: inline-block;
+  width: 38px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.season-mini-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f39c12, #38d9f5, #2ed573);
+  transition: width 0.35s ease;
+}
+
+.map-region-tag {
+  position: absolute;
+  z-index: 4;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(12, 16, 26, 0.82);
+  border: 1px solid rgba(216, 178, 110, 0.65);
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.map-region-town {
+  border-color: rgba(56, 217, 245, 0.65);
+  color: #8ce8ff;
+}

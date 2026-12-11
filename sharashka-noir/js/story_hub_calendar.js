@@ -51,12 +51,14 @@
           out.push({
             bg: "barracks",
             music: "tension",
+            item: "frontline_radio",
             note: disp.note,
             protagMood: isUk() ? "Зведення з фронту" : "Frontline Radio Bulletin",
             text: isUk() ? disp.uk : disp.en
           });
         }
         out.push({
+          item: null,
           bg: seasonalMonasteryBg(st.week),
           music: st.week >= 21 ? "summer" : "lab",
           protagMood: isUk()
@@ -242,10 +244,38 @@
           (q) => !st.completedQuests.includes(q.id) && (!q.minWeek || st.week >= q.minWeek)
         );
 
-        const combined = [...availCB.slice(0, 2), ...availStd.slice(0, 3)];
+        const QUEST_ART = {
+          q_potatoes: "assets/bg/kitchen.jpg",
+          q_varenyky: "assets/items/dishes.jpg",
+          q_cutlery: "assets/bg/cafeteria.jpg",
+          q_cat: "assets/chars/cat.jpg",
+          q_ribs: "assets/items/ribs.jpg",
+          q_samizdat: "assets/items/samizdat_book.jpg",
+          q_spirit: "assets/bg/boiler.jpg",
+          q_pipes: "assets/bg/banya.jpg",
+          q_play: "assets/bg/cinema.jpg",
+          q_coats: "assets/bg/barracks.jpg",
+          q_bakery: "assets/bg/kitchen.jpg",
+          q_wiretap: "assets/items/frontline_radio.jpg",
+          q_armwrestle: "assets/bg/courtyard.jpg",
+          q_tram: "assets/bg/tram.jpg",
+          cb_crypt_1: "assets/bg/catacombs.jpg",
+          cb_crypt_2: "assets/cg/cg_catacombs_ghost.jpg",
+          cb_crypt_3: "assets/items/cossack_relic.jpg",
+          cb_crypt_4: "assets/cg/cg_catacombs_ghost.jpg",
+          cb_banya_boys_1: "assets/cg/cg_banya_boys.jpg",
+          cb_banya_mix_1: "assets/cg/cg_banya_mashup.jpg",
+          cb_banya_boys_2: "assets/bg/banya.jpg",
+          cb_banya_mix_2: "assets/cg/cg_banya_mashup.jpg"
+        };
+
+        const combined = [...availCB.slice(0, 2), ...availStd.slice(0, 4)];
         const list = combined.map((q) => {
           const ukMeta = uk && window.QUEST_UK && window.QUEST_UK[q.id];
           return {
+            cardImg: QUEST_ART[q.id] || "assets/bg/lab.jpg",
+            cardPortrait: q.id === "q_cat",
+            cardSub: uk ? "Суботній квест / пригода" : "Saturday Activity",
             label: ukMeta ? ukMeta.title : q.title,
             tag: (ukMeta ? ukMeta.tag : q.tag) + " ✨",
             onSelect: (s) => {
@@ -256,10 +286,12 @@
         });
 
         list.push({
+          cardImg: "assets/bg/banya.jpg",
+          cardSub: uk ? "Надійна зміна й березова пара" : "Reliable Overtime & Steam",
           label: uk
-            ? "🧖‍♂️ Швидка суботня баня та понаднормова зміна біля «Бімби-1»"
-            : "🧖‍♂️ Quick Saturday Banya Steam & Bimba-1 Overtime Shift",
-          tag: uk ? "+14 Рублів | +6% Бімба | -4% Підозра" : "+14 Rubles | +6% Bimba | -4 NKVD",
+            ? "🧖‍♂️ Швидка суботня баня та зміна біля «Бімби-1»"
+            : "🧖‍♂️ Quick Saturday Banya & Bimba-1 Shift",
+          tag: uk ? "+14 Рублів | +6% Бімба | -4% НКВС" : "+14 Rubles | +6% Bimba | -4 NKVD",
           effects: { rubles: 14, bimba: 6, suspicion: -4 },
           next: "week_after_quest"
         });

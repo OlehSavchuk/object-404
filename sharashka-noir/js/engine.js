@@ -700,6 +700,15 @@
   function updateHUD() {
     el.hudChapter.textContent = state.chapter;
     el.hudLocation.textContent = state.location;
+    const wk = clamp(state.week || 1, 1, 28);
+    const sIcon = document.getElementById("hud-season-icon");
+    const sNum = document.getElementById("hud-week-num");
+    const sBar = document.getElementById("hud-week-bar");
+    if (sIcon && sNum && sBar) {
+      sIcon.textContent = wk <= 8 ? "🍂" : wk <= 18 ? "❄️" : wk <= 22 ? "🌸" : "🌻";
+      sNum.textContent = `${wk}/28`;
+      sBar.style.width = `${Math.round((wk / 28) * 100)}%`;
+    }
     el.barBimba.style.width = `${state.bimba}%`;
     el.valBimba.textContent = `${state.bimba}%${state.phaseKeyInstalled ? "🔑" : ""}`;
     el.barSuspicion.style.width = `${state.suspicion}%`;
@@ -798,10 +807,19 @@
           moodImpression = isUk() ? "❄️ Придивляється" : "❄️ Guarded";
           statusClass = "risk";
         }
+        const liveAvatar = EXPRESSION_HEROES.has(c.id)
+          ? estranged
+            ? `assets/chars/${c.id}_serious.jpg`
+            : hasMaxCg || val >= 80
+              ? `assets/chars/${c.id}_blush.jpg`
+              : val >= 32
+                ? `assets/chars/${c.id}_smile.jpg`
+                : c.img
+          : c.img;
         const row = document.createElement("div");
         row.className = "aff-row";
         row.innerHTML = `
-          <img src="${c.img}" class="aff-avatar" alt="${c.shortName}" />
+          <img src="${liveAvatar}" class="aff-avatar" alt="${c.shortName}" />
           <div class="aff-info">
             <div class="aff-name-line">
               <span style="color:${c.color}">${c.shortName}</span>

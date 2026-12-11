@@ -181,6 +181,12 @@ window.ITEMS_CATALOG = {
     title: "1775 Zaporozhian Cossack Cross & Crypt Scroll",
     img: "assets/items/cossack_relic.jpg",
     desc: "An antique silver Zaporozhian Cossack cross pendant, crimson-wax-sealed 1775 Kushchivka Kurin parchment, and engraved brass spyglass hidden beneath the altar."
+  },
+  frontline_radio: {
+    id: "frontline_radio",
+    title: "Klava's 1943 Shortwave & Frontline Map",
+    img: "assets/items/frontline_radio.jpg",
+    desc: "A glowing vacuum-tube shortwave receiver hidden behind Boiler #2 beside a hand-marked 1943–1944 map of Ukraine's frontline."
   }
 };
 
@@ -344,6 +350,12 @@ window.CG_CATALOG = {
     title: "Spring Ural Mountains: Trail of Courage",
     img: "assets/cg/cg_forest_courage_test.jpg",
     desc: "Lantern light and fireflies deep in the Ural pine woods during the Spring Camping Trail of Courage!"
+  },
+  cg_nkvd_interrogation: {
+    id: "cg_nkvd_interrogation",
+    title: "2:00 AM Article 58 Interrogation",
+    img: "assets/cg/cg_nkvd_interrogation.jpg",
+    desc: "Blinding brass desk lamp, crimson dossier, and the chill shadow of Kolyma when NKVD Suspicion runs dangerously high."
   }
 };
 

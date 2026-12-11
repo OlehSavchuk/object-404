@@ -534,20 +534,25 @@
       choicePrompt: () => L("Суперечка Валерії та Клави: Порядок задля захисту чи Свобода духу?", "Valeria vs. Klava: Protective Order, Free Spirit, or Respectful Neutrality?"),
       choices: () => [
         {
-          label: L("🏛️ Підтримати обережний порядок Валерії — дисципліна зараз рятує життя всієї громади", "🏛️ Back Valeria's protective Order — careful discipline keeps our whole winter community alive"),
-          tag: L("🏛️ Порядок -14 | Валерія +12💗 (зачепить Клаву)", "🏛️ Order -14 | Valeria +12💗 (stings Klava)"),
+          cardImg: "assets/chars/valeria_serious.jpg",
+          cardPortrait: true,
+          cardSub: L("Дисципліна рятує всю громаду", "Discipline shields everyone"),
+          label: L("🏛️ Підтримати обережний порядок Валерії", "🏛️ Back Valeria's Protective Order"),
           effects: { moral: -14, affection: { valeria: 12 }, suspicion: -6, flags: { clash1Done: true } },
           next: (st) => { st.week = 4; return "week_weekday_hub"; }
         },
         {
-          label: L("🗽 Підтримати вільний дух Клави — без музики й внутрішньої свободи ми втратимо себе", "🗽 Back Klava's Odessa Liberty — without music and inner freedom, survival loses its soul"),
-          tag: L("🗽 Свобода +14 | Клава +12💗 (зачепить Валерію)", "🗽 Liberty +14 | Klava +12💗 (stings Valeria)"),
+          cardImg: "assets/chars/klava_smile.jpg",
+          cardPortrait: true,
+          cardSub: L("Музика й воля тримають душу живою", "Music & liberty keep souls alive"),
+          label: L("🗽 Підтримати вільний дух Клави", "🗽 Back Klava's Odessa Liberty"),
           effects: { moral: 14, affection: { klava: 12 }, samizdat: 2, flags: { clash1Done: true } },
           next: (st) => { st.week = 4; return "week_weekday_hub"; }
         },
         {
-          label: L("☕ Не ставати між ними — налити обом гарячого чаю й нагадати, що щит Валерії та вогонь Клави потрібні одне одному", "☕ Refuse to pick sides — pour both women hot tea & remind them Valeria's shield and Klava's spark need each other"),
-          tag: L("⚖️ Мудрий нейтралітет (Честь +12, без образ!)", "⚖️ Dignified Neutrality (Dignity +12, Zero Resentment!)"),
+          cardImg: "assets/cg/cg_heroine_clash.jpg",
+          cardSub: L("Налити чаю обом і поєднати щит та вогонь", "Pour tea for both — shield & spark"),
+          label: L("☕ Не ставати між ними — повага обом", "☕ Stay Neutral & Honor Both"),
           effects: { dignity: 12, affection: { valeria: 4, klava: 4 }, noRivalry: true, flags: { clash1Done: true } },
           next: (st) => { st.week = 4; return "week_weekday_hub"; }
         }
@@ -585,20 +590,25 @@
       choicePrompt: () => L("Бережна межа Софії, зухвалий політ Марти чи невтручання?", "Sofiya's protective care, Marta's boundless daring, or let them resolve it together?"),
       choices: () => [
         {
-          label: L("🏛️ Підтримати бережний підхід Софії — жоден експеримент не вартий ризику для людей поруч", "🏛️ Side with Sofiya's protective restraint — human safety comes before every spark"),
-          tag: L("🏛️ Порядок -12 | Софія +12💗 (зачепить Марту)", "🏛️ Order -12 | Sofiya +12💗 (stings Marta)"),
+          cardImg: "assets/chars/sofiya_serious.jpg",
+          cardPortrait: true,
+          cardSub: L("Людське життя важливіше за експеримент", "Human safety above every spark"),
+          label: L("🏛️ Підтримати бережний підхід Софії", "🏛️ Side with Sofiya's Restraint"),
           effects: { moral: -12, affection: { sofiya: 12 }, suspicion: -5, flags: { clash2Done: true } },
           next: (st) => { st.week = 8; return "week_weekday_hub"; }
         },
         {
-          label: L("🗽 Підтримати наукову сміливість Марти — вільна думка не повинна боятися блискавок", "🗽 Side with Marta's fearless inquiry — free thought must dare to reach the stars"),
-          tag: L("🗽 Свобода +12 | Марта +12💗 (зачепить Софію)", "🗽 Liberty +12 | Marta +12💗 (stings Sofiya)"),
+          cardImg: "assets/chars/marta_smile.jpg",
+          cardPortrait: true,
+          cardSub: L("Вільна думка не боїться блискавок", "Free inquiry must reach the stars"),
+          label: L("🗽 Підтримати сміливість Марти", "🗽 Side with Marta's Daring"),
           effects: { moral: 12, affection: { marta: 12 }, bimba: 8, flags: { clash2Done: true } },
           next: (st) => { st.week = 8; return "week_weekday_hub"; }
         },
         {
-          label: L("☕ Відмовитися судити згори — залишити їм чай і дати двом блискучим вченим самим знайти гармонію", "☕ Step back respectfully — leave warm tea and trust two brilliant scientists to find balance themselves"),
-          tag: L("⚖️ Довіра до обох (Честь +10, +5% Бімба, без образ!)", "⚖️ Mutual Respect (Dignity +10, +5% Bimba, Zero Resentment!)"),
+          cardImg: "assets/bg/lab.jpg",
+          cardSub: L("Довірити двом блискучим вченим знайти баланс", "Trust two brilliant minds to balance"),
+          label: L("☕ Відступити з повагою до обох", "☕ Step Back & Trust Both"),
           effects: { dignity: 10, bimba: 5, affection: { sofiya: 4, marta: 4 }, noRivalry: true, flags: { clash2Done: true } },
           next: (st) => { st.week = 8; return "week_weekday_hub"; }
         }
@@ -633,20 +643,25 @@
       choicePrompt: () => L("Спартанський запас Дар'ї чи щедра гостинність Ніно?", "Darya's protective rationing, Nino's generous feast, or stay out of their kitchen truce?"),
       choices: () => [
         {
-          label: L("🏛️ Підтримати дисципліну запасів Дар'ї — рівний зимовий резерв захистить найслабших у лютому", "🏛️ Back Darya's winter reserve — disciplined rationing protects everyone through February"),
-          tag: L("🏛️ Порядок -12 | Дар'я +12💗 (зачепить Ніно)", "🏛️ Order -12 | Darya +12💗 (stings Nino)"),
+          cardImg: "assets/chars/darya_serious.jpg",
+          cardPortrait: true,
+          cardSub: L("Рівний запас врятує хворих у лютому", "Disciplined rationing saves everyone"),
+          label: L("🏛️ Підтримати резерв Дар'ї", "🏛️ Back Darya's Winter Reserve"),
           effects: { moral: -12, affection: { darya: 12 }, battalion: 10, flags: { clash3Done: true } },
           next: (st) => { st.week = 12; return "week_weekday_hub"; }
         },
         {
-          label: L("🗽 Підтримати грузинське тепло Ніно — спільний хліб і радість дають сили пережити будь-яку холоднечу", "🗽 Back Nino's Georgian hospitality — shared warmth and joy sustain the human spirit"),
-          tag: L("🗽 Свобода +12 | Ніно +12💗 (зачепить Дар'ю)", "🗽 Liberty +12 | Nino +12💗 (stings Darya)"),
+          cardImg: "assets/chars/nino_smile.jpg",
+          cardPortrait: true,
+          cardSub: L("Спільний хліб і радість гріють душу", "Shared feast sustains the spirit"),
+          label: L("🗽 Підтримати гостинність Ніно", "🗽 Back Nino's Georgian Feast"),
           effects: { moral: 12, affection: { nino: 12 }, rubles: 12, flags: { clash3Done: true } },
           next: (st) => { st.week = 12; return "week_weekday_hub"; }
         },
         {
-          label: L("🥖 Не втручатися з наказом — нехай солдатська витримка Дар'ї та кахетинське серце Ніно самі домовляться біля печі", "🥖 Refuse to Pull Rank — let Darya's frontline care and Nino's Kakhetian warmth reach their own truce"),
-          tag: L("⚖️ Мудра повага (Честь +10, обидві +4💗, без образ!)", "⚖️ Wise Respect (Dignity +10, Both +4💗, Zero Resentment!)"),
+          cardImg: "assets/bg/kitchen.jpg",
+          cardSub: L("Нехай самі знайдуть кухонне перемир'я", "Let them strike their own truce"),
+          label: L("🥖 Не втручатися з наказом", "🥖 Let Both Find Balance"),
           effects: { dignity: 10, affection: { darya: 4, nino: 4 }, noRivalry: true, flags: { clash3Done: true } },
           next: (st) => { st.week = 12; return "week_weekday_hub"; }
         }

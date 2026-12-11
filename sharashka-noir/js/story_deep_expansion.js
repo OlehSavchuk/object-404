@@ -1408,6 +1408,7 @@
       note: "bandera_upa_history",
       lines: (st) => [
         {
+          cg: "cg_nkvd_interrogation",
           sfx: "stamp",
           shake: true,
           protagMood: L("Крижаний піт", "Cold Sweat"),

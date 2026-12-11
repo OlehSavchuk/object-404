@@ -47,26 +47,10 @@
         ? L("Оберіть локацію Зарічного-404 або річки Чусової праворуч для недільного побачення!", "Click any Zarechny-404 or Chusovaya River landmark on the right for your Sunday date!")
         : L("Інтерактивна карта Об'єкта-404, Зарічного-404 та річки Чусової (переходьте сюди під час вибору будніх змін або недільних побачень!).", "Interactive Map of Object-404, Zarechny-404 & Chusovaya River (click pins directly during Weekday or Sunday Hub turns!).");
 
-    const bgGrad = isSummer
-      ? "linear-gradient(135deg, #1b3830 0%, #24483a 52%, #194256 100%)"
-      : "linear-gradient(135deg, #162033 0%, #202b40 52%, #173348 100%)";
-
     let html = `
-      <div class="map-canvas" style="background:${bgGrad};">
-        <svg class="map-svg-art" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <radialGradient id="cherGlow" cx="42%" cy="44%" r="24%">
-              <stop offset="0%" stop-color="rgba(56,217,245,0.28)" />
-              <stop offset="100%" stop-color="rgba(56,217,245,0)" />
-            </radialGradient>
-          </defs>
-          <rect width="1000" height="540" fill="url(#cherGlow)" />
-          <path d="M 810 0 C 790 140, 860 220, 825 360 C 795 460, 880 510, 960 540 L 1000 540 L 1000 0 Z" fill="rgba(56, 185, 225, 0.28)" stroke="rgba(130, 225, 255, 0.45)" stroke-width="3" />
-          <rect x="75" y="70" width="540" height="410" rx="26" fill="rgba(216,178,110,0.06)" stroke="rgba(216,178,110,0.34)" stroke-dasharray="10 6" stroke-width="2" />
-          <path d="M 615 265 Q 690 265 735 280" stroke="rgba(255,209,102,0.45)" stroke-width="3" fill="none" stroke-dasharray="6 6" />
-          <text x="95" y="102" fill="rgba(243,220,168,0.68)" font-size="16" font-family="monospace" font-weight="bold">${L("МОНАСТИР ОБ'ЄКТ-404", "OBJECT-404 MONASTERY")}</text>
-          <text x="660" y="96" fill="rgba(130,225,255,0.72)" font-size="15" font-family="monospace" font-weight="bold">${L("ЗАРІЧНИЙ-404 І ЧУСОВА", "ZARECHNY-404 & RIVER")}</text>
-        </svg>
+      <div class="map-canvas" style="background: url('assets/bg/overworld_map.jpg') center/cover no-repeat; box-shadow: inset 0 0 60px rgba(8,10,18,0.65);">
+        <div class="map-region-tag" style="left:3%;top:3%;">${L("⛪ МОНАСТИР ОБ'ЄКТ-404", "⛪ OBJECT-404 MONASTERY")}</div>
+        <div class="map-region-tag map-region-town" style="right:3%;top:3%;">${L("🚋 ЗАРІЧНИЙ-404 І ЧУСОВА", "🚋 ZARECHNY-404 & RIVER")}</div>
     `;
 
     MAP_PINS.forEach((p) => {
