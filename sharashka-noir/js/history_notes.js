@@ -174,9 +174,9 @@ window.HISTORICAL_NOTES = {
     id: "national_dress_gala",
     wikiGroup: "culture",
     img: "assets/cg/cg_theater_national_dress_ensemble.jpg",
-    title: "Traditional National Dress & Wartime Cultural Concerts",
-    category: "Cultural Heritage • Ukraine, Georgia, Bohemia & Bengal",
-    summary: "During WWII, Soviet Palaces of Culture frequently staged benefit concerts for wounded soldiers under the banner of 'Friendship of Peoples,' giving displaced communities a rare sanctioned venue to wear authentic heritage attire: Ukrainian regional 'vyshyvankas' (embroidered linen shirts paired with 'plakhta' skirts, 'kersetka' bodices, and coral 'namysto' beads), Georgia's graceful velvet 'kartuli kaba' gown with 'chikhtikopi' and lace 'mandili' veil, Czech/Moravian 'kroj' with puffed sleeves and laced bodices, Bengal's festive silk 'panjabi' (kurta) and 'dhoti,' and Eastern European Ashkenazi Klezmer violin traditions."
+    title: "Suppressed National Heritage & Underground Gatherings",
+    category: "Cultural History • Stalin-Era Restrictions",
+    summary: "Under Stalinist rule in the 1930s–1940s, independent displays of Ukrainian, Georgian, Jewish, Czech, or other national heritage outside strictly censored state propaganda were routinely prosecuted as 'bourgeois nationalism' under Article 58. Families hid authentic regional 'vyshyvankas', Georgian 'kartuli kaba' gowns, Bohemian 'kroj', Bengali 'panjabi-dhoti', and Klezmer/bandura folk songs—preserving them behind blackout curtains in trusted private rooms and bribed basement speakeasies."
   },
   ukrainian_kalyna: {
     id: "ukrainian_kalyna",

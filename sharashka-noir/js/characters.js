@@ -135,6 +135,11 @@ window.BACKGROUNDS = {
     url: "assets/bg/kalyna_lake_sunset.jpg",
     title: "Kalyna Shore Outside the Monastery — Spring Sunset",
     particles: "dust"
+  },
+  noir_bar: {
+    url: "assets/bg/noir_bar.jpg",
+    title: "Underground Noir Bar 'The Velvet Cellar' (Klava's Secret Venue)",
+    particles: "embers"
   }
 };
 
@@ -442,15 +447,15 @@ window.CG_CATALOG = {
   },
   cg_theater_backstage_dress: {
     id: "cg_theater_backstage_dress",
-    title: "Palace of Culture Backstage: National Dresses",
+    title: "Underground Noir Bar Backroom: Forbidden National Dress",
     img: "assets/cg/cg_theater_backstage_dress.jpg",
-    desc: "Warm tungsten dressing-room glow as Valeria in her Kyiv vyshyvanka adjusts Nino's Georgian mandili veil, Marta fastens her Prague kroj brooch beside Sofiya, and Dr. Rajesh brings tea in his Bengali silk panjabi."
+    desc: "Behind a locked iron cellar door secured by Klava's bribe, Valeria hangs up her dark NKVD greatcoat to adjust Nino's Georgian mandili veil while Marta pins her Prague kroj beside Sofiya and Dr. Rajesh brings tea."
   },
   cg_theater_national_dress_ensemble: {
     id: "cg_theater_national_dress_ensemble",
-    title: "Theater Gala Curtain Call: Friendship of Peoples",
+    title: "Noir Speakeasy Cabaret Stage: Secret Night of Heritage",
     img: "assets/cg/cg_theater_national_dress_ensemble.jpg",
-    desc: "Taking a radiant, dignified bow together in authentic Ukrainian vyshyvankas, Georgian kartuli kaba, Prague Bohemian kroj, and Bengali silk panjabi before a standing ovation!"
+    desc: "Under smoky amber lamps behind blackout curtains, all nine colleagues take a defiant, joyful bow in banned authentic Ukrainian vyshyvankas, Georgian kartuli kaba, Czech kroj, and Bengali silk panjabi!"
   },
   cg_kalyna_sunset_date: {
     id: "cg_kalyna_sunset_date",

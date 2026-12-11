@@ -28,70 +28,64 @@
 
   Object.assign(window.STORY_SCENES, {
     // =========================================================================
-    // 1. WEEK 17 — THEATER GALA OF NATIONAL DRESSES (CULTURALLY AUTHENTIC)
+    // 1. WEEK 17 — KLAVA'S BRIBED UNDERGROUND NOIR BAR: BANNED NATIONAL DRESSES
     // =========================================================================
     event_theater_national_dress: {
-      chapter: () => L("ТЕАТР БУДИНКУ КУЛЬТУРИ • ВЕЧІР НАЦІОНАЛЬНИХ КОСТЮМІВ", "PALACE OF CULTURE THEATER • EVENING OF NATIONAL DRESSES"),
-      bg: "cinema",
-      music: "bukovyna_hearth",
+      chapter: () => L("ПІДПІЛЬНИЙ НУАР-БАР • ВЕЧІР ЗАБОРОНЕНИХ НАЦІОНАЛЬНИХ КОСТЮМІВ", "UNDERGROUND NOIR BAR • SECRET NIGHT OF BANNED NATIONAL DRESS"),
+      bg: "noir_bar",
+      music: "jazz",
       onEnter: (st) => {
         st.flags.theaterNationalDressDone = true;
       },
       lines: () => [
         {
-          protagMood: L("Театральний вечір", "Opening Night"),
+          protagMood: L("Підпільна інтрига", "Speakeasy Intrigue"),
           note: "national_dress_gala",
           text: L(
-            "Лютий 1944-го. У театрі Будинку культури Зарічного-404 оголошено благодійний «Концерт дружби народів» на користь поранених бійців 312-го батальйону. Це чи не єдиний вечір за всю війну, коли людям дозволено без страху вийти на сцену в автентичному національному вбранні своїх родин.",
-            "February 1944. Zarechny-404's Palace of Culture Theater is hosting a charity *Concert of Friendship of Peoples* for wounded veterans of the 312th Battalion—the one officially sanctioned evening all winter when everyone can step onstage in the authentic traditional dress of their homelands without fear."
+            "Лютий 1944-го. У сталінському СРСР відкрито збиратися в автентичному національному вбранні й співати нецензуровані пісні — прямий квиток під статтю 58 за «буржуазний націоналізм». Тож Клава Зайцева провернула одеський шедевр: за дві пляшки кахетинського Сапераві, ящик мандаринів і пару рентген-платівок вона підкупила заступника міської адміністрації!",
+            "February 1944. Under Stalin's regime, gathering openly in authentic national attire to sing uncensored folk songs is a fast ticket to Article 58 for 'bourgeois nationalism.' So Klava Zaitseva pulled off an Odesite masterpiece: for two bottles of Kakhetian Saperavi, a crate of tangerines, and three X-ray swing records, she bribed the town's deputy administrator!"
+          )
+        },
+        {
+          stage: { center: { char: "klava", mood: L("Одеська конспірація", "Odesite Mastermind"), emote: "🎷" } },
+          speaker: "klava",
+          text: L(
+            "«На дверях з провулку висить табличка «ЗАЧИНЕНО НА ДЕЗІНФЕКЦІЮ ТРУБ», а внизу — наш підпільний нуар-бар «Оксамитовий льох»! — шепоче Клава, спускаючи нас цегляними сходами в тепле бурштинове світло свічок, диму й червоного оксамиту. — Сьогодні до другої ночі адміністрація глуха й сліпа. Тут свої: ветерани 312-го й тихі міські музиканти!»",
+            "'Upstairs in the alley hangs a sign reading CLOSED FOR PLUMBING FUMIGATION, and down here is our secret noir bar—The Velvet Cellar!' Klava grins as she leads us down brick stairs into warm candlelight, mahogany, and crimson velvet. 'Until 2:00 AM, the town administration is officially deaf and blind. Only trusted 312th veterans and quiet musicians tonight!'"
           )
         },
         {
           cg: "cg_theater_backstage_dress",
+          music: "bukovyna_hearth",
           speaker: "valeria",
           text: L(
-            "«Тільки не ворушись, Ніно, інакше твій мереживний манділі з'їде набік...» За лаштунками у теплому світлі гримерних ламп Валерія — у сніжно-білій київській вишиванці з червоно-чорним орнаментом і ниткою коралового намиста — дбайливо поправляє вуаль на голові усміхненої Ніно.",
-            "'Hold still a second, Nino, or your lace *mandili* veil will tilt...' Backstage in the golden glow of vanity bulbs, Valeria—wearing a snowy-white Kyiv linen *vyshyvanka* with red-and-black embroidery and red coral *namysto* beads—gently pins the sheer veil onto laughing Nino."
+            "За залізними дверима залаштункової комірчини стається найнеймовірніше диво ночі: майор Валерія приходить сюди у своєму суворому темно-чорному мундирі НКВС «припинити незаконне зібрання»... а потім сама замикає засув, вішає темну шинель і кашкет на цвях у цегляній стіні й дістає з портфеля бабусину київську вишиванку та червоне коралове намисто!",
+            "Behind the iron door of the cramped brick backroom comes the night's greatest miracle: Major Valeria marches in wearing her razor-sharp dark NKVD officer uniform to 'shut down an illegal gathering'... then quietly bolts the latch herself, hangs her dark greatcoat and peaked officer cap on a wall hook, and pulls her grandmother's smuggled Kyiv *vyshyvanka* and red coral *namysto* from her briefcase!"
           )
         },
         {
           cg: "cg_theater_backstage_dress",
           speaker: "nino",
           text: L(
-            "«Це мамина святкова картулі каба з Кахетії, Петре! Бордовий оксамит, золотий поясок і довгі розрізні рукави — я берегла її в самій глибині валізи ще з Тбілісі! А поглянь на Марту — справжня панянка зі Старого Міста Праги!»",
-            "'This is my mother's festive *kartuli kaba* from Kakheti, Petro! Royal burgundy velvet, gold-braided sash, and flowing split sleeves—I kept it wrapped at the very bottom of my trunk all the way from Tbilisi! And look at Marta—straight out of Prague's Old Town!'"
+            "«Тільки тримай голову рівно, Ніно, — тихо сміється Валерія, поправляючи на Ніно мереживну вуаль манділі. — Якби Крутов побачив це, нас усіх відправили б на Колиму!» — «Та хай лусне той Крутов! — сяє Ніно у бордовій кахетинській картулі кабі. — У підпільному барі й вино солодше, і серце вільніше! А поглянь на Марту в її празькому крої!»",
+            "'Hold still, Nino,' Valeria laughs softly while adjusting Nino's sheer white lace *mandili* veil. 'If Krutov saw this, we'd all be on a train to Kolyma!' — 'Let Krutov choke on his dossiers!' Nino beams in her royal-burgundy Kakhetian *kartuli kaba*. 'Behind locked cellar doors the music sounds twice as free! And look at Marta in her Prague *kroj*!'"
           )
         },
         {
           cg: "cg_theater_backstage_dress",
           speaker: "marta",
           text: L(
-            "Марта кружляє перед дзеркалом у чесько-моравському крої — пишних білих вишитих рукавах, темно-синьому оксамитовому корсеті зі шнурівкою та багряній спідниці з квітковим фартухом: «Бабуся казала: якщо не забудеш свій крой і пісню, то навіть далеко від Влтави не загубиш себе».",
-            "Marta turns before the glowing mirror in an authentic Bohemian-Czech *kroj*—crisp puffed white embroidered sleeves, a laced royal-blue velvet bodice, and a pleated crimson floral skirt: 'Grandmother always said: if you remember your *kroj* and your songs, you never lose yourself—even far from the Vltava.'"
-          )
-        },
-        {
-          cg: "cg_theater_backstage_dress",
-          speaker: "rajesh",
-          text: L(
-            "У дверях гримерної з'являється високий, сяючий д-р Раджеш у кремово-золотому шовковому бенгальському панджабі, білому дхоті й вишитій бордовій шалі уттарія через плече — із букетом ялицевих гілок та склянками гарячого чаю: «Намаскар, друзі! Моя родина в Калькутті пишалася б такою залою!»",
-            "Tall, radiant Dr. Rajesh steps through the dressing-room door in an ivory-and-gold Bengali silk *panjabi*, neatly pleated white *dhoti*, and burgundy-gold woven *uttariya* shawl draped across one shoulder, carrying evergreens and hot tea: 'Namaskar, friends! My family in Calcutta would weep with joy seeing this room!'"
-          )
-        },
-        {
-          cg: "cg_theater_backstage_dress",
-          text: L(
-            "Поруч Софія у ніжній синьо-золотій полтавській вишиванці й оксамитовій керсетці ділиться стрічками з Дар'єю (у яскравій запорізькій вишиванці) та Клавою (в одеській вишитій сорочці з квітчастою шовковою хусткою). А в кутку проф. Лев Бергер каніфолить смичок скрипки поруч із бандурою Чумака та зосередженим Геною у вишитій сорочці. До третього дзвінка лишається п'ять хвилин — кому допомогти за лаштунками?",
-            "Beside them, Sofiya in a blue-and-gold Poltava *vyshyvanka* and velvet *kersetka* shares ribbons with Darya (bold Zaporizhzhian embroidery) and Klava (festive Odesite blouse and vivid floral silk shawl). In the corner, Prof. Lev Berger rosins his violin bow next to Chumak's bandura and earnest Gena in a linen *sorochka*. Five minutes until third bell—who should I help backstage?"
+            "Марта, поправляючи срібну брошку на синьому корсеті чеського крою перед дзеркалом, усміхається: «У Празі забороняли чеські пісні, тут забороняють українські й грузинські... А в підвалі Клави ми на одну ніч — справжні!» Поруч Софія у полтавській синьо-золотій вишиванці й Клава в одеській хустці зустрічають високого усміхненого Раджеша у шовковому бенгальському панджабі зі склянками гарячого чаю. Кому допомогти перед виходом на камерну сцену бару?",
+            "Fastening a silver brooch onto the laced blue bodice of her Bohemian *kroj*, Marta smiles in the bulb-lit mirror: 'They banned Czech songs in Prague, they ban Ukrainian and Georgian ones here... yet inside Klava's cellar, for one night we get to be real!' Beside her, Sofiya in a blue-and-gold Poltava *vyshyvanka* and Klava in her Odesite silk shawl greet tall smiling Dr. Rajesh in his ivory-and-gold Bengali *panjabi* carrying hot tea. Who should I help before stepping onto the cabaret stage?"
           )
         }
       ],
-      choicePrompt: () => L("ЗА ЛАШТУНКАМИ ТЕАТРУ — Кому допомогти перед виходом на сцену?", "THEATER BACKSTAGE — Who Will You Help Before Curtain Rise?"),
+      choicePrompt: () => L("ЗА ЛАШТУНКАМИ НУАР-БАРУ — Кому допомогти перед підпільним виступом?", "NOIR BAR BACKROOM — Who Will You Help Before Stepping Onstage?"),
       choices: () => [
         {
           cardImg: "assets/chars/valeria_blush.jpg",
           cardPortrait: true,
-          cardSub: L("Застебнути коралове намисто", "Clasp her red coral namysto"),
+          cardSub: L("Застебнути коралі під її темною шинелею на гачку", "Clasp her coral beads beneath her hanging NKVD coat"),
           label: L("Допомогти Валерії з кораловим намистом", "Help Valeria clasp her coral namysto"),
           tag: "🌺",
           onSelect: (st) => { st.flags.theaterHelper = "valeria"; },
@@ -101,7 +95,7 @@
         {
           cardImg: "assets/chars/nino_smile.jpg",
           cardPortrait: true,
-          cardSub: L("Поправити кахетинську шаль і ритм картулі", "Check her Kakhetian veil & Kartuli tempo"),
+          cardSub: L("Поправити кахетинський манділі й ритм картулі", "Check her Kakhetian veil & Kartuli tempo"),
           label: L("Допомогти Ніно перед грузинським танцем", "Help Nino prepare for her Georgian dance"),
           tag: "🍇",
           onSelect: (st) => { st.flags.theaterHelper = "nino"; },
@@ -111,7 +105,7 @@
         {
           cardImg: "assets/chars/marta_smile.jpg",
           cardPortrait: true,
-          cardSub: L("Налаштувати піаніно й застібку крою", "Tune the stage piano & kroj brooch"),
+          cardSub: L("Перевірити старе піаніно бару й чеський крой", "Check the bar's upright piano & Czech kroj"),
           label: L("Допомогти Марті з чеським кроєм і нотами", "Help Marta with her Czech kroj & sheet music"),
           tag: "🎻",
           onSelect: (st) => { st.flags.theaterHelper = "marta"; },
@@ -121,7 +115,7 @@
         {
           cardImg: "assets/chars/rajesh_smile.jpg",
           cardPortrait: true,
-          cardSub: L("Відрепетирувати переклад віршів Тагора", "Rehearse his Tagore poetry recitation"),
+          cardSub: L("Відрепетирувати заборонену поезію Тагора", "Rehearse his uncensored Tagore verses"),
           label: L("Відрепетирувати декламацію з д-ром Раджешем", "Rehearse Tagore verses with Dr. Rajesh"),
           tag: "🪷",
           onSelect: (st) => { st.flags.theaterHelper = "rajesh"; },
@@ -129,31 +123,31 @@
           next: "theater_backstage_help"
         },
         {
-          cardImg: "assets/chars/lev.jpg",
+          cardImg: "assets/chars/klava_smile.jpg",
           cardPortrait: true,
-          cardSub: L("Допомогти проф. Бергеру, Гені та Чумаку", "Cue Prof. Berger, Gena & Chumak's instruments"),
-          label: L("Налаштувати дует скрипки Бергера, Гени й бандури", "Help Prof. Berger, Gena & Chumak tune onstage"),
-          tag: "🎼",
+          cardSub: L("Перевірити засув, хабар і скрипку проф. Бергера", "Double-check the alley bolt, bribe & Berger's violin"),
+          label: L("Допомогти Клаві, проф. Бергеру й Гені за лаштунками", "Help Klava, Prof. Berger & Gena lock down backstage"),
+          tag: "🎷",
           onSelect: (st) => { st.flags.theaterHelper = "lev_gena"; },
-          effects: { affection: { gena: 10, sofiya: 5 }, dignity: 5, noRivalry: true },
+          effects: { affection: { klava: 8, gena: 8 }, suspicion: -3, dignity: 5, noRivalry: true },
           next: "theater_backstage_help"
         }
       ]
     },
 
     theater_backstage_help: {
-      chapter: () => L("ТЕАТР БУДИНКУ КУЛЬТУРИ • ПЕРЕД ЗАВІСОЮ", "PALACE OF CULTURE THEATER • BEFORE CURTAIN"),
-      bg: "cinema",
+      chapter: () => L("ПІДПІЛЬНИЙ НУАР-БАР • ЗА ОКСАМИТОВОЮ ЗАВІСОЮ", "UNDERGROUND NOIR BAR • BEHIND THE VELVET CURTAIN"),
+      bg: "noir_bar",
       music: "bukovyna_hearth",
       lines: (st) => {
         const h = st.flags.theaterHelper || "valeria";
         if (h === "valeria") {
           return [{
-            stage: { center: { char: "valeria", mood: L("Лагідний рум'янець", "Soft Blush"), emote: "🌺" } },
+            stage: { center: { char: "valeria", mood: L("Таємна довіра", "Secret Trust"), emote: "🌺" } },
             speaker: "valeria",
             text: L(
-              "Мої пальці обережно застібають латунний замочок червоних коралів на її шиї. Валерія на мить завмирає біля дзеркала, і в її смарагдових очах тане суворість майора: «Смішно, Петре... уперше за чотири роки на мені тканина без петлиць і погонів. І мені зовсім не холодно».",
-              "My fingers carefully fasten the brass clasp of the red coral beads behind her neck. Valeria pauses before the mirror, the stern Major melting from her emerald-green eyes: 'Funny, Petro... for the first time in four years, I'm wearing cloth without collar tabs or shoulder boards. And I don't feel cold at all.'"
+              "Мої пальці застібають латунний замочок червоних коралів, а прямо за її спиною на гачку висить грізний темний мундир НКВС. Валерія стишує голос до шепоту, її смарагдові очі сяють тривогою й ніжністю: «Я ризикую трибуналом уже тим, що стою тут без погонів, Петре... Але поруч із тобою я вперше не боюся бути живою».",
+              "My fingers fasten the brass clasp of her red coral beads while her stern dark NKVD greatcoat hangs on the hook right behind her. Valeria lowers her voice to a whisper, emerald-green eyes shining: 'Just standing here out of uniform could put me before a tribunal, Petro... Yet beside you, for the first time, I'm not afraid to feel alive.'"
             )
           }];
         }
@@ -162,18 +156,18 @@
             stage: { center: { char: "nino", mood: L("Гордість Кахетії", "Kakhetian Grace"), emote: "🍇" } },
             speaker: "nino",
             text: L(
-              "Ніно випрямляє спину, плавно розводить руки в довгих золотисто-бордових рукавах і тихо наспівує ритм «Картулі»: «У грузинському танці жінка пливе, мов лебідка по гірському озеру, а партнер оберігає її простір, не торкаючись силою. Така вже в нас гідність, Петре! Поплескай мені з першого ряду!»",
-              "Nino lifts her chin, gracefully spreading her arms in the long gold-trimmed burgundy sleeves as she hums the *Kartuli* rhythm: 'In Georgian dance, a woman glides like a swan across mountain water, and her partner honors her space with pure respect—never force. That is dignity, Petro! Clap loud for me!'"
+              "Ніно випрямляє спину, плавно розводить руки в довгих золотисто-бордових рукавах і тихо наспівує ритм «Картулі»: «Нам заборонили наші княжі пісні, Петре — але за цими цегляними стінами сьогодні оживе вся Кахетія! Пообіцяй, що дивитимешся на мене з першого столика!»",
+              "Nino lifts her chin, spreading her arms in the long gold-trimmed burgundy sleeves as she hums *Kartuli*: 'They banned our old mountain songs, Petro—yet behind these brick walls tonight, all of Kakheti breathes again! Promise you'll watch me from the front table!'"
             )
           }];
         }
         if (h === "marta") {
           return [{
-            stage: { center: { char: "marta", mood: L("Тепла ностальгія", "Warm Nostalgia"), emote: "🎻" } },
+            stage: { center: { char: "marta", mood: L("Празьке світло", "Prague Spark"), emote: "🎻" } },
             speaker: "marta",
             text: L(
-              "Я допомагаю Марті закріпити срібну брошку на синьому корсеті та розкладаю пожовклі ноти «Слов'янських танців» Дворжака. «Коли гратиму фінальний акорд, — шепоче вона, — уяви, що за вікном не Урал, а вечірні ліхтарі Карлового мосту. Дякую, що не вважаєш нас просто номерами в анкеті, Петре».",
-              "I help Marta fasten her silver brooch onto the laced royal-blue bodice and smooth her yellowed Dvořák *Slavonic Dances* score. 'When I strike the final chord,' she whispers, 'imagine Charles Bridge's evening lanterns outside instead of Ural frost. Thank you for seeing people instead of dossier numbers, Petro.'"
+              "Я допомагаю Марті розкласти пожовклі ноти Дворжака на старому піаніно бару. «Коли клавіші зазвучать під димом свічок, — шепоче вона в чеському крої, — уяви, що ми не в закритому місті на Уралі, а в маленькій кав'ярні біля Карлового мосту. Дякую, що розділив із нами цю небезпечну красу, Петре».",
+              "I help Marta smooth her yellowed Dvořák score onto the speakeasy's upright piano. 'When the keys ring through the candlelight,' she whispers in her Bohemian *kroj*, 'pretend we aren't in a closed Ural town, but a hidden café by Charles Bridge. Thank you for sharing this dangerous beauty with us, Petro.'"
             )
           }];
         }
@@ -182,20 +176,20 @@
             stage: { center: { char: "rajesh", mood: L("Сяйво поезії", "Poetic Radiance"), emote: "🪷" } },
             speaker: "rajesh",
             text: L(
-              "Раджеш вирівнює складки своєї вишитої шалі й тихо читає рядок Рабіндраната Тагора спершу співучою бенгальською, а потім у перекладі: «Де розум не знає страху, а голова піднесена високо...» Він усміхається тепло й світло: «Сьогодні ввечері, мій друже, цей театр стане саме таким місцем!»",
-              "Rajesh smooths the woven folds of his burgundy-gold shawl and recites Rabindranath Tagore first in melodic Bengali, then translated: '*Where the mind is without fear and the head is held high...*' His smile warms the whole room: 'Tonight, my friend, this little theater will be exactly that place!'"
+              "Раджеш вирівнює складки своєї вишитої шалі й тихо читає рядок Рабіндраната Тагора спершу бенгальською, а потім пошепки: «Де розум не знає страху, а голова піднесена високо...» Його тепла усмішка освітлює напівтемряву підвалу: «Навіть якщо свобода ховається в підпільному барі, Петре, вона все одно сильніша за будь-яку заборону!»",
+              "Rajesh smooths his burgundy-gold *uttariya* shawl and recites Rabindranath Tagore first in melodic Bengali, then softly translated: '*Where the mind is without fear and the head is held high...*' His warm smile lights the brick alcove: 'Even when freedom has to hide in a cellar bar, Petro, it is still stronger than every ban!'"
             )
           }];
         }
         return [{
           stage: {
             left: { char: "lev", mood: L("Скрипка пам'яті", "Violin of Memory"), emote: "🎻" },
-            right: { char: "gena", mood: L("Зосереджений захват", "Proud Focus"), emote: "✨" }
+            right: { char: "klava", mood: L("Конспіраторка", "Speakeasy Queen"), emote: "🎷" }
           },
           speaker: "lev",
           text: L(
-            "Проф. Лев Бергер бере ніжну, пронизливу клезмерську фразу на старій скрипці — і бандура Чумака підхоплює її в унісон. Гена, виправляючи комір своєї вишитої сорочки, вражено шепоче: «Неймовірно, професоре... українська думка й єврейська скрипка звучать, як дві сестри з одного двору!» Бергер лагідно киває: «Бо ми й жили на одній землі століттями, юначе».",
-            "Prof. Lev Berger draws a haunting, tender Klezmer phrase from his old violin—and Chumak's bandura answers it in seamless harmony. Straightening the collar of his embroidered *sorochka*, Gena whispers in awe: 'Incredible, Professor... Ukrainian bandura and Jewish violin sound like two sisters from the same courtyard!' Berger nods gently: 'Because we shared that courtyard for centuries, young man.'"
+            "Клава підморгує, перевіряючи сталевий засув, поки проф. Лев Бергер бере пронизливу клезмерську фразу на скрипці, а бандура Чумака й голос Гени підхоплюють її в унісон. «Неймовірно, професоре...» — шепоче Гена. Бергер лагідно посміхається: «Сьогодні ми граємо все те, що нам наказали забути».",
+            "Klava winks as she tests the iron cellar bolt while Prof. Lev Berger draws a soulful Klezmer phrase from his violin—answered by Chumak's bandura and Gena's awe-struck whisper. Berger smiles gently: 'Tonight we play everything they ordered us to forget.'"
           )
         }];
       },
@@ -203,37 +197,37 @@
     },
 
     theater_stage_performance: {
-      chapter: () => L("ТЕАТР БУДИНКУ КУЛЬТУРИ • ТРІУМФ НА СЦЕНІ", "PALACE OF CULTURE THEATER • STAGE TRIUMPH"),
-      bg: "cinema",
+      chapter: () => L("ПІДПІЛЬНИЙ НУАР-БАР • ТАЄМНИЙ ВИСТУП І СТУК У ДВЕРІ", "UNDERGROUND NOIR BAR • SECRET PERFORMANCE & THE KNOCK"),
+      bg: "noir_bar",
       music: "carpathian_bloom",
       lines: () => [
         {
           cg: "cg_theater_national_dress_ensemble",
           note: "national_dress_gala",
-          protagMood: L("Гордість за команду", "Heart Full of Pride"),
+          protagMood: L("Захоплення й адреналін", "Defiant Pride"),
           text: L(
-            "Пурпурова оксамитова завіса розсувається. У передній ложі, примружившись і тримаючи напоготові блокнот, сидить академік Крутов — він явно чекає ідеологічної промашки. Та вже з першого такту скрипки проф. Бергера й бандури Чумака зала завмирає.",
-            "The crimson velvet curtain parts. Down in the front balcony box sits Academician Krutov, notebook poised, squinting for any ideological slip. Yet from the very first phrase of Prof. Berger's violin weaving into Chumak's bandura, the entire hall falls breathless."
+            "У димному бурштиновому світлі свічок оксамитова завіса камерної сцени бару розсувається. За столиками під цегляними склепіннями завмирають бійці 312-го й підпільні друзі Клави — ніби потрапили в заборонений сон. Скрипка проф. Бергера зливається з бандурою Чумака, Ніно пливе у шляхетному картулі, Марта розсипає акорди на піаніно, Раджеш читає Тагора, а весь наш гурт у заборонених вишиванках, крої та шовку тихо, пронизливо співає «Верховино, світку ти наш»!",
+            "In smoky amber candlelight, the speakeasy's crimson stage curtain parts. At dark tables beneath brick arches, 312th veterans and Klava's trusted friends fall breathless as if stepping into a forbidden dream. Prof. Berger's Klezmer violin weaves into Chumak's bandura, Nino glides through *Kartuli*, Marta sends sparks across the upright piano, Rajesh speaks Tagore, and all nine of us—in banned *vyshyvankas*, *kroj*, *kartuli kaba*, and Bengali silk—sing *Verkhovyno* in glowing harmony!"
           )
         },
         {
           cg: "cg_theater_national_dress_ensemble",
           text: L(
-            "Ніно плавно, немов гірський вітер, проходить у шляхетному грузинському картулі. Марта виводить на сценічному піаніно сонячну чеську мелодію, д-р Раджеш читає Тагора голосом, від якого теплішає повітря, а тоді весь наш гурт — у вишиванках, крої, картулі кабі та бенгальському шовку — підхоплює у багатоголоссі «Верховино, світку ти наш»!",
-            "Nino glides across the amber footlights in a noble Georgian *Kartuli* turn. Marta draws sunlit Bohemian melodies from the stage piano, Dr. Rajesh speaks Tagore in a voice warm as monsoon summer, and then our entire ensemble—in Ukrainian *vyshyvankas*, Czech *kroj*, Georgian *kartuli kaba*, and Bengali silk—rises together in soaring harmony on *Verkhovyno, Svitku Ty Nash*!"
+            "Щойно зала вибухає приглушеними, гарячими оплесками й дзвоном келихів — раптом зверху, у залізні двері з провулку, лунає різкий, тривожний стукіт! У барі миттєво стихає музика: один із підручних Крутова щось запідозрив і вимагає відчинити!",
+            "Just as the cellar erupts into hushed, radiant applause and clinking glasses—a sharp, ominous pounding rattles the iron alley door upstairs! Music freezes dead across the bar: one of Academician Krutov's snoopers got suspicious and is demanding entry!"
           )
         },
         {
-          cg: "cg_theater_national_dress_ensemble",
-          speaker: "krutov",
+          stage: { center: { char: "valeria", mood: L("Крижаний щит майора НКВС", "Ice-Cold NKVD Shield"), emote: "⚡" } },
+          speaker: "valeria",
           text: L(
-            "Поранені солдати 312-го батальйону й містяни підводяться у шквалі овацій; з балкона на сцену летять паперові квіти й гілочки мімози. Академік Крутов, бачачи, що сотні очей обернулися на ложу, змушений скривитися, підвестися й дерев'яно зааплодувати крізь зуби. Цього вечора контроль програв людській красі.",
-            "Wounded soldiers of the 312th Battalion and townsfolk rise in a thunderous standing ovation, tossing paper blossoms and evergreen sprigs from the balcony. Seeing hundreds of eyes turn toward his box, Academician Krutov is forced to stand and clap stiffly through clenched teeth. Tonight, sterile control has lost completely to human dignity."
+            "Не вагаючись ані секунди, Валерія хапає зі стільця свій темний мундир, накидає на плечі грізну чорну шинель НКВС, насуває кашкет на брови й крокує сходами вгору. За хвилину з темного провулку лунає її крижаний офіцерський голос: «ХТО СМІЄ ЗРИВАТИ ЗАСЕКРЕЧЕНУ ОПЕРАЦІЮ КОНТРРОЗВІДКИ?! ГЕТЬ ЗВІДСИ, ДОКИ Я НЕ ОФОРМИЛА ОРДЕР НА ВАШ АРЕШТ!» Кроки шпигуна панічно тікають у сніг — і підвал вибухає вдячним шепотом оплесків!",
+            "Without a split-second's hesitation, Valeria snatches her razor-sharp dark NKVD greatcoat and peaked cap off the stage chair, throws the dark coat dramatically across her shoulders, and marches up the brick steps. Seconds later her ice-cold officer command slices through the snowy alley: 'WHO DARES COMPROMISE A CLASSIFIED COUNTER-INTELLIGENCE OPERATION?! VANISH BEFORE I WRITE YOUR ARREST WARRANT!' Panicked boots bolt down the street—and the cellar bursts into grateful whispered cheers!"
           )
         }
       ],
-      effects: { suspicion: -8, battalion: 10, dignity: 15, bimba: 4 },
-      choicePrompt: () => L("АНТРАКТ ПІД ОПЛЕСКИ — Кого запросити на оксамитовий балкон театру?", "INTERMISSION APPLAUSE — Whom Will You Escort to the Velvet Balcony?"),
+      effects: { suspicion: -6, battalion: 10, dignity: 16, bimba: 4 },
+      choicePrompt: () => L("ОКСАМИТОВІ КАБІНКИ НУАР-БАРУ — Із ким розділити тихий келих і розмову при свічках?", "VELVET BOOTHS OF THE NOIR BAR — Who Will You Share a Quiet Candlelit Table With?"),
       choices: () =>
         ROMANCE_CARDS().map((c) => {
           const obj = window.CHARACTERS[c.id];
@@ -242,7 +236,7 @@
             cardPortrait: true,
             cardSub: L(c.subUk, c.subEn),
             label: L(c.uk, c.en),
-            tag: "🎭✨",
+            tag: "🎷🕯️",
             onSelect: (st) => {
               st.flags.theaterBalconyPartner = c.id;
             },
@@ -253,51 +247,51 @@
     },
 
     theater_balcony_encore: {
-      chapter: () => L("ТЕАТРАЛЬНИЙ БАЛКОН • СВІТЛО РАМПИ", "THEATER BALCONY • AFTER THE CURTAIN CALL"),
-      bg: "cinema",
+      chapter: () => L("ПІДПІЛЬНИЙ НУАР-БАР • ОКСАМИТОВА КАБІНКА", "UNDERGROUND NOIR BAR • CANDLELIT VELVET BOOTH"),
+      bg: "noir_bar",
       music: "tender",
       lines: (st) => {
         const pid = st.flags.theaterBalconyPartner || "valeria";
         const dialogues = {
           valeria: {
-            moodUk: "Тепло без броні", moodEn: "Warmth Without Armor",
-            uk: "На тихому балконі Валерія торкається вишитих червоних ромбів на рукаві: «Бабуся вчила мене, що вишиванка — це оберіг. Я думала, що розучилася вірити в обереги... доки не побачила, як ти дивився на мене на сцені, Петре. І тобі неймовірно личить твоя сорочка».",
-            en: "On the quiet balcony, Valeria traces the red embroidered diamonds along her sleeve: 'Grandmother told me a *vyshyvanka* is a talisman. I thought I'd forgotten how to believe in talismans... until I saw the way you looked at me onstage, Petro. And yours suits you far too well.'"
+            moodUk: "Тріумф і ніжність", moodEn: "Triumph & Tenderness",
+            uk: "У дальній оксамитовій кабінці Валерія знову знімає кашкет і, переводячи подих, усміхається з-під темної шинелі, під якою досі видно червоно-чорну вишиванку: «Уявляєш, Петре... уперше мій грізний мундир НКВС захистив саме те, що мав би знищувати. І знаєш — мені анітрохи не соромно».",
+            en: "In a shadowy crimson velvet booth, Valeria sets down her peaked cap and catches her breath, her red-and-black *vyshyvanka* peeking from beneath the dark NKVD greatcoat: 'Imagine that, Petro... for the first time, my terrifying NKVD uniform protected the exact thing it was ordered to crush. And I don't regret a single second.'"
           },
           sofiya: {
             moodUk: "Полтавська ніжність", moodEn: "Poltava Tenderness",
-            uk: "Софія всміхається під золотим світлом люстри, її синя вишивка сяє на білому льоні: «Коли зала заспівала разом із нами, я відчула, що Полтава не зникла — вона просто переїхала сюди, у наші серця. Дякую за цей вечір, Петре».",
-            en: "Sofiya smiles beneath the golden chandelier, her blue Poltava stitches gleaming against white linen: 'When the audience sang along with us, I felt that Poltava hadn't vanished—it simply moved into our hearts. Thank you for tonight, Petro.'"
+            uk: "Софія гріє долоні біля свічки в оксамитовій кабінці, її синя полтавська вишивка мерехтить у напівтемряві: «Нехай це підвал і хай за дверима патрулі — але коли ми заспівали разом, Полтава на мить ожила. Дякую, що беріг нас сьогодні, Петре».",
+            en: "Sofiya warms her palms beside the booth candle, her blue Poltava stitches shimmering in the dim noir glow: 'Even in a locked cellar with patrols outside, the moment we sang together, Poltava came alive again. Thank you for keeping us safe tonight, Petro.'"
           },
           darya: {
             moodUk: "Запорізька гордість", moodEn: "Zaporizhzhian Pride",
-            uk: "Дар'я сміється, підправляючи червону крайку на талії: «Бачив пику Крутова, коли бійці 312-го встали на нашій пісні?! Оце я розумію — моральний залп більшої сили, ніж гаубиця! І, Петре... у вишиванці ти виглядаєш як справжній козацький полковник!»",
-            en: "Darya laughs, adjusting the crimson woven sash at her waist: 'Did you see Krutov's face when the 312th veterans stood up during our song?! Now *that's* a morale barrage stronger than a howitzer! And Petro... in that *vyshyvanka*, you look like a true Cossack colonel!'"
+            uk: "Дар'я тихо регоче над келихом темного квасу, підправляючи червону крайку: «Бачив, як шпигун Крутова дременув, коли Валерія гримнула на нього в провулку?! От тобі й підпільна оборона! А у вишиванці під димом свічок ти, Петре, викапаний козацький полковник!»",
+            en: "Darya chuckles over a mug of dark kvass, tugging her crimson woven sash: 'Did you hear Krutov's snooper sprint away when Valeria roared at him in the alley?! Now *that's* underground defense! And in candlelight wearing that *vyshyvanka*, Petro, you look like a true Cossack colonel!'"
           },
           nino: {
             moodUk: "Сяйво картулі каба", moodEn: "Radiant in Kartuli Kaba",
-            uk: "Ніно щасливо кружляє на балконі, і її мереживна манділі ловить золоте світло: «У Кахетії кажуть: гість — це дар від Бога, а друг, який шанує твій дім — то вже родина. Сьогодні ти подарував мені цілу Грузію посеред уральського снігу, Петре!»",
-            en: "Nino spins joyfully on the balcony, her lace *mandili* catching the chandelier gold: 'In Kakheti we say a guest is a gift from God, and a friend who honors your heritage is already family. Tonight you gave me all of Georgia in the middle of Ural snow, Petro!'"
+            uk: "Ніно піднімає глиняний келих Сапераві в напівтемній кабінці, її мереживна манділі ловить тепле світло свічки: «За свободу, яку не можна закрити жодним указом, Петре! Сьогодні в цьому підпільному барі ти подарував мені цілу Грузію!»",
+            en: "Nino raises a clay cup of Saperavi in the candlelit booth, her lace *mandili* catching warm amber light: 'To the freedom no decree can ever lock away, Petro! Tonight in this secret cellar bar, you gave me all of Georgia!'"
           },
           marta: {
             moodUk: "Празьке світло", moodEn: "Prague Light",
-            uk: "Марта притуляється до оксамитового поруччя у своєму чеському крої й мрійливо усміхається: «Коли-небудь війна скінчиться, Петре. І я покажу тобі справжню Прагу навесні — не в театрі, а під каштанами біля річки. А доти хай цей вечір гріє нас обох».",
-            en: "Marta leans against the velvet railing in her Bohemian *kroj* with a dreamy smile: 'Someday this war will end, Petro. And I'll show you the real Prague in spring—not painted on canvas, but under chestnuts by the river. Until then, let tonight keep us both warm.'"
+            uk: "Марта відкидається на червоний оксамит у своєму чеському крої й мрійливо посміхається під тихий джаз патефона: «Таємний бар, заборонена музика, вірні друзі... Колись війна скінчиться, Петре, і я поведу тебе в точно таку ж затишну кав'ярню у вільній Празі».",
+            en: "Marta leans back into the crimson velvet in her Bohemian *kroj*, smiling softly to the bar's quiet gramophone: 'A secret cellar bar, forbidden music, loyal friends... Someday this war will end, Petro, and I'll take you to a candlelit café just like this in a free Prague.'"
           },
           klava: {
-            moodUk: "Одеський блиск", moodEn: "Odesite Sparkle",
-            uk: "Клава грайливо накидає край своєї квітчастої шовкової хустки мені на плече: «Ну що, пане професоре, скажи чесно — навіть на Приморському бульварі в Одесі не бувало такого фурору! А за обличчя Крутова я б заплатила двома ящиками мандаринів!»",
-            en: "Klava playfully drapes the corner of her floral silk shawl across my shoulder: 'Tell me honestly, Professor—even Primorsky Boulevard in Odesa never saw an encore like that! And for the look on Krutov's face, I'd have paid two crates of tangerines!'"
+            moodUk: "Королева підпілля", moodEn: "Queen of the Underground",
+            uk: "Клава грайливо цокається зі мною в напівтемряві й накидає край своєї одеської шовкової хустки мені на плече: «Ну що, професоре, скажи чесно — варті ті дві пляшки хабаря такого вечора?! Найкращий підпільний концерт від Одеси до Уралу — і все під самісіньким носом у Крутова!»",
+            en: "Klava clinks glasses with a triumphant wink, draping the corner of her Odesite silk shawl across my shoulder: 'Tell me honestly, Professor—weren't those two bribe bottles worth every drop?! The finest underground show from Odesa to the Urals—pulled off right under Krutov's nose!'"
           },
           rajesh: {
             moodUk: "Тепло Калькутти", moodEn: "Calcutta Warmth",
-            uk: "Раджеш складає долоні в теплому жесті вдячності, його золотий панджабі мерехтить у світлі ламп: «У Москві мене вчили, що нації мають розчинитися в гаслах. А тут, на сцені з вами, я побачив справжнє братерство — де кожен цвіте власним кольором. Я щасливий, що залишився біля тебе, Петре».",
-            en: "Rajesh folds his palms in warm gratitude, his ivory-and-gold Bengali *panjabi* glowing beneath the lamps: 'In Moscow they lectured that cultures should dissolve into slogans. Here onstage with you, I saw real fellowship—where every culture blooms in its own true color. I am so glad I stayed beside you, Petro.'"
+            uk: "Раджеш складає долоні в теплому жесті вдячності, його золотий бенгальський панджабі мерехтить у світлі свічки: «У Москві мені казали, що культури мають розчинитися в гаслах. А тут, у таємному підвалі, я побачив справжнє серце кожного народу. Я щасливий, що залишився біля тебе, Петре».",
+            en: "Rajesh folds his palms in warm gratitude, his ivory-and-gold Bengali *panjabi* glowing beside the candle: 'In Moscow they lectured that cultures must dissolve into slogans. Down here in a secret cellar, I saw the true living heart of every people. I am so glad I stayed beside you, Petro.'"
           },
           gena: {
             moodUk: "Щира гордість", moodEn: "Heartfelt Pride",
-            uk: "Гена знімає окуляри, ніяково посміхається й торкається вишивки на грудях: «Знаєш, Петре... я раніше думав, що лише формули на дошці мають вагу. А коли почув, як зала дихає в унісон із нашими піснями... я нарешті зрозумів, заради чого ми взагалі тримаємося разом».",
-            en: "Gena takes off his spectacles, smiling shyly as he touches the embroidery at his chest: 'You know, Petro... I used to think only equations on a blackboard mattered. Hearing the whole hall breathe in unison with our songs... I finally understand what we're really protecting.'"
+            uk: "Гена тихо торкається синьо-білої вишивки на грудях і дивиться на вогник свічки: «Знаєш, Петре... я раніше думав, що лише формули мають вагу. А сьогодні, коли ми ризикували всім заради однієї вільної ночі й пісні... я нарешті зрозумів, що таке гідність».",
+            en: "Gena quietly traces the blue-and-white embroidery on his chest, gazing into the candle flame: 'You know, Petro... I used to think only formulas on a blackboard mattered. Tonight—risking everything for one free evening and a real song—I finally understand what dignity means.'"
           }
         };
         const d = dialogues[pid] || dialogues.valeria;
@@ -308,10 +302,10 @@
             text: L(d.uk, d.en)
           },
           {
-            stage: { center: { char: pid, mood: L("Спільна пам'ять", "Shared Memory"), emote: "✨" } },
+            stage: { center: { char: pid, mood: L("Таємниця, що гріє", "A Secret That Keeps Us Warm"), emote: "✨" } },
             text: L(
-              "Дорогою назад до монастиря ніхто не поспішає ховати вишиванки, картулі каба, крой чи шовкову шаль під кожухи. Уперше за всю зиму уральська ніч здається лагідною.",
-              "On the walk back to St. Nicholas Monastery, nobody hurries to hide their *vyshyvankas*, *kartuli kaba*, *kroj*, or silk shawl under winter coats. For the first time all winter, the Ural night feels gentle."
+              "Перед світанком ми парами вислизаємо з чорного ходу нуар-бару назад до монастиря, сховавши заборонені вишиванки, картулі каба, крой і шовк під зимові пальта — але тепло цієї підпільної ночі вже не забере жодна перевірка.",
+              "Before dawn we slip out the noir bar's back alley in pairs toward the monastery, tucking our banned *vyshyvankas*, *kartuli kaba*, *kroj*, and silk beneath winter coats—carrying a warmth no inspection can ever confiscate."
             )
           }
         ];

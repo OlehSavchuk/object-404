@@ -158,7 +158,7 @@
           { done: wk > 12, uk: "Тиж. 12: Новий рік, ключ Кравчука та Святвечір", en: "Wk 12: Kyiv Key & Sviatyi Vechir Supper" },
           { done: !!fl.branchWinterDone || wk > 14, uk: `Тиж. 14: Зимова розвилка (${fl.branchWinter === "town_night" ? "Ніч у місті" : fl.branchWinter === "deep_crypt" ? "Катакомби з котом" : "Не обрано"})`, en: `Wk 14: Winter Exclusive Split (${fl.branchWinter || "Open"})` },
           { done: wk > 16, uk: "Тиж. 16: Ревізія Крутова та Обітниця в крипті 1775 р.", en: "Wk 16: Krutov Audit & 1775 Crypt Pact", cp: "cp_jan" },
-          { done: !!fl.theaterNationalDressDone || wk > 17, uk: "Тиж. 17: Вечір національних костюмів у Театрі 🎭", en: "Wk 17: Palace of Culture National Dress Gala 🎭" },
+          { done: !!fl.theaterNationalDressDone || wk > 17, uk: "Тиж. 17: Підпільний нуар-бар Клави — Ніч національних костюмів 🎷🎭", en: "Wk 17: Klava's Bribed Noir Bar — Secret National Dress Night 🎷🎭" },
           { done: !!fl.noirCoverup1Done || wk > 18, uk: "Тиж. 18: Ревізор Морозов і спільне алібі", en: "Wk 18: Inspector Morozov Cover-Up" },
           { done: wk > 20, uk: "Тиж. 20: Масниця (Колодій) і весняна телеграма", en: "Wk 20: Maslianytsia Bonfire & Spring Dispatch" }
         ]
