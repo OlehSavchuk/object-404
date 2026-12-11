@@ -2271,3 +2271,51 @@ kbd {
   border-color: rgba(56, 217, 245, 0.65);
   color: #8ce8ff;
 }
+
+/* Illustrated Cultural & Historical Wiki Tabs */
+.wiki-intro-banner {
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: rgba(56, 217, 245, 0.09);
+  border: 1px solid rgba(130, 204, 221, 0.35);
+  color: #cde8f5;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.wiki-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.wiki-tab-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(216, 178, 110, 0.32);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.wiki-tab-btn:hover,
+.wiki-tab-btn.active {
+  background: linear-gradient(135deg, rgba(216, 178, 110, 0.32), rgba(56, 217, 245, 0.25));
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.wiki-thumb {
+  width: 78px !important;
+  height: 78px !important;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(216, 178, 110, 0.45);
+  flex-shrink: 0;
+}

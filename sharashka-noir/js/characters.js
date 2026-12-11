@@ -187,6 +187,12 @@ window.ITEMS_CATALOG = {
     title: "Klava's 1943 Shortwave & Frontline Map",
     img: "assets/items/frontline_radio.jpg",
     desc: "A glowing vacuum-tube shortwave receiver hidden behind Boiler #2 beside a hand-marked 1943–1944 map of Ukraine's frontline."
+  },
+  lend_lease_parcel: {
+    id: "lend_lease_parcel",
+    title: "American Lend-Lease Parcel & Warm Letter",
+    img: "assets/items/lend_lease_parcel.jpg",
+    desc: "Red-and-gold tins of U.S. pork tushonka, dark chocolate, thick cream wool socks, and a warm handwritten airmail letter from a family in Pittsburgh wishing courage and peace across the ocean."
   }
 };
 

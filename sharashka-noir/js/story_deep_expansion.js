@@ -1493,3 +1493,77 @@
     }
   });
 })();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 9. AMERICAN LEND-LEASE PARCEL, WARM HANDWRITTEN LETTER & SHORTWAVE RADIO (WK 9)
+    // =========================================================================
+    event_lend_lease_america: {
+      chapter: () => L("ГРУДЕНЬ 1943 • АМЕРИКАНСЬКА ПОСИЛКА Й ГОЛОС ІЗ-ЗА ОКЕАНУ", "DECEMBER 1943 • AMERICAN LEND-LEASE PARCEL & SHORTWAVE VOICE"),
+      bg: "barracks",
+      music: "jazz",
+      clearStage: true,
+      note: ["lend_lease_america", "western_radio_svoboda"],
+      lines: () => [
+        {
+          item: "lend_lease_parcel",
+          stage: {
+            left: { char: "klava", mood: L("Трофейний ящик!", "Smuggler's Grin"), emote: "📦" },
+            right: { char: "rajesh", mood: L("Тепле здивування", "Warm Wonder"), emote: "✉️" }
+          },
+          speaker: "klava",
+          text: L(
+            "«Тсс, хлопці й дівчата — дивіться, що привіз «Студебекер» із розподільника!» — Клава підважує цвяходером сосновий ящик **американського ленд-лізу**, встелений пахучою стружкою. Усередині — червоно-золоті бляшанки американської тушонки, справжній чорний шоколад, товсті кремові вовняні шкарпетки... і перев'язаний стрічкою рукописний авіалист!",
+            "\"Shh, everyone—look what the Studebaker supply truck dropped off!\" Klava pries open a pine **American Lend-Lease** relief crate packed with wood shavings. Inside gleam red-and-gold tins of U.S. pork *tushonka*, a real dark chocolate bar, thick cream wool socks... and a twine-tied handwritten airmail letter!"
+          )
+        },
+        {
+          speaker: "rajesh",
+          text: L(
+            "Доктор Раджеш і професор Бергер обережно перекладають англійські рядки вголос: *«Дорогий невідомий друже за океаном! Ми — родина Мельників із Піттсбурга, Пенсільванія. Моя бабуся родом із Полтави. Нехай ці теплі шкарпетки й шоколад зігріють тебе в сувору зиму. Знай: у вільному світі про вас пам'ятають і моляться, щоб закінчилися і війна, і тиранія. Із теплом — Оксана та Джон»*.",
+            "Dr. Rajesh and Prof. Berger gently translate the neat English handwriting aloud: *\"Dear unknown friend across the ocean—we are the Melnyk family in Pittsburgh, Pennsylvania; my grandmother came from Poltava. May these warm wool socks and chocolate carry you through the bitter frost. Know that people in the free world remember you and pray for the day both war and tyranny end. With warmth—Oksana & John.\"*"
+          )
+        },
+        {
+          item: "frontline_radio",
+          stage: {
+            left: { char: "ostap", mood: L("Вологий блиск очей", "Deeply Moved"), emote: "📻" },
+            right: { char: "klava", mood: L("Атлантичні хвилі", "Shortwave Glow"), emote: "🎶" }
+          },
+          speaker: "ostap",
+          text: L(
+            "Тієї ж миті Клава тихо підкручує шкалу короткохвильового приймача — крізь тріск зимового ефіру пробивається далекий джаз і чіткий голос **«Голосу Америки» та BBC** з новинами союзників! Професор Остап тихо всміхається: «Чуєте, Петре? Ніби саме повітря свободи долітає з Америки... Колись на цих хвилях заговорить ціле вільне українське **Радіо Свобода** — і жодні глушилки його не спинять!»",
+            "Right then Klava nudges her shortwave dial—through winter static bursts distant swing jazz and the crisp English & Ukrainian voices of **Voice of America and the BBC** reporting Allied news! Prof. Ostap smiles softly: \"Hear that, Petro? Fresh air straight across the Atlantic... One day an entire free **Radio Liberty (*Radio Svoboda*)** will speak straight to Kyiv on these waves, and no jammer on earth will silence it!\""
+          )
+        }
+      ],
+      choicePrompt: () => L("АМЕРИКАНСЬКА ПОСИЛКА ТА ЛИСТ — Як розпорядитися цим теплом (пам'ятайте про пильність НКВС!)?", "AMERICAN RELIEF CRATE & LETTER — How Do You Share This Warmth (Mind NKVD Eyes!)?"),
+      choices: () => [
+        {
+          cardImg: "assets/items/lend_lease_parcel.jpg",
+          cardSub: L("Поділити шоколад і тушонку між усіма в лабораторії", "Share chocolate & rations with everyone"),
+          label: L("🍫 Влаштувати теплу вечерю для всієї команди й спалити конверт у печі заради безпеки", "🍫 Share the American Feast with Everyone & Safely Burn the Envelope"),
+          effects: { affection: { valeria: 5, sofiya: 6, nino: 6, gena: 6, rajesh: 6 }, noRivalry: true, rubles: 8, suspicion: 3, compass: 1, flags: { lendLeaseDone: true } },
+          next: (st) => { st.week = 10; return "week_weekday_hub"; }
+        },
+        {
+          cardImg: "assets/bg/barracks.jpg",
+          cardSub: L("Віддати вовняні шкарпетки й тушонку мерзлим солдатам", "Give warm socks & tins to freezing guards"),
+          label: L("🎖️ Передати теплі американські шкарпетки й тушонку старшині Чумаку та 312-му батальйону", "🎖️ Gift the Wool Socks & Tins to Starshina Chumak's 312th Battalion"),
+          effects: { battalion: 15, suspicion: -5, flags: { lendLeaseDone: true } },
+          next: (st) => { st.week = 10; return "week_weekday_hub"; }
+        },
+        {
+          cardImg: "assets/items/frontline_radio.jpg",
+          cardSub: L("Зберегти лист і слухати вільний ефір (ризик НКВС!)", "Keep the letter & free radio (NKVD Risk!)"),
+          label: L("📻 Зберегти лист із Піттсбурга в зошиті самвидаву та слухати короткі хвилі далі", "📻 Hide the Pittsburgh Letter in Your Samizdat & Keep Tuning the Shortwave"),
+          effects: { samizdat: 3, compass: 3, suspicion: 8, affection: { klava: 8, rajesh: 8 }, noRivalry: true, flags: { lendLeaseDone: true, keptAmericaLetter: true } },
+          next: (st) => { st.week = 10; return "week_weekday_hub"; }
+        }
+      ]
+    }
+  });
+})();

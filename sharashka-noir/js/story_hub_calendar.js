@@ -735,6 +735,7 @@
         if (st.week === 5 && !st.flags.branchAutumnDone) return "branch_autumn_split";
         if (st.week === 7 && !st.flags.clash2Done) return "clash_sofiya_marta";
         if (st.week === 8) return "milestone_nov_parade";
+        if (st.week === 9 && !st.flags.lendLeaseDone) return "event_lend_lease_america";
         if (st.week === 11 && !st.flags.clash3Done) return "clash_darya_nino";
         if (st.week === 12) return "milestone_dec_newyear";
         if (st.week === 14 && !st.flags.branchWinterDone) return "branch_winter_split";

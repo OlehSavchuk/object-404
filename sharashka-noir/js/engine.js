@@ -1650,76 +1650,113 @@
     }, 20);
   }
 
+  let codexActiveTab = "all";
+
   function renderCodexModal() {
     const uk = isUk();
     const unlockedNotes = getList("notes");
     const unlockedEnds = getList("endings");
+    const allNotes = Object.entries(window.HISTORICAL_NOTES);
 
-    let html = `<h3 style="color:#82ccdd;font-family:var(--font-mono);font-size:0.9rem;">📖 ${
-      uk
-        ? `САМВИДАВ-ЕНЦИКЛОПЕДІЯ (${unlockedNotes.length}/${Object.keys(window.HISTORICAL_NOTES).length} ЗНАЙДЕНО У СЮЖЕТІ — УСІ ДОСТУПНІ)`
-        : `SAMIZDAT HISTORICAL ENCYCLOPEDIA (${unlockedNotes.length}/${Object.keys(window.HISTORICAL_NOTES).length} ENCOUNTERED — ALL READABLE)`
-    }</h3><div class="codex-grid">`;
+    const tabs = [
+      { id: "all", label: uk ? `📚 Усі статті (${allNotes.length})` : `📚 All Wiki (${allNotes.length})` },
+      { id: "history", label: uk ? "📜 Історія" : "📜 History" },
+      { id: "culture", label: uk ? "🎭 Культура і побут" : "🎭 Culture & Food" },
+      { id: "allies", label: uk ? "🌍 Союзники й Радіо" : "🌍 Allies & Radio" },
+      { id: "science", label: uk ? "☢️ Наука та СРСР" : "☢️ Science & Soviet Life" },
+      { id: "cast", label: uk ? "👥 Персонажі" : "👥 Cast" },
+      { id: "endings", label: uk ? `🎖️ Кінцівки (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length})` : `🎖️ Endings (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length})` }
+    ];
 
-    for (const [id, baseNote] of Object.entries(window.HISTORICAL_NOTES)) {
-      const note = uk && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[id]
-        ? window.HISTORICAL_NOTES_UK[id]
-        : baseNote;
-      const seen = unlockedNotes.includes(id);
-      html += `
-        <div class="codex-card" style="border-color:${seen ? "rgba(130,204,221,0.65)" : "rgba(216,178,110,0.25)"}">
-          <div style="font-size:1.55rem;padding:2px 4px;">${seen ? "📕" : "📜"}</div>
-          <div>
-            <h3>${note.title}</h3>
-            <div class="codex-archetype">${note.category} ${
-        seen ? (uk ? "• Відкрито у грі" : "• Encountered in Story") : uk ? "• Історична довідка" : "• Historical Reference"
-      }</div>
-            <div class="codex-bio">${note.summary}</div>
+    let html = `
+      <div class="wiki-intro-banner">
+        <span>🌍 ${
+          uk
+            ? "Історично-культурна міні-вікі для гравців усього світу — заснована на загальноприйнятій міжнародній історіографії (Britannica, Снайдер, Епплбом, Плохій)."
+            : "Illustrated Historical & Cultural Wiki for international players — grounded in mainstream Western academic consensus (Britannica, Timothy Snyder, Anne Applebaum, Serhii Plokhy)."
+        }</span>
+      </div>
+      <div class="wiki-tab-bar">
+        ${tabs
+          .map(
+            (t) =>
+              `<button type="button" class="wiki-tab-btn ${codexActiveTab === t.id ? "active" : ""}" data-wiki-tab="${t.id}">${t.label}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    if (codexActiveTab !== "cast" && codexActiveTab !== "endings") {
+      const filtered = allNotes.filter(([, n]) => codexActiveTab === "all" || n.wikiGroup === codexActiveTab);
+      html += `<div class="codex-grid">`;
+      for (const [id, baseNote] of filtered) {
+        const note = uk && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[id]
+          ? window.HISTORICAL_NOTES_UK[id]
+          : baseNote;
+        const seen = unlockedNotes.includes(id);
+        const thumb = baseNote.img || "assets/items/samizdat_book.jpg";
+        html += `
+          <div class="codex-card wiki-article-card" style="border-color:${seen ? "rgba(130,204,221,0.68)" : "rgba(216,178,110,0.28)"}">
+            <img src="${thumb}" class="wiki-thumb" alt="${note.title}" />
+            <div>
+              <h3>${note.title}</h3>
+              <div class="codex-archetype">${note.category} ${
+                seen ? (uk ? "• ✓ У сюжеті" : "• ✓ Seen in Story") : uk ? "• Довідник" : "• Wiki Guide"
+              }</div>
+              <div class="codex-bio">${note.summary}</div>
+            </div>
           </div>
-        </div>
-      `;
+        `;
+      }
+      html += `</div>`;
     }
 
-    html += `</div><h3 style="color:#f3dca8;font-family:var(--font-mono);font-size:0.9rem;margin-top:16px;">👥 ${
-      uk ? "ОСОБОВІ СПРАВИ ОБ'ЄКТА-404 ТА ЗАРІЧНОГО-404" : "OBJECT-404 & ZARECHNY-404 PERSONNEL"
-    }</h3><div class="codex-grid">`;
-
-    Object.keys(window.CHARACTERS).forEach((id) => {
-      const c = getCharMeta(id);
-      html += `
-        <div class="codex-card">
-          <img src="${c.img}" alt="${c.name}" />
-          <div>
-            <h3>${c.name}</h3>
-            <div class="codex-archetype">${c.archetype} • ${c.title}</div>
-            <div class="codex-bio">${c.bio}</div>
+    if (codexActiveTab === "cast") {
+      html += `<div class="codex-grid">`;
+      Object.keys(window.CHARACTERS).forEach((id) => {
+        const c = getCharMeta(id);
+        html += `
+          <div class="codex-card">
+            <img src="${c.img}" alt="${c.name}" />
+            <div>
+              <h3>${c.name}</h3>
+              <div class="codex-archetype">${c.archetype} • ${c.title}</div>
+              <div class="codex-bio">${c.bio}</div>
+            </div>
           </div>
-        </div>
-      `;
-    });
-
-    html += `</div><h3 style="color:#f3dca8;font-family:var(--font-mono);font-size:0.9rem;margin-top:16px;">🎖️ ${
-      uk ? `АРХІВ КІНЦІВОК (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length} ВІДКРИТО)` : `ENDINGS ARCHIVE (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length} UNLOCKED)`
-    }</h3><div class="codex-grid">`;
-
-    for (const [id, baseInfo] of Object.entries(window.ENDINGS_CATALOG)) {
-      const info = uk && window.ENDINGS_UK && window.ENDINGS_UK[id] ? window.ENDINGS_UK[id] : baseInfo;
-      const isOpen = unlockedEnds.includes(id);
-      html += `
-        <div class="codex-card" style="opacity:${isOpen ? 1 : 0.55}">
-          <div style="font-size:1.8rem;display:flex;align-items:center;padding:0 6px;">${isOpen ? "🎖️" : "🔒"}</div>
-          <div>
-            <h3>${isOpen ? info.title : uk ? "ЗАСЕКРЕЧЕНА КІНЦІВКА" : "REDACTED ENDING"}</h3>
-            <div class="codex-archetype">${uk ? "Маршрут" : "Route"}: ${info.heroine}</div>
-            <div class="codex-bio">${
-              isOpen ? info.summary : uk ? "Пройдіть цей маршрут у грі, щоб розсекретити архів." : "Complete this route in Object-404 to declassify."
-            }</div>
-          </div>
-        </div>
-      `;
+        `;
+      });
+      html += `</div>`;
     }
-    html += `</div>`;
+
+    if (codexActiveTab === "endings") {
+      html += `<div class="codex-grid">`;
+      for (const [id, baseInfo] of Object.entries(window.ENDINGS_CATALOG)) {
+        const info = uk && window.ENDINGS_UK && window.ENDINGS_UK[id] ? window.ENDINGS_UK[id] : baseInfo;
+        const isOpen = unlockedEnds.includes(id);
+        html += `
+          <div class="codex-card" style="opacity:${isOpen ? 1 : 0.55}">
+            <div style="font-size:1.8rem;display:flex;align-items:center;padding:0 6px;">${isOpen ? "🎖️" : "🔒"}</div>
+            <div>
+              <h3>${isOpen ? info.title : uk ? "ЗАСЕКРЕЧЕНА КІНЦІВКА" : "REDACTED ENDING"}</h3>
+              <div class="codex-archetype">${uk ? "Маршрут" : "Route"}: ${info.heroine}</div>
+              <div class="codex-bio">${
+                isOpen ? info.summary : uk ? "Пройдіть цей маршрут у грі, щоб розсекретити архів." : "Complete this route in Object-404 to declassify."
+              }</div>
+            </div>
+          </div>
+        `;
+      }
+      html += `</div>`;
+    }
+
     el.codexContent.innerHTML = html;
+    el.codexContent.querySelectorAll("[data-wiki-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        codexActiveTab = btn.dataset.wikiTab;
+        renderCodexModal();
+      });
+    });
   }
 
   function refreshPortalProfile() {
