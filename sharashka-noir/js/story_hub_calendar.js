@@ -266,7 +266,8 @@
           cb_banya_boys_1: "assets/cg/cg_banya_boys.jpg",
           cb_banya_mix_1: "assets/cg/cg_banya_mashup.jpg",
           cb_banya_boys_2: "assets/bg/banya.jpg",
-          cb_banya_mix_2: "assets/cg/cg_banya_mashup.jpg"
+          cb_banya_mix_2: "assets/cg/cg_banya_sofiya_marta.jpg",
+          cb_banya_mix_3: "assets/cg/cg_banya_all_four.jpg"
         };
 
         const combined = [...availCB.slice(0, 2), ...availStd.slice(0, 4)];

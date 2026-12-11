@@ -12,7 +12,8 @@ window.CATACOMB_BANYA_QUESTS = [
   { id: "cb_banya_boys_1", scene: "banya_boys_1", title: "🧖‍♂️ Banya With the Boys I: Cossack Steam, Birch Veniki & Salo", tag: "Event CG! +Troops/+Rubles", minWeek: 3 },
   { id: "cb_banya_mix_1", scene: "banya_mashup_1", title: "♨️ Banya Schedule Mashup I: Broken Clock & Fog of War!", tag: "Valeria & Darya Steam Chaos! +💗", minWeek: 6 },
   { id: "cb_banya_boys_2", scene: "banya_boys_2", title: "🧖‍♂️ Banya With the Boys II: Steaming Moscow Bureaucrats Into Submission", tag: "Chumak & Ostap Comedy! -NKVD", minWeek: 13 },
-  { id: "cb_banya_mix_2", scene: "banya_mashup_2", title: "♨️ Banya Schedule Mashup II: Klava's Broken Valve & Lost Towels", tag: "Sofiya, Marta & Klava Comedy! +💗", minWeek: 18 }
+  { id: "cb_banya_mix_2", scene: "banya_mashup_2", title: "♨️ Banya Schedule Mashup II: Sofiya & Marta in the Steam!", tag: "New Event CG! ✨", minWeek: 12 },
+  { id: "cb_banya_mix_3", scene: "banya_mashup_3", title: "♨️ Banya Schedule Mashup III: Klava, Nino & Grand Four-Girl Chaos!", tag: "2 New Event CGs! ✨", minWeek: 16 }
 ];
 
 Object.assign(window.STORY_SCENES, {
@@ -1789,6 +1790,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         music: "comedy",
+        cg: "cg_banya_sofiya_marta",
         stage: {
           left: { char: "sofiya", mood: "Fogged-Up Spectacles", emote: "👓" },
           center: { char: "marta", mood: "Wrapped in Fluffy Towel", emote: "🫧" },

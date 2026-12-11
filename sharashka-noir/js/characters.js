@@ -398,6 +398,24 @@ window.CG_CATALOG = {
     title: "Boys' River Swim & Krutov's Cringe Swim-Ring!",
     img: "assets/cg/cg_river_boys_krutov.jpg",
     desc: "Bolbochan, Chumak, Ostap, Gena, and Dr. Rajesh enjoy the Ural river in vintage trunks while pompous Academician Krutov slips on a mossy rock in an absurd 1910s striped bathing singlet and inflatable swim ring!"
+  },
+  cg_banya_sofiya_marta: {
+    id: "cg_banya_sofiya_marta",
+    title: "Banya Mix-Up II: Sofiya & Marta in the Steam!",
+    img: "assets/cg/cg_banya_sofiya_marta.jpg",
+    desc: "Steam parts in the cedar banya revealing blushing fogged-glasses Sofiya and wide-eyed Marta dropping her wooden ladle across from deadpan Bolbochan!"
+  },
+  cg_banya_klava_nino: {
+    id: "cg_banya_klava_nino",
+    title: "Banya Mix-Up III: Klava's Clock Prank & Nino!",
+    img: "assets/cg/cg_banya_klava_nino.jpg",
+    desc: "Mischievously winking Klava and rosy giggling Nino clutching her wooden kvass mug catch stoic Bolbochan in his felt banya hat!"
+  },
+  cg_banya_all_four: {
+    id: "cg_banya_all_four",
+    title: "Grand Banya Chaos: Sofiya, Marta, Klava & Nino!",
+    img: "assets/cg/cg_banya_all_four.jpg",
+    desc: "The ultimate schedule mix-up: all four heroines reacting in four completely different ways across the warm cedar steam from unshakeable Bolbochan!"
   }
 };
 

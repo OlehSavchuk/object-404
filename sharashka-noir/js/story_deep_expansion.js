@@ -1864,3 +1864,62 @@
     }
   });
 })();
+
+(function () {
+  const L = (uk, en) => (window.LANG === "uk" ? uk : en);
+
+  Object.assign(window.STORY_SCENES, {
+    // =========================================================================
+    // 11. BANYA SCHEDULE MASHUP III: KLAVA, NINO & GRAND ALL-FOUR STEAM CHAOS
+    // =========================================================================
+    banya_mashup_3: {
+      chapter: () => L("КЕДРОВА БАНЯ • ПЕРЕПЛУТАНИЙ РОЗКЛАД III", "CEDAR BANYA • SCHEDULE MIX-UP III"),
+      bg: "banya",
+      music: "comedy",
+      clearStage: true,
+      lines: () => [
+        {
+          protagMood: L("Стоїчний спокій", "Stoic Composure"),
+          text: L(
+            "Суботній вечір у кедровій бані. За розкладом чоловіча година триває ще пів години — я спокійно підкидаю березовий настій на розпечене каміння у своїй повстяній банній шапці... аж раптом двері парної зі скрипом відчиняються, і крізь густу запашну пару заходять **Клава та Ніно**!",
+            "Saturday evening inside the cedar banya. According to the posted schedule, men's steam hour still has thirty minutes left—so I calmly ladle birch infusion onto the glowing stones in my wool felt banya hat... until the heavy pine door creaks open and through the swirling steam stroll **Klava and Nino**!"
+          )
+        },
+        {
+          cg: "cg_banya_klava_nino",
+          speaker: "klava",
+          text: L(
+            "«Ой, а хто це в нас тут запарює березові віники?» — Клава навіть не думає червоніти, хитро підморгуючи (бо саме вона перевела стрілки банного годинника вперед!), а рум'яна Ніно заходиться дзвінким сміхом, притискаючи дерев'яний кухоль квасу: «Батоно Петре, кажуть, у вашій шапці ви ще серйозніший, ніж на семінарі!»",
+            "\"Well, well—look who's steaming birch branches all by himself~\" Klava doesn't even pretend to be surprised, winking mischievously (clearly SHE nudged the banya wall clock forward!), while rosy Nino bursts into bright laughter clutching her wooden kvass mug: \"Batono Petro, in that felt bell-hat you look even more dignified than at lecture!\""
+          )
+        },
+        {
+          cg: "cg_banya_all_four",
+          shake: true,
+          speaker: "marta",
+          text: L(
+            "Та перш ніж я встигаю чемно вклонитися й вийти, двері розчиняються вдруге — і до парної вбігають **Софія та Марта**! Софія миттєво ховає рум'яне обличчя за запітнілими окулярами, Марта тицяє дерев'яним термометром («ПОРУШЕННЯ ТЕРМОДИНАМІЧНОГО РОЗКЛАДУ! 104 ГРАДУСИ!»), Ніно хихотить за березовим віником, Клава регоче, а я зберігаю непохитну аристократичну виправку!",
+            "Before I can even bow politely and excuse myself, the door swings wide a second time—and in step **Sofiya and Marta**! Sofiya instantly hides her bright blush behind fogged-up glasses, Marta waves a wooden thermometer (\"THERMODYNAMIC SCHEDULE VIOLATION! 104 DEGREES!\"), Nino giggles behind a birch *venik*, Klava laughs freely, and I hold my aristocratic poise without blinking!"
+          )
+        }
+      ],
+      choicePrompt: () => L("ВЕЛИКИЙ БАННИЙ ПЕРЕПОЛОХ — Як вийти із ситуації з гідністю?", "GRAND BANYA MIX-UP — How Do You Handle the Steam Chaos?"),
+      choices: () => [
+        {
+          cardImg: "assets/cg/cg_banya_klava_nino.jpg",
+          cardSub: L("Пожартувати з Клавою й Ніно про годинник та квас", "Banter with Klava & Nino over kvass"),
+          label: L("😏 Сухо подякувати Клаві за «ремонт годинника» й пригостити Ніно свіжим квасом", "😏 Deadpan-Thank Klava for 'Clock Maintenance' & Toast Nino's Kvass"),
+          effects: { affection: { klava: 10, nino: 10, sofiya: 4, marta: 4 }, rubles: 8, noRivalry: true },
+          next: "week_after_quest"
+        },
+        {
+          cardImg: "assets/cg/cg_banya_sofiya_marta.jpg",
+          cardSub: L("Галантний уклін Софії й Марті та гідний відступ", "Chivalrous bow to Sofiya & Marta"),
+          label: L("🎩 Галантно передати Марті термометр, вклонитися Софії й велично вийти до самовара", "🎩 Gallantly Hand Marta the Ladle, Bow to Sofiya & Retreat to the Samovar"),
+          effects: { affection: { sofiya: 10, marta: 10, klava: 4, nino: 4 }, dignity: 10, noRivalry: true },
+          next: "week_after_quest"
+        }
+      ]
+    }
+  });
+})();
