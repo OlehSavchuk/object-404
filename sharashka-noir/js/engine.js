@@ -517,16 +517,31 @@
     showToast(isUk() ? "🇺🇦 Мову змінено: Українська" : "🇬🇧 Language switched: English", "#ffd166");
   }
 
+  function seasonKeyForWeek(wk) {
+    const w = wk || 1;
+    if (w <= 8) return "autumn";
+    if (w <= 18) return "winter";
+    if (w <= 22) return "spring";
+    return "summer";
+  }
+
   function setBackground(bgKey) {
     const info = window.BACKGROUNDS[bgKey] || window.BACKGROUNDS.lab;
     state.bg = bgKey;
     state.location = getBgTitle(bgKey);
-    particleType = info.particles || "dust";
+    const season = seasonKeyForWeek(state.week);
+    let bgUrl = info.url;
+    let pType = info.particles || "dust";
+    if (bgKey === "chess_park" || bgKey === "photo_atelier") {
+      bgUrl = season === "winter" ? `assets/bg/${bgKey}.jpg` : `assets/bg/${bgKey}_${season}.jpg`;
+      pType = season === "winter" && bgKey === "chess_park" ? "snow" : "dust";
+    }
+    particleType = pType;
 
     const nextSlot = activeBgSlot === "a" ? el.bgB : el.bgA;
     const prevSlot = activeBgSlot === "a" ? el.bgA : el.bgB;
 
-    nextSlot.style.backgroundImage = `url('${info.url}')`;
+    nextSlot.style.backgroundImage = `url('${bgUrl}')`;
     nextSlot.classList.add("visible");
     prevSlot.classList.remove("visible");
     activeBgSlot = activeBgSlot === "a" ? "b" : "a";

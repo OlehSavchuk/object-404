@@ -453,7 +453,10 @@
           },
           {
             key: "photo_atelier",
-            bgImg: "assets/bg/photo_atelier.jpg",
+            bgImg: (() => {
+              const w = st.week || 1;
+              return w <= 8 ? "assets/bg/photo_atelier_autumn.jpg" : w <= 18 ? "assets/bg/photo_atelier.jpg" : w <= 22 ? "assets/bg/photo_atelier_spring.jpg" : "assets/bg/photo_atelier_summer.jpg";
+            })(),
             cost: 6,
             icon: "📸",
             nameEn: "Vintage Photo Atelier",
@@ -463,7 +466,10 @@
           },
           {
             key: "chess_park",
-            bgImg: "assets/bg/chess_park.jpg",
+            bgImg: (() => {
+              const w = st.week || 1;
+              return w <= 8 ? "assets/bg/chess_park_autumn.jpg" : w <= 18 ? "assets/bg/chess_park.jpg" : w <= 22 ? "assets/bg/chess_park_spring.jpg" : "assets/bg/chess_park_summer.jpg";
+            })(),
             cost: 0,
             icon: "♟️",
             nameEn: "Chess & Domino Gazebo",

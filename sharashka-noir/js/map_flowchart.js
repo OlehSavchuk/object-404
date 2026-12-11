@@ -47,9 +47,18 @@
         ? L("Оберіть локацію Зарічного-404 або річки Чусової праворуч для недільного побачення!", "Click any Zarechny-404 or Chusovaya River landmark on the right for your Sunday date!")
         : L("Інтерактивна карта Об'єкта-404, Зарічного-404 та річки Чусової (переходьте сюди під час вибору будніх змін або недільних побачень!).", "Interactive Map of Object-404, Zarechny-404 & Chusovaya River (click pins directly during Weekday or Sunday Hub turns!).");
 
+    const wk = state.week || 1;
+    const season = wk <= 8 ? "autumn" : wk <= 18 ? "winter" : wk <= 22 ? "spring" : "summer";
+    const mapUrl = season === "winter" ? "assets/bg/overworld_map.jpg" : `assets/bg/overworld_map_${season}.jpg`;
+    const seasonBadge =
+      season === "autumn" ? L("🍂 ОСІНЬ", "🍂 AUTUMN")
+      : season === "winter" ? L("❄️ ЗИМА", "❄️ WINTER")
+      : season === "spring" ? L("🌸 ВЕСНА", "🌸 SPRING")
+      : L("🌻 ЛІТО", "🌻 SUMMER");
+
     let html = `
-      <div class="map-canvas" style="background: url('assets/bg/overworld_map.jpg') center/cover no-repeat; box-shadow: inset 0 0 60px rgba(8,10,18,0.65);">
-        <div class="map-region-tag" style="left:3%;top:3%;">${L("⛪ МОНАСТИР ОБ'ЄКТ-404", "⛪ OBJECT-404 MONASTERY")}</div>
+      <div class="map-canvas" style="background: url('${mapUrl}') center/cover no-repeat; box-shadow: inset 0 0 60px rgba(8,10,18,0.65);">
+        <div class="map-region-tag" style="left:3%;top:3%;">${L("⛪ МОНАСТИР ОБ'ЄКТ-404", "⛪ OBJECT-404 MONASTERY")} • ${seasonBadge}</div>
         <div class="map-region-tag map-region-town" style="right:3%;top:3%;">${L("🚋 ЗАРІЧНИЙ-404 І ЧУСОВА", "🚋 ZARECHNY-404 & RIVER")}</div>
     `;
 
