@@ -70,7 +70,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         speaker: "bolbochan",
-        text: "\"Six winter months until March 1944. If Bimba-1 fails Moscow's audits, four hundred inmates and guards go to Kolyma. Yet if I hand Comrade Stalin an unlocked city-killer... nobody from Kyiv to Prague will ever breathe free air again. Therefore, Bimba-1 must hum, dazzle, heat our tea—and answer to a secret mathematical lock only I possess.\""
+        text: "\"Four seasons ahead—twenty-eight weeks from October blizzards to Midsummer's Ivana Kupala night in July 1944. If Bimba-1 fails Moscow's audits, four hundred inmates and guards go to Kolyma. Yet if I hand Comrade Stalin an unlocked city-killer... nobody from Kyiv to Prague will ever breathe free air again. Therefore, Bimba-1 must hum, dazzle, heat our tea—and answer to a secret mathematical lock only I possess.\""
       },
       {
         music: "comedy",
@@ -126,7 +126,7 @@ Object.assign(window.STORY_SCENES, {
           center: { char: "valeria", mood: "Imperious Glare", emote: "💢" },
           right: { char: "sofiya", mood: "Polite Composure", emote: "☕" }
         },
-        text: "Sharp jackboots click across the flagstones like a metronome set to *Allegro Furioso*. Major Valeria Voronova sweeps into Isotope Hall 'Bimba-1', slate-blue greatcoat flared over her shoulders, twin platinum braids whipping beneath her NKVD peaked cap, clutching a crimson 'TOP SECRET' folder to her chest like a battle shield."
+        text: "Sharp jackboots click across the flagstones like a metronome set to *Allegro Furioso*. Major Valeria Voronova sweeps into Isotope Hall 'Bimba-1', razor-tailored dark charcoal-black NKVD greatcoat flared over her shoulders, twin platinum braids whipping beneath her dark red-star peaked cap, vivid emerald-green eyes flashing as she clutches a crimson 'TOP SECRET' folder like a battle shield."
       },
       {
         speaker: "valeria",
@@ -249,7 +249,7 @@ Object.assign(window.STORY_SCENES, {
       {
         speaker: "valeria",
         stage: { left: { char: "valeria", mood: "Command Briefing", emote: "📋" } },
-        text: "\"QUIET, ALL OF YOU! Listen to Moscow's new six-month directive: Object-404 has until **March 1944** to bring Bimba-1 to operational readiness—with monthly Moscow checks, mandatory town parades, and escorted **Sunday passes into Closed Town Zarechny-404** for specialists who meet their weekly quotas!\""
+        text: "\"QUIET, ALL OF YOU! Listen to Moscow's four-season directive: Object-404 must bring Bimba-1 to operational readiness by **Midsummer 1944**—with monthly Moscow checks, mandatory town parades, and escorted **Sunday passes into Closed Town Zarechny-404** for specialists who meet their weekly quotas!\""
       },
       {
         stage: {
@@ -320,7 +320,7 @@ Object.assign(window.STORY_SCENES, {
         flash: "rgba(56, 217, 245, 0.85)",
         shake: true,
         sfx: "geiger",
-        text: "When Zubov lunges for the red switch, all five heroines fire our synchronized spectacle: Sofiya swirls luminescent barium-glycerol inside the cyan cylinder, Marta arcs harmless violet lightning across the monastery frescoes, Klava pumps the submarine gauge pedal, and Darya drops a 200-pound anvil onto an oil drum behind the altar curtain!"
+        text: "When Zubov lunges for the red switch, our entire monastery crew fires our synchronized spectacle: Sofiya swirls luminescent barium-glycerol inside the cyan cylinder, Marta arcs harmless violet lightning across the frescoes, Klava pumps the submarine gauge pedal, Nino vents fragrant cardamom-steam from the drying pipes, Gena and Rajesh spin the brass gyroscopes, and Darya drops a 200-pound anvil onto an oil drum behind the altar curtain!"
       },
       {
         stage: { center: { char: "zubov", mood: "Dazzled & Humming!", emote: "🤩" } },
@@ -462,7 +462,7 @@ Object.assign(window.STORY_SCENES, {
       if (window.saveSeasonCheckpoint) window.saveSeasonCheckpoint("cp_jan", "🐍 Jan 1944 Audit");
       st.alliesList = [];
       st.saboteursList = [];
-      ["valeria", "sofiya", "darya", "marta", "klava", "nino"].forEach((id) => {
+      ["valeria", "sofiya", "darya", "marta", "klava", "nino", "gena", "rajesh"].forEach((id) => {
         if ((st.affection[id] || 0) >= 45) st.alliesList.push(id);
         else st.saboteursList.push(id);
       });
@@ -488,8 +488,8 @@ Object.assign(window.STORY_SCENES, {
         {
           clearStage: true,
           text: uk
-            ? "Упродовж сімдесяти двох напружених годин Крутов викликає кожну жінку Об'єкта-404 за зачинені двері — пускаючи в хід справи репресованих батьків, підробні амністії, лестощі та хабарі у десять тисяч рублів..."
-            : "Over seventy-two tense hours, Krutov summons every woman in Object-404 behind closed doors—wielding purged family files, forged pardons, academic flattery, and ten-thousand-ruble bribes..."
+            ? "Упродовж сімдесяти двох напружених годин Крутов викликає кожного ключового члена моєї команди за зачинені двері — пускаючи в хід справи репресованих батьків, візи Комінтерну, московські стипендії та хабарі у десять тисяч рублів..."
+            : "Over seventy-two tense hours, Krutov summons every key member of my circle behind closed doors—wielding purged family files, Comintern exit visas, coveted Moscow chairs, and ten-thousand-ruble bribes..."
         }
       ];
 
@@ -620,14 +620,56 @@ Object.assign(window.STORY_SCENES, {
         });
       }
 
+      if ((st.affection.gena || 0) >= 45) {
+        steps.push({
+          bg: "lab",
+          stage: { center: { char: "gena", mood: uk ? "Непідкупна вірність!" : "Fierce Loyalty!", emote: "🔥" } },
+          speaker: "gena",
+          effects: { bimba: 5, suspicion: -6 },
+          text: uk
+            ? "Коли Крутов обіцяє **вірному аспіранту Гені** персональну кафедру в МДУ за підпис під сфабрикованим актом про «теплову помилку Болбочана», Гена на очах у ревізора рве папір і крейдою доводить на дошці, що підроблені цифри самого Крутова порушують закон збереження енергії!"
+            : "Offered a fast-track Moscow doctoral chair to co-sign a fabricated 'Bolbochan thermal-error report,' **Loyal Gena** tears Krutov's draft in half and proves on the blackboard in three lines that Krutov's own falsified table violates conservation of energy!"
+        });
+      } else {
+        steps.push({
+          bg: "lab",
+          stage: { center: { char: "gena", mood: uk ? "Заляканий ревізором" : "Pressured Student", emote: "💧" } },
+          effects: { suspicion: 6 },
+          text: uk
+            ? "Заляканий погрозою відрахування назад у ливарний цех (`Гена < 45💗`), розгублений Гена віддає помічникам Крутова чернетки наших нічних розрахунків."
+            : "Intimidated by threats of expulsion (`Gena < 45💗`), rattled Gena surrenders our rough midnight blackboard notebooks to Krutov's aides."
+        });
+      }
+
+      if ((st.affection.rajesh || 0) >= 45) {
+        steps.push({
+          bg: "lab",
+          stage: { center: { char: "rajesh", mood: uk ? "Сонячна гідність Калькутти" : "Luminous Calcutta Dignity", emote: "☀️" } },
+          speaker: "rajesh",
+          effects: { suspicion: -8, dignity: 8 },
+          text: uk
+            ? "Погрозам анулювати його індійську візу **вірний д-р Раджеш** відповідає осяйною посмішкою — і кладе перед секретарем комісії англійський відбиток журналу *Nature* 1938 року, з якого Крутов безсоромно переписав розділ про космічні промені!"
+            : "Threatened with revocation of his Indian exit visa, **Loyal Dr. Rajesh** replies with a luminous smile—laying a 1938 *Nature* offprint from Calcutta straight before the Commission secretary, exposing where Krutov plagiarized his cosmic-ray chapter!"
+        });
+      } else {
+        steps.push({
+          bg: "lab",
+          stage: { center: { char: "rajesh", mood: uk ? "Відсторонений наказом" : "Sidelined by Visa Hold", emote: "💧" } },
+          effects: { bimba: -5 },
+          text: uk
+            ? "Через відсутність нашої спільної координації (`Раджеш < 45💗`) Крутов тимчасово відсторонює д-ра Раджеша від калібрування камери Вільсона під приводом «іноземного допуску»."
+            : "Without close coordination between us (`Rajesh < 45💗`), Krutov sidelines Dr. Rajesh from the cloud-chamber calibration on 'foreign-clearance review.'"
+        });
+      }
+
       steps.push({
         bg: "lab",
         cg: "cg_krutov_showdown",
         clearStage: true,
         protagMood: uk ? "Година розплати" : "Showdown Hour",
         text: uk
-          ? `П'ятничне засідання комісії у залі «Бімба-1»: **${st.loyalCount} із 6 героїнь** стали за мене горою проти інтриг Крутова!`
-          : `Friday's Commission Hearing begins inside Monastery Hall 'Bimba-1': **${st.loyalCount} of 6 heroines** stood shoulder-to-shoulder with me against Krutov's plot!`
+          ? `П'ятничне засідання комісії у залі «Бімба-1»: **${st.loyalCount} із 8 близьких соратників** стали за мене горою проти інтриг Крутова!`
+          : `Friday's Commission Hearing begins inside Monastery Hall 'Bimba-1': **${st.loyalCount} of 8 companions** stood shoulder-to-shoulder with me against Krutov's plot!`
       });
 
       return steps;
@@ -639,11 +681,11 @@ Object.assign(window.STORY_SCENES, {
     choices: (st) => {
       const uk = window.LANG === "uk";
       const c = [];
-      if (st.loyalCount >= 3) {
+      if (st.loyalCount >= 4) {
         c.push({
           label: uk
-            ? `🔥 ЗАХЛОПНУТИ ПАСТКУ (${st.loyalCount}/5 вірних!) — Пред'явити підмінену кислоту й обшукати каракулеве пальто Крутова!`
-            : `🔥 SPRING THE TRAP (${st.loyalCount}/5 Loyal!) — Present the swapped nitric acid & have Chumak's guards search Krutov's fur coat!`,
+            ? `🔥 ЗАХЛОПНУТИ ПАСТКУ (${st.loyalCount}/8 вірних!) — Пред'явити підмінену кислоту, плагіат і обшукати каракулеве пальто Крутова!`
+            : `🔥 SPRING THE TRAP (${st.loyalCount}/8 Loyal!) — Present the swapped nitric acid, plagiarism proof & search Krutov's fur coat!`,
           tag: uk ? "Розгром Крутова! (-25% Підозра, +15% Бімба)" : "Total Victory! (-25 NKVD, +15% Bimba)",
           effects: { suspicion: -25, bimba: 15, battalion: 12 },
           next: "milestone_jan_triumph"

@@ -354,9 +354,9 @@ Object.assign(window.STORY_SCENES, {
     choicePrompt: "How does bachelor Bolbochan ransom the five ribbons tied to his sleeves?",
     choices: [
       {
-        label: "💃 Spin each of the five heroines in turn around the roaring Maslianytsia bonfire to accordion music",
-        tag: "All 5 Heroines +5💗 | Dignity +8",
-        effects: { affection: { valeria: 5, sofiya: 5, darya: 5, marta: 5, klava: 5 }, dignity: 8 },
+        label: "💃 Spin each of our companions in turn around the roaring Maslianytsia bonfire to accordion music",
+        tag: "All Companions +5💗 | Dignity +8",
+        effects: { affection: { valeria: 5, sofiya: 5, darya: 5, marta: 5, klava: 5, nino: 5, gena: 5, rajesh: 5 }, dignity: 8 },
         next: "festival_maslianytsia_a"
       },
       {
@@ -820,7 +820,7 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Unconditional chivalry is devastating at close range, Valeria. Especially when ivory petals match your parasol.\""
       },
       {
-        text: "Slowly, her fingers rise to touch the cool petals against her braid, her grey-blue eyes softening until they mirror the cloudless summer sky."
+        text: "Slowly, her fingers rise to touch the cool petals against her braid, her vivid emerald-green eyes softening until they shimmer like sunlit forest leaves."
       },
       {
         speaker: "valeria",
@@ -1698,7 +1698,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         stage: { center: { char: "valeria", mood: "Melting Into Steam Glow", emote: "✨" } },
-        text: "Cradling the warm porcelain cup in both hands as soft piano notes crackle lazily beneath the rain on the roof, Valeria's iron-straight shoulders finally drop two full inches—a dreamy, almost sleepy warmth softening her grey-blue eyes."
+        text: "Cradling the warm porcelain cup in both hands as soft piano notes crackle lazily beneath the rain on the roof, Valeria's iron-straight shoulders finally drop two full inches—a dreamy, almost sleepy warmth softening her emerald-green eyes."
       },
       {
         speaker: "valeria",
@@ -2664,20 +2664,20 @@ Object.assign(window.STORY_SCENES, {
     choices: [
       {
         label: "🔥 Cast fragrant dried Poltava wormwood and thyme into the towering Kupala bonfire for everyone's safe passage tomorrow",
-        tag: "All 5 Heroines +4💗 | Battalion +6",
-        effects: { affection: { valeria: 4, sofiya: 4, darya: 4, marta: 4, klava: 4 }, battalion: 6, dignity: 6 },
+        tag: "All Companions +4💗 | Battalion +6",
+        effects: { affection: { valeria: 4, sofiya: 4, darya: 4, marta: 4, klava: 4, nino: 4, gena: 4, rajesh: 4 }, battalion: 6, dignity: 6 },
         next: "festival_ivana_kupala_a"
       },
       {
         label: "🕯️ Wade ankle-deep to guide a stray candlelit wreath gently past an eddy so not a single light goes out",
-        tag: "All 5 Heroines +4💗 | Suspicion -6",
-        effects: { affection: { valeria: 4, sofiya: 4, darya: 4, marta: 4, klava: 4 }, suspicion: -6, dignity: 6 },
+        tag: "All Companions +4💗 | Suspicion -6",
+        effects: { affection: { valeria: 4, sofiya: 4, darya: 4, marta: 4, klava: 4, nino: 4, gena: 4, rajesh: 4 }, suspicion: -6, dignity: 6 },
         next: "festival_ivana_kupala_b"
       },
       {
         label: "🌿 Sing the closing verse of the Kupala song with Ostap & Taras as fireflies rise from the midnight fern forest",
-        tag: "All 5 Heroines +4💗 | Samizdat +2",
-        effects: { affection: { valeria: 4, sofiya: 4, darya: 4, marta: 4, klava: 4 }, samizdat: 2, dignity: 8 },
+        tag: "All Companions +4💗 | Samizdat +2",
+        effects: { affection: { valeria: 4, sofiya: 4, darya: 4, marta: 4, klava: 4, nino: 4, gena: 4, rajesh: 4 }, samizdat: 2, dignity: 8 },
         next: "festival_ivana_kupala_c"
       }
     ]

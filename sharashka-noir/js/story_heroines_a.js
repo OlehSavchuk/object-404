@@ -3925,7 +3925,7 @@ Object.assign(window.STORY_SCENES, {
         speaker: "bolbochan",
         protagMood: "Immaculate Composure",
         protagEmote: "✨",
-        text: "\"Purely aerodynamic drag reduction in windy corridors, Sergeant Gromova. Though I assure you, managing five heroines and Moscow's bureaucracy makes the Sivash marshes look relaxing.\""
+        text: "\"Purely aerodynamic drag reduction in windy corridors, Sergeant Gromova. Though I assure you, managing this entire monastery circle and Moscow's bureaucracy makes the Sivash marshes look relaxing.\""
       }
     ],
     choicePrompt: "Between historical pride and Darya's roast of your tactical mustache, how do you respond?",

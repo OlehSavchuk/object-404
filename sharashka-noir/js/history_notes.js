@@ -176,7 +176,7 @@ window.HISTORICAL_NOTES = {
     img: "assets/cg/cg_theater_national_dress_ensemble.jpg",
     title: "Suppressed National Heritage & Underground Gatherings",
     category: "Cultural History • Stalin-Era Restrictions",
-    summary: "Under Stalinist rule in the 1930s–1940s, independent displays of Ukrainian, Georgian, Jewish, Czech, or other national heritage outside strictly censored state propaganda were routinely prosecuted as 'bourgeois nationalism' under Article 58. Families hid authentic regional 'vyshyvankas', Georgian 'kartuli kaba' gowns, Bohemian 'kroj', Bengali 'panjabi-dhoti', and Klezmer/bandura folk songs—preserving them behind blackout curtains in trusted private rooms and bribed basement speakeasies."
+    summary: "Under Stalinist rule in the 1930s–1940s, independent displays of authentic cultural heritage outside state propaganda were tightly policed. Notice the distinct traditional silhouettes preserved at Klava's underground gathering: the Ukrainian pair wears center-embroidered linen 'vyshyvankas' with a tailored velvet 'kersetka', woven 'plakhta', coral 'namysto', and floral 'vinok' wreath; the Russian pair contrasts with an arched pearl-trimmed 'kokoshnik' headdress & brocade 'sarafan' alongside the asymmetric side-buttoned collar of a men's 'kosovorotka' tunic; paired with Georgia's velvet 'kartuli kaba' & lace 'mandili', Prague's Bohemian 'kroj', and Bengal's silk 'panjabi-dhoti'."
   },
   ukrainian_kalyna: {
     id: "ukrainian_kalyna",

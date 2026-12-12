@@ -5,12 +5,12 @@
   const L = (uk, en) => (window.LANG === "uk" ? uk : en);
 
   const ROMANCE_CARDS = () => [
-    { id: "valeria", uk: "Майор Валерія", en: "Major Valeria", subUk: "Київська вишиванка й коралі", subEn: "Kyiv Vyshyvanka & Coral Beads" },
-    { id: "sofiya", uk: "Д-р Софія", en: "Dr. Sofiya", subUk: "Полтавська вишивка й керсетка", subEn: "Poltava Embroidery & Kersetka" },
-    { id: "darya", uk: "Сержант Дар'я", en: "Sgt. Darya", subUk: "Запорізька вишиванка й крайка", subEn: "Zaporizhzhian Vyshyvanka & Sash" },
+    { id: "valeria", uk: "Майор Валерія", en: "Major Valeria", subUk: "Російський кокошник і парчевий сарафан", subEn: "Russian Kokoshnik & Brocade Sarafan" },
+    { id: "sofiya", uk: "Д-р Софія", en: "Dr. Sofiya", subUk: "Українська вишиванка, вінок і коралі", subEn: "Ukrainian Vyshyvanka, Vinok & Coral" },
+    { id: "darya", uk: "Сержант Дар'я", en: "Sgt. Darya", subUk: "Молодецька російська косоворотка й чоботи", subEn: "Dashing Male-Cut Russian Kosovorotka" },
     { id: "nino", uk: "Ніно Кіпіані", en: "Nino Kipiani", subUk: "Грузинська картулі каба й манділі", subEn: "Georgian Kartuli Kaba & Mandili" },
     { id: "marta", uk: "Марта Ліндеманн", en: "Marta Lindemann", subUk: "Празький чеський крой", subEn: "Prague Bohemian Kroj" },
-    { id: "klava", uk: "Клава Зайцева", en: "Klava Zaitseva", subUk: "Одеська святкова хустка й намисто", subEn: "Odesite Festive Shawl & Beads" },
+    { id: "klava", uk: "Клава Зайцева", en: "Klava Zaitseva", subUk: "Одеська святкова хустка й вишивка", subEn: "Odesite Festive Shawl & Blouse" },
     { id: "rajesh", uk: "Д-р Раджеш «Радж»", en: "Dr. Rajesh 'Raj'", subUk: "Бенгальський шовковий панджабі", subEn: "Bengali Silk Panjabi & Uttariya" },
     { id: "gena", uk: "Аспірант Гена", en: "Aspirant Gena", subUk: "Вишита лляна сорочка", subEn: "Embroidered Linen Sorochka" }
   ];
@@ -59,16 +59,16 @@
           music: "bukovyna_hearth",
           speaker: "valeria",
           text: L(
-            "За залізними дверима залаштункової комірчини стається найнеймовірніше диво ночі: майор Валерія приходить сюди у своєму суворому темно-чорному мундирі НКВС «припинити незаконне зібрання»... а потім сама замикає засув, вішає темну шинель і кашкет на цвях у цегляній стіні й дістає з портфеля бабусину київську вишиванку та червоне коралове намисто!",
-            "Behind the iron door of the cramped brick backroom comes the night's greatest miracle: Major Valeria marches in wearing her razor-sharp dark NKVD officer uniform to 'shut down an illegal gathering'... then quietly bolts the latch herself, hangs her dark greatcoat and peaked officer cap on a wall hook, and pulls her grandmother's smuggled Kyiv *vyshyvanka* and red coral *namysto* from her briefcase!"
+            "За залізними дверима залаштункової комірчини стається головне диво ночі: майор Валерія приходить у своєму суворому темно-чорному мундирі НКВС «припинити незаконне зібрання»... а потім сама замикає засув, вішає темну шинель і кашкет на цвях у цегляній стіні й одягає старовинний петербурзький **парчевий сарафан і гаптований перлами російський кокошник**! А поруч сержант Дар'я Громова, категорично відмовившись від спідниць, хвацько застібає збоку комір чоловічої **російської косоворотки** з крученим поясом і високими чобітьми: «Ну що, пані майор — я сьогодні за вашого кавалера!»",
+            "Behind the iron door of the cramped brick backroom comes the night's greatest surprise: Major Valeria marches in wearing her razor-sharp dark NKVD officer uniform to 'shut down an illegal gathering'... then quietly bolts the latch herself, hangs her dark greatcoat and peaked cap on a wall hook, and puts on an heirloom Leningrad **gold-brocade Russian sarafan and pearl-arched kokoshnik headdress**! Beside her, Sgt. Darya Gromova—flatly refusing any skirt—proudly buttons the asymmetric side-collar of a dashing **male-cut Russian kosovorotka tunic** with a tasseled silk cord belt and tall boots: 'At your service, Major—tonight I'm your cavalier!'"
           )
         },
         {
           cg: "cg_theater_backstage_dress",
-          speaker: "nino",
+          speaker: "sofiya",
           text: L(
-            "«Тільки тримай голову рівно, Ніно, — тихо сміється Валерія, поправляючи на Ніно мереживну вуаль манділі. — Якби Крутов побачив це, нас усіх відправили б на Колиму!» — «Та хай лусне той Крутов! — сяє Ніно у бордовій кахетинській картулі кабі. — У підпільному барі й вино солодше, і серце вільніше! А поглянь на Марту в її празькому крої!»",
-            "'Hold still, Nino,' Valeria laughs softly while adjusting Nino's sheer white lace *mandili* veil. 'If Krutov saw this, we'd all be on a train to Kolyma!' — 'Let Krutov choke on his dossiers!' Nino beams in her royal-burgundy Kakhetian *kartuli kaba*. 'Behind locked cellar doors the music sounds twice as free! And look at Marta in her Prague *kroj*!'"
+            "Контраст між парами виходить напрочуд яскравий і шляхетний: ми з **Софією** — в автентичному **українському строї** (я у білій вишиванці з центральним червоно-чорним коміром і крайкою, Софія — у полтавській вишиванці, оксамитовій керсетці, плахті, кораловому намисті й квітковому вінку), а поруч — **Валерія в кокошнику й Дар'я в косоворотці**! Біля дзеркала Софія допомагає усміхненій **Ніно** поправити мереживну вуаль манділі над бордовою кахетинською картулі кабою.",
+            "The contrast between the pairs is vivid and unmistakable: **Sofiya and I** stand in authentic **Ukrainian attire**—my center-embroidered red-and-black *vyshyvanka* and woven *krayka* beside Sofiya's Poltava *vyshyvanka*, velvet *kersetka*, *plakhta*, red coral *namysto*, and wildflower *vinok* wreath—right alongside **Valeria in her pearl Russian kokoshnik & sarafan and Darya in her side-buttoned Russian kosovorotka**! By the mirror, Sofiya helps laughing **Nino** pin her sheer lace *mandili* veil above her royal-burgundy Georgian *kartuli kaba*."
           )
         },
         {
@@ -85,9 +85,9 @@
         {
           cardImg: "assets/chars/valeria_blush.jpg",
           cardPortrait: true,
-          cardSub: L("Застебнути коралі під її темною шинелею на гачку", "Clasp her coral beads beneath her hanging NKVD coat"),
-          label: L("Допомогти Валерії з кораловим намистом", "Help Valeria clasp her coral namysto"),
-          tag: "🌺",
+          cardSub: L("Зав'язати стрічки перлового кокошника під шинелею на гачку", "Tie the ribbons of her pearl kokoshnik beneath her hanging NKVD coat"),
+          label: L("Допомогти Валерії з перловим кокошником і сарафаном", "Help Valeria adjust her Russian kokoshnik & sarafan"),
+          tag: "👑",
           onSelect: (st) => { st.flags.theaterHelper = "valeria"; },
           effects: { affection: { valeria: 10 }, noRivalry: true },
           next: "theater_backstage_help"
@@ -143,11 +143,11 @@
         const h = st.flags.theaterHelper || "valeria";
         if (h === "valeria") {
           return [{
-            stage: { center: { char: "valeria", mood: L("Таємна довіра", "Secret Trust"), emote: "🌺" } },
+            stage: { center: { char: "valeria", mood: L("Таємна довіра", "Secret Trust"), emote: "👑" } },
             speaker: "valeria",
             text: L(
-              "Мої пальці застібають латунний замочок червоних коралів, а прямо за її спиною на гачку висить грізний темний мундир НКВС. Валерія стишує голос до шепоту, її смарагдові очі сяють тривогою й ніжністю: «Я ризикую трибуналом уже тим, що стою тут без погонів, Петре... Але поруч із тобою я вперше не боюся бути живою».",
-              "My fingers fasten the brass clasp of her red coral beads while her stern dark NKVD greatcoat hangs on the hook right behind her. Valeria lowers her voice to a whisper, emerald-green eyes shining: 'Just standing here out of uniform could put me before a tribunal, Petro... Yet beside you, for the first time, I'm not afraid to feel alive.'"
+              "Мої пальці зав'язують шовкову стрічку старовинного перлового кокошника за її сріблястими косами, а прямо за спиною на гачку висить грізна темна шинель НКВС. Валерія стишує голос до шепоту, її смарагдові очі сяють тривогою й ніжністю: «Мамин святковий сарафан і кокошник лежали в скрині з тридцять сьомого, Петре... Твоя українська вишиванка й цей стрій на одній сцені без жодних наказів згори — заради цього варто було ризикнути».",
+              "My fingers tie the silk ribbon of the heirloom pearl-trimmed *kokoshnik* behind her silver-blonde braids while her stern dark NKVD greatcoat hangs on the hook behind her. Valeria whispers, emerald-green eyes shining: 'My mother's festive *sarafan* and *kokoshnik* stayed locked in a trunk since thirty-seven, Petro... Seeing your Ukrainian *vyshyvanka* beside it freely, without state slogans—that's worth the risk.'"
             )
           }];
         }
@@ -255,18 +255,18 @@
         const dialogues = {
           valeria: {
             moodUk: "Тріумф і ніжність", moodEn: "Triumph & Tenderness",
-            uk: "У дальній оксамитовій кабінці Валерія знову знімає кашкет і, переводячи подих, усміхається з-під темної шинелі, під якою досі видно червоно-чорну вишиванку: «Уявляєш, Петре... уперше мій грізний мундир НКВС захистив саме те, що мав би знищувати. І знаєш — мені анітрохи не соромно».",
-            en: "In a shadowy crimson velvet booth, Valeria sets down her peaked cap and catches her breath, her red-and-black *vyshyvanka* peeking from beneath the dark NKVD greatcoat: 'Imagine that, Petro... for the first time, my terrifying NKVD uniform protected the exact thing it was ordered to crush. And I don't regret a single second.'"
+            uk: "У дальній оксамитовій кабінці Валерія знімає темний кашкет НКВС і всміхається з-під накинутої шинелі, під якою мерехтить золотом парчевий російський сарафан, а в руках вона бережно тримає перловий кокошник: «Уявляєш, Петре... уперше мій грізний мундир НКВС захистив живу пісню — і твою українську вишиванку, і мамин кокошник, і всіх наших друзів».",
+            en: "In a shadowy crimson velvet booth, Valeria sets down her dark NKVD cap and smiles beneath her draped greatcoat—gold-brocade Russian *sarafan* shimmering underneath while she cradles her pearl *kokoshnik*: 'Imagine that, Petro... tonight my terrifying NKVD uniform protected real heritage—your Ukrainian *vyshyvanka*, my mother's *kokoshnik*, and every friend in this room.'"
           },
           sofiya: {
             moodUk: "Полтавська ніжність", moodEn: "Poltava Tenderness",
-            uk: "Софія гріє долоні біля свічки в оксамитовій кабінці, її синя полтавська вишивка мерехтить у напівтемряві: «Нехай це підвал і хай за дверима патрулі — але коли ми заспівали разом, Полтава на мить ожила. Дякую, що беріг нас сьогодні, Петре».",
-            en: "Sofiya warms her palms beside the booth candle, her blue Poltava stitches shimmering in the dim noir glow: 'Even in a locked cellar with patrols outside, the moment we sang together, Poltava came alive again. Thank you for keeping us safe tonight, Petro.'"
+            uk: "Софія гріє долоні біля свічки в оксамитовій кабінці, її квітковий вінок, коралове намисто й синя полтавська вишивка мерехтять поруч із моєю вишиванкою: «Коли ми з тобою стояли на сцені парою у рідному українському строї, Полтава й Київ на мить ожили. Дякую за цей вечір, Петре».",
+            en: "Sofiya warms her palms beside the booth candle, her wildflower *vinok*, coral beads, and Poltava *vyshyvanka* glowing beside mine: 'Standing onstage together as a Ukrainian pair in our true attire made Poltava and Kyiv feel alive again. Thank you for tonight, Petro.'"
           },
           darya: {
-            moodUk: "Запорізька гордість", moodEn: "Zaporizhzhian Pride",
-            uk: "Дар'я тихо регоче над келихом темного квасу, підправляючи червону крайку: «Бачив, як шпигун Крутова дременув, коли Валерія гримнула на нього в провулку?! От тобі й підпільна оборона! А у вишиванці під димом свічок ти, Петре, викапаний козацький полковник!»",
-            en: "Darya chuckles over a mug of dark kvass, tugging her crimson woven sash: 'Did you hear Krutov's snooper sprint away when Valeria roared at him in the alley?! Now *that's* underground defense! And in candlelight wearing that *vyshyvanka*, Petro, you look like a true Cossack colonel!'"
+            moodUk: "Хвацька косоворотка!", moodEn: "Dashing in Kosovorotka!",
+            uk: "Дар'я регоче над келихом квасу, хвацько поправляючи бічний комір своєї чоловічої російської косоворотки й шовковий пояс із китицями: «А що, професоре — визнай, із мене в косоворотці й чоботях вийшов куди кращий кавалер для Валерії, ніж усі московські штабісти! Хоча до твоєї козацької вишиванки мені ще рости!»",
+            en: "Darya chuckles over a mug of dark kvass, tugging the side-buttoned collar of her male-cut Russian *kosovorotka* and tasseled belt: 'Admit it, Professor—in tall boots and a *kosovorotka*, I made a sharper cavalier beside Valeria's *kokoshnik* than any Moscow staff officer! Though your Ukrainian *vyshyvanka* still wins on style!'"
           },
           nino: {
             moodUk: "Сяйво картулі каба", moodEn: "Radiant in Kartuli Kaba",

@@ -66,7 +66,7 @@ Object.assign(window.STORY_SCENES, {
       {
         sfx: "heart",
         stage: { center: { char: "valeria", mood: "Frozen & Scarlet", emote: "💓" } },
-        text: "Valeria freezes completely. Up close, her grey-blue eyes widen, her breath catches against my wrist, and a spectacular rose blush surges from her collarbone clear to the tips of her ears."
+        text: "Valeria freezes completely. Up close, her vivid emerald-green eyes widen, her breath catches against my wrist, and a spectacular rose blush surges from her collarbone clear to the tips of her ears."
       },
       {
         speaker: "valeria",

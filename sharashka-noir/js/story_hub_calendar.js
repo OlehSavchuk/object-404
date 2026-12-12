@@ -95,10 +95,10 @@
           { id: "darya", maxCh: 6, labelEn: "Sgt. Darya", labelUk: "Сержант Дар'я", subEn: "Courtyard & Guard Gym", subUk: "Подвір'я та спортзал", prefix: "darya_ch_" },
           { id: "marta", maxCh: 6, labelEn: "Marta 'Frau Blitz'", labelUk: "Марта «Фрау Бліц»", subEn: "High-Voltage Choir Loft", subUk: "Високовольтні хори", prefix: "marta_ch_" },
           { id: "klava", maxCh: 6, labelEn: "Klava Zaitseva", labelUk: "Клава Зайцева", subEn: "Boiler Speakeasy", subUk: "Підпільна котельня", prefix: "klava_ch_" },
-          { id: "nino", maxCh: 5, labelEn: "Nino Kipiani", labelUk: "Ніно Кіпіані", subEn: "Khachapuri Ovens & Cellar", subUk: "Хачапурі й винний льох", prefix: "nino_ch_" },
-          { id: "gena", maxCh: 4, labelEn: "Aspirant Gena", labelUk: "Аспірант Гена", subEn: "Blackboard & Attic Study", subUk: "Дошка та мансарда", prefix: "gena_ch_" },
-          { id: "rajesh", maxCh: 4, labelEn: "Dr. Rajesh 'Raj'", labelUk: "Д-р Раджеш «Радж»", subEn: "Calcutta Masala Chai & Stars", subUk: "Масала-чай і поезія", prefix: "rajesh_ch_" },
-          { id: "bubnov", maxCh: 3, labelEn: "Semyon 'Balaganov'", labelUk: "Семен «Балаганов»", subEn: "Pickles & 'Sova' Clues", subUk: "Огірки й докази «Сови»", prefix: "bubnov_ch_" },
+          { id: "nino", maxCh: 6, labelEn: "Nino Kipiani", labelUk: "Ніно Кіпіані", subEn: "Khachapuri Ovens & Cellar", subUk: "Хачапурі й винний льох", prefix: "nino_ch_" },
+          { id: "gena", maxCh: 6, labelEn: "Aspirant Gena", labelUk: "Аспірант Гена", subEn: "Blackboard & Attic Study", subUk: "Дошка та мансарда", prefix: "gena_ch_" },
+          { id: "rajesh", maxCh: 6, labelEn: "Dr. Rajesh 'Raj'", labelUk: "Д-р Раджеш «Радж»", subEn: "Calcutta Masala Chai & Stars", subUk: "Масала-чай і поезія", prefix: "rajesh_ch_" },
+          { id: "bubnov", maxCh: 4, labelEn: "Semyon 'Balaganov'", labelUk: "Семен «Балаганов»", subEn: "Pickles & 'Sova' Clues", subUk: "Огірки й докази «Сови»", prefix: "bubnov_ch_" },
           { id: "lev", maxCh: 4, labelEn: "Prof. Lev Berger", labelUk: "Проф. Лев Бергер", subEn: "Theoretical Seminar", subUk: "Теоретичний семінар", prefix: "lev_seminar_" },
           { id: "ostap", maxCh: 6, labelEn: "Prof. Ostap & Chumak", labelUk: "Проф. Остап і Чумак", subEn: "Barracks Stove & 312th", subUk: "Барак і 312-й батальйон", prefix: "ostap_ch_" },
           { id: "cat", maxCh: 1, labelEn: "Comrade Schrödinger", labelUk: "Кіт Шредінгер", subEn: "Warm Vacuum Tubes", subUk: "Теплі лампи в залі", prefix: "cat_shift_" }
@@ -566,7 +566,7 @@
             cardPortrait: false,
             cardSub: uk ? v.subUk : v.subEn,
             label: `${v.icon} ${uk ? v.nameUk : v.nameEn}`,
-            tag: v.cost > 0 ? `-${v.cost}🎟️` : (uk ? "Вільно" : "Free"),
+            tag: `${!seen ? "✨ " : ""}${v.cost > 0 ? `-${v.cost}🎟️` : (uk ? "Вільно" : "Free")}`,
             onSelect: (s) => {
               s.rubles = Math.max(0, s.rubles - v.cost);
               if (!s.completedDates) s.completedDates = {};
