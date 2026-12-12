@@ -8,15 +8,17 @@
       music: "jazz",
       note: "national_dress_gala",
       clearStage: true,
+      effects: { suspicion: 20 },
       onEnter: (st) => {
         st.flags = st.flags || {};
         st.flags.theaterNationalDressDone = true;
       },
       lines: () => [
         {
+          sfx: "stamp",
           text: L(
-            "Під іржавою вивіскою «ЗАЧИНЕНО НА САНТЕХНІЧНУ ДЕЗІНФЕКЦІЮ» в глухому провулку ховаються важкі дубові двері підпільного бару «Оксамитовий льох». Відкритий показ автентичного національного строю таврують як «буржуазний націоналізм», тож Клава підкупила заступника міського голови коньяком і панчохами.",
-            "Beneath a crooked alley placard reading 'CLOSED FOR PLUMBING FUMIGATION' hides the heavy oak door of the brick speakeasy 'The Velvet Cellar.' Since open displays of authentic national dress are branded 'bourgeois nationalism,' Klava bribed the town deputy administrator with cognac and nylons for tonight's sanctuary."
+            "Під іржавою вивіскою «ЗАЧИНЕНО НА САНТЕХНІЧНУ ДЕЗІНФЕКЦІЮ» в глухому провулку ховаються важкі дубові двері підпільного бару «Оксамитовий льох». Відкритий показ автентичного національного строю таврують як «буржуазний націоналізм»: навіть попри хабар Клави коньяком і панчохами, нічний збір у заборонених вишиванках і строях під носом у стукачів одразу підіймає **Підозру НКВС на +20%**!",
+            "Beneath a crooked alley placard reading 'CLOSED FOR PLUMBING FUMIGATION' hides the heavy oak door of the brick speakeasy 'The Velvet Cellar.' Open displays of authentic national dress are branded 'bourgeois nationalism': even with Klava's cognac-and-nylons bribe, slipping ten specialists in banned attire past town informants spikes **NKVD Suspicion by +20%**!"
           )
         },
         {

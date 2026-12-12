@@ -736,24 +736,43 @@
       },
       next: (st) => {
         if ((st.suspicion || 0) >= 100) return "ending_bad_kolyma";
-        if ((st.suspicion || 0) >= 68 && !st.flags.nkvdCrisisDone) {
+        if ((st.suspicion || 0) >= 58 && !st.flags.nkvdCrisisDone) {
           st.flags.nkvdCrisisDone = true;
           return "nkvd_article58_crisis";
         }
-        if ((st.suspicion || 0) >= 82 && !st.flags.nkvdCrisis2Done) {
+        if ((st.suspicion || 0) >= 78 && !st.flags.nkvdCrisis2Done) {
           st.flags.nkvdCrisis2Done = true;
           return "nkvd_article58_crisis";
         }
-        if (st.week === 3 && !st.flags.clash1Done) return "clash_valeria_klava";
+        if (st.week === 2 && !st.flags.krutovClash1Done) return "krutov_clash_1";
+        if (st.week === 3 && !st.flags.clash1Done) {
+          st.flags.clash1Done = true;
+          return "clash_valeria_klava";
+        }
         if (st.week === 4) return "milestone_oct_zubov";
         if (st.week === 5 && !st.flags.branchAutumnDone) return "branch_autumn_split";
-        if (st.week === 7 && !st.flags.clash2Done) return "clash_sofiya_marta";
+        if (st.week === 6 && !st.flags.krutovClash2Done) return "krutov_clash_2";
+        if (st.week === 7 && !st.flags.clash2Done) {
+          st.flags.clash2Done = true;
+          return "clash_sofiya_marta";
+        }
         if (st.week === 8) return "milestone_nov_parade";
-        if (st.week === 9 && !st.flags.lendLeaseDone) return "event_lend_lease_america";
-        if (st.week === 11 && !st.flags.clash3Done) return "clash_darya_nino";
+        if (st.week === 9 && !st.flags.lendLeaseDone && !st.flags.lendLeaseEventDone) {
+          st.flags.lendLeaseDone = true;
+          return "event_lend_lease_america";
+        }
+        if (st.week === 10 && !st.flags.krutovClash3Done) return "krutov_clash_3";
+        if (st.week === 11 && !st.flags.clash3Done) {
+          st.flags.clash3Done = true;
+          return "clash_darya_nino";
+        }
         if (st.week === 12) return "milestone_dec_newyear";
-        if (st.week === 13 && !st.flags.voaBbcDone) return "event_voa_bbc_1943";
+        if (st.week === 13 && !st.flags.voaBbcDone && !st.flags.voaBbcEventDone) {
+          st.flags.voaBbcDone = true;
+          return "event_voa_bbc_1943";
+        }
         if (st.week === 14 && !st.flags.branchWinterDone) return "branch_winter_split";
+        if (st.week === 15 && !st.flags.krutovClash4Done) return "krutov_clash_4";
         if (st.week === 16) return "milestone_jan_krutov";
         if (st.week === 17 && !st.flags.theaterNationalDressDone) return "event_theater_national_dress";
         if (st.week === 18 && !st.flags.noirCoverup1Done) return "noir_investigation_coverup";
@@ -762,6 +781,7 @@
         if (st.week === 22 && !st.flags.springKalynaDone) return "event_spring_kalyna_sunset";
         if (st.week === 23 && !st.flags.branchSummerDone) return "branch_summer_split";
         if (st.week === 24 && !st.flags.noirMoleShowdownDone) return "noir_mole_showdown";
+        if (st.week === 25 && !st.flags.krutovClash5Done) return "krutov_clash_5";
         if (st.week >= 28) return "festival_ivana_kupala";
         st.week++;
         return "week_weekday_hub";

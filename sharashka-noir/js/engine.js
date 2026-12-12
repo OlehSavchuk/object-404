@@ -633,7 +633,7 @@
     }
     if (typeof effects.suspicion === "number" && effects.suspicion !== 0) {
       const prevSusp = state.suspicion;
-      const delta = effects.suspicion > 0 ? Math.max(effects.suspicion + 1, Math.round(effects.suspicion * 1.4)) : effects.suspicion;
+      const delta = Math.round(effects.suspicion);
       state.suspicion = clamp(state.suspicion + delta, 0, 100);
       showToast(
         `👁️ ${uk ? "Підозра НКВС" : "NKVD Suspicion"} ${delta > 0 ? "+" : ""}${delta}%`,
@@ -1329,10 +1329,29 @@
         ? window.ENDINGS_UK[endingId]
         : baseMeta;
 
+    const cleanRecord =
+      endingId !== "kolyma_end" &&
+      !(state.flags && state.flags.nkvdCrisisDone)
+        ? isUk()
+          ? " | 🕵️ Підвал НКВС: 0 допитів (Бездоганна конспірація!)"
+          : " | 🕵️ NKVD Cellar: 0 Interrogations (Flawless Tradecraft!)"
+        : state.flags && state.flags.nkvdCrisisDone
+          ? isUk()
+            ? " | 🚨 Підвал НКВС: Пережито допит за ст. 58"
+            : " | 🚨 NKVD Cellar: Survived Art. 58 Interrogation"
+          : "";
     el.endingKicker.textContent = `${tUI("endingUnlocked")} • ${meta.heroine.toUpperCase()}`;
     el.endingTitle.textContent = meta.title;
     el.endingDesc.textContent = meta.summary;
-    el.endingStats.textContent = `${isUk() ? "Позивний" : "Callsign"}: ${getCallsign()} | ${tUI("hudBimba")}: ${state.bimba}% ${state.phaseKeyInstalled ? "(🔑)" : ""} | ${isUk() ? "Квести" : "Quests"}: ${state.completedQuests.length} | CG: ${getList("cgs").length}/${Object.keys(window.CG_CATALOG).length} | ${isUk() ? "Страви" : "Items"}: ${getList("items").length}/${Object.keys(window.ITEMS_CATALOG).length}`;
+    el.endingStats.textContent = `${isUk() ? "Позивний" : "Callsign"}: ${getCallsign()} | ${tUI("hudBimba")}: ${state.bimba}% ${state.phaseKeyInstalled ? "(🔑)" : ""} | 👁️ ${tUI("hudNkvd")}: ${state.suspicion}%${cleanRecord} | CG: ${getList("cgs").length}/${Object.keys(window.CG_CATALOG).length}`;
+    if (endingId !== "kolyma_end" && !(state.flags && state.flags.nkvdCrisisDone)) {
+      showToast(
+        isUk()
+          ? "🏅 БЕЗДОГАННА КОНСПІРАЦІЯ: Ви пройшли всі 28 тижнів без жодного нічного допиту в підвалі НКВС!"
+          : "🏅 FLAWLESS TRADECRAFT: Completed all 28 weeks without a single 2:00 AM NKVD basement interrogation!",
+        "#ffd166"
+      );
+    }
     el.endingModal.classList.remove("hidden");
   }
 
