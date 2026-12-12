@@ -353,7 +353,7 @@
               cardSub: uk ? "Понаднормові креслення під наглядом" : "Supervised Lab Overtime",
               label: uk ? "☢️ Безвідмовно відпрацювати неділю біля «Бімби-1»" : "☢️ Work Supervised Sunday Overtime on Bimba-1",
               tag: uk ? "-12% Підозра | +6% Бімба" : "-12% NKVD | +6% Bimba",
-              effects: { suspicion: -12, bimba: 6, compass: -1 },
+              effects: { suspicion: -12, bimba: 6, moral: -8 },
               next: "week_end_step"
             },
             {

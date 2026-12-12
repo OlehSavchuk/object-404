@@ -449,13 +449,13 @@ window.CG_CATALOG = {
     id: "cg_theater_backstage_dress",
     title: "Underground Noir Bar Backroom: Forbidden National Dress",
     img: "assets/cg/cg_theater_backstage_dress.jpg",
-    desc: "Behind a locked iron cellar door secured by Klava's bribe, Valeria hangs up her dark NKVD greatcoat to adjust Nino's Georgian mandili veil while Marta pins her Prague kroj beside Sofiya and Dr. Rajesh brings tea."
+    desc: "Behind a locked iron cellar door secured by Klava's bribe, Valeria tries on a Russian pearl kokoshnik and brocade sarafan beside Darya's male-cut kosovorotka—contrasting clearly with Sofiya's Ukrainian vyshyvanka and vinok, Nino's Georgian mandili, Marta's Prague kroj, and Dr. Rajesh's Bengali silk panjabi."
   },
   cg_theater_national_dress_ensemble: {
     id: "cg_theater_national_dress_ensemble",
     title: "Noir Speakeasy Cabaret Stage: Secret Night of Heritage",
     img: "assets/cg/cg_theater_national_dress_ensemble.jpg",
-    desc: "Under smoky amber lamps behind blackout curtains, all nine colleagues take a defiant, joyful bow in banned authentic Ukrainian vyshyvankas, Georgian kartuli kaba, Czech kroj, and Bengali silk panjabi!"
+    desc: "Under smoky amber lamps behind blackout curtains, Petro and Sofiya stand in authentic Ukrainian vyshyvankas and flower vinok, clearly distinct from Darya's Russian male kosovorotka and Valeria's Russian kokoshnik & sarafan, alongside Nino's Georgian kartuli kaba, Marta's Czech kroj, and Dr. Rajesh's Bengali silk panjabi!"
   },
   cg_kalyna_sunset_date: {
     id: "cg_kalyna_sunset_date",
@@ -606,7 +606,7 @@ window.CHARACTERS = {
     img: "assets/chars/nino.jpg",
     romanceable: true,
     rival: "darya",
-    bio: "Four-foot-eleven of irrepressible Kakhetian appetite and Georgian pride. Nino bakes molten cheese-and-egg Adjaruli khachapuri inside isotope drying ovens, ferments illicit ruby Saperavi wine behind radiator pipes, clashes fiercely with Spartan guard Darya, and hides razor-sharp chemical cunning behind three-minute tamada toasts."
+    bio: "A 22-year-old Tbilisi chemistry graduate—four-foot-eleven of irrepressible Kakhetian appetite and Georgian pride. Nino bakes molten cheese-and-egg Adjaruli khachapuri inside isotope drying ovens, ferments illicit ruby Saperavi wine behind radiator pipes, clashes fiercely with Spartan guard Darya, and hides razor-sharp chemical cunning behind three-minute tamada toasts."
   },
   rajesh: {
     id: "rajesh",
@@ -699,7 +699,7 @@ window.ENDINGS_CATALOG = {
   harem_end: {
     title: "Grand Syndicate of the Eternal Bimba",
     heroine: "All Object-404 Comrades",
-    summary: "Quarantined behind your secret Kyiv key and guarded by the 312th Battalion, Object-404 and Zarechny-404 became an untouchable four-season paradise of river swims, banya steam, samizdat, and five devoted women."
+    summary: "Quarantined behind your secret Kyiv key and guarded by the 312th Battalion, Object-404 and Zarechny-404 became an untouchable four-season sanctuary of river swims, banya steam, samizdat, your loyal Winter Circle, and all six devoted heroines."
   },
   bad_kolyma: {
     title: "Article 58: Transport to Kolyma GULAG",

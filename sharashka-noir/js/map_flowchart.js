@@ -140,9 +140,11 @@
         seasonEn: "🍂 AUTUMN 1943 (WEEKS 1–8)",
         nodes: [
           { done: wk >= 1, uk: "Пролог і знайомство з зимовою родиною", en: "Prologue & Meeting the Winter Circle" },
+          { done: !!fl.krutovClash1Done || wk > 2, uk: "Тиж. 2: Телеграма Крутова про плагіат і відсіч 🐍", en: "Wk 2: Krutov's Plagiarism Telegram Clash 🐍" },
           { done: !!fl.clash1Done || wk > 3, uk: "Тиж. 3: Дебати біля самовара (Валерія ↔ Клава)", en: "Wk 3: Samovar Debate (Valeria ↔ Klava)" },
-          { done: wk > 4, uk: "Тиж. 4: Ревізія генерала Зубова", en: "Wk 4: Gen. Zubov's Pumpkin Atom Audit" },
+          { done: wk > 4, uk: "Тиж. 4: Ревізія генерала Зубова («Гарбузовий атом»)", en: "Wk 4: Gen. Zubov's Pumpkin Atom Audit" },
           { done: !!fl.branchAutumnDone || wk > 5, uk: `Тиж. 5: Осіння розвилка (${fl.branchAutumn === "press" ? "Друкарня" : fl.branchAutumn === "symposium" ? "Симпозіум" : "Не обрано"})`, en: `Wk 5: Autumn Exclusive Split (${fl.branchAutumn || "Open"})` },
+          { done: !!fl.krutovClash2Done || wk > 6, uk: "Тиж. 6: Наскок Крутова після визволення Києва 🐍", en: "Wk 6: Krutov's Post-Kyiv Surprise Raid 🐍" },
           { done: !!fl.clash2Done || wk > 7, uk: "Тиж. 7: Наука і життя (Софія ↔ Марта)", en: "Wk 7: Care vs. Daring (Sofiya ↔ Marta)" },
           { done: wk > 8, uk: "Тиж. 8: Великий парад у Зарічному-404", en: "Wk 8: Zarechny-404 Holiday Parade" }
         ]
@@ -154,11 +156,15 @@
         cpUk: "❄️ Перейти на Січень",
         cpEn: "❄️ Jump to Winter",
         nodes: [
+          { done: !!fl.lendLeaseDone || wk > 9, uk: "Тиж. 9: Посилка ленд-лізу та теплий лист із Піттсбурга 📦🇺🇸", en: "Wk 9: American Lend-Lease Parcel & Pittsburgh Letter 📦🇺🇸" },
+          { done: !!fl.krutovClash3Done || wk > 10, uk: "Тиж. 10: Замах Крутова на пайок і професора Бергера 🐍", en: "Wk 10: Krutov's Ration Cut & Attack on Prof. Berger 🐍" },
           { done: !!fl.clash3Done || wk > 11, uk: "Тиж. 11: Пайок чи застілля (Дар'я ↔ Ніно)", en: "Wk 11: Rations vs. Feast (Darya ↔ Nino)" },
           { done: wk > 12, uk: "Тиж. 12: Новий рік, ключ Кравчука та Святвечір", en: "Wk 12: Kyiv Key & Sviatyi Vechir Supper" },
+          { done: !!fl.voaBbcDone || wk > 13, uk: "Тиж. 13: Короткі хвилі «Голосу Америки» (1942) та BBC 📻", en: "Wk 13: 1942 Voice of America & BBC Shortwave Night 📻" },
           { done: !!fl.branchWinterDone || wk > 14, uk: `Тиж. 14: Зимова розвилка (${fl.branchWinter === "town_night" ? "Ніч у місті" : fl.branchWinter === "deep_crypt" ? "Катакомби з котом" : "Не обрано"})`, en: `Wk 14: Winter Exclusive Split (${fl.branchWinter || "Open"})` },
+          { done: !!fl.krutovClash4Done || wk > 15, uk: "Тиж. 15: Нічна засідка Крутова біля «Бімби-1» 🐍", en: "Wk 15: Krutov's Eve-of-Audit Ambush 🐍" },
           { done: wk > 16, uk: "Тиж. 16: Ревізія Крутова та Обітниця в крипті 1775 р.", en: "Wk 16: Krutov Audit & 1775 Crypt Pact", cp: "cp_jan" },
-          { done: !!fl.theaterNationalDressDone || wk > 17, uk: "Тиж. 17: Підпільний нуар-бар Клави — Ніч національних костюмів 🎷🎭", en: "Wk 17: Klava's Bribed Noir Bar — Secret National Dress Night 🎷🎭" },
+          { done: !!fl.theaterNationalDressDone || wk > 17, uk: "Тиж. 17: Підпільний нуар-бар Клави — Ніч строїв (+20% НКВС) 🎷🎭", en: "Wk 17: Klava's Bribed Noir Bar — National Dress Night (+20% NKVD) 🎷🎭" },
           { done: !!fl.noirCoverup1Done || wk > 18, uk: "Тиж. 18: Ревізор Морозов і спільне алібі", en: "Wk 18: Inspector Morozov Cover-Up" },
           { done: wk > 20, uk: "Тиж. 20: Масниця (Колодій) і весняна телеграма", en: "Wk 20: Maslianytsia Bonfire & Spring Dispatch" }
         ]
@@ -170,10 +176,11 @@
         cpUk: "🌻 Перейти на Літо",
         cpEn: "🌻 Jump to Summer",
         nodes: [
-          { done: !!fl.springCampingDone || wk > 21, uk: "Тиж. 21: Весняний похід в Урал і Стежка хоробрості 🏕️", en: "Wk 21: Spring Ural Forest Camping & Courage Test 🏕️" },
+          { done: !!fl.springCampingDone || wk > 21, uk: "Тиж. 21: Похід в Урал, купання на річці й Стежка хоробрості 🏕️", en: "Wk 21: Spring Ural Camping, River Swim & Courage Trail 🏕️" },
           { done: !!fl.springKalynaDone || wk > 22, uk: "Тиж. 22: Калиновий берег на заході сонця 🌸🌅", en: "Wk 22: Spring Kalyna Blossoms Sunset Date 🌸🌅" },
           { done: !!fl.branchSummerDone || wk > 23, uk: `Тиж. 23: Літня розвилка (${fl.branchSummer === "river_fest" ? "Річковий пікнік" : fl.branchSummer === "observatory" ? "Гірська обсерваторія" : "Не обрано"})`, en: `Wk 23: Summer Exclusive Split (${fl.branchSummer || "Open"})` },
           { done: !!fl.noirMoleShowdownDone || wk > 24, uk: `Тиж. 24: Таємниця «Сови» (${fl.moleUnmasked ? "✓ Врятовано!" : `${state.moleClues || 0}/3 доказів`})`, en: `Wk 24: Unmasking 'Sova' (${fl.moleUnmasked ? "✓ Redeemed!" : `${state.moleClues || 0}/3 clues`})` },
+          { done: !!fl.krutovClash5Done || wk > 25, uk: "Тиж. 25: Фінальний ультиматум і ганьба Крутова 🐍", en: "Wk 25: Krutov's Final Ultimatum & Humiliation 🐍" },
           { done: wk >= 28, uk: "Тиж. 28: Ніч на Івана Купала — Фінальний вибір!", en: "Wk 28: Ivana Kupala Midnight Finale!", cp: "cp_kupala" }
         ]
       }

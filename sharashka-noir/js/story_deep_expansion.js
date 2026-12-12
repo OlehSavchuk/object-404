@@ -43,7 +43,7 @@
         {
           label: L("Публічно висміяти його помилку перед усім залом: «Ти поділив на нуль, генію! Іди мити пробірки!»", "Publicly mock his error in front of the hall: \"You divided by zero, genius! Go scrub beakers!\""),
           tag: L("Жорсткий урок", "Harsh Rebuke"),
-          effects: { affection: { gena: -12 }, resentment: { gena: 2 }, bimba: -5, compass: -1 },
+          effects: { affection: { gena: -12 }, resentment: { gena: 2 }, bimba: -5, moral: -8 },
           next: "gena_ch_1_hurt"
         }
       ]
@@ -106,13 +106,13 @@
         {
           label: L("Торкнутися його холодної руки на зошиті: «Твоя жага знати — найбільший талант тут. Я нікуди не піду, Гено».", "Cover his cold hand on the notebook: \"Your hunger to learn is the rarest gift here. I'm not going anywhere, Gena.\""),
           tag: L("Тепла близькість", "Warm Closeness"),
-          effects: { affection: { gena: 18 }, bimba: 7, compass: 1 },
+          effects: { affection: { gena: 18 }, bimba: 7, moral: 8 },
           next: "gena_ch_2_end"
         },
         {
           label: L("«Тільки менше емоцій, П'ятаков. Фізика любить дисципліну, а не сповіді».", "\"Keep emotion out of it, Pyatakov. Physics rewards discipline, not confessions.\""),
           tag: L("Холодна дистанція", "Cold Distance"),
-          effects: { affection: { gena: -8 }, resentment: { gena: 1 }, compass: -1 },
+          effects: { affection: { gena: -8 }, resentment: { gena: 1 }, moral: -8 },
           next: "gena_ch_2_cold"
         }
       ]
@@ -190,7 +190,7 @@
         {
           label: L("«Молодець, але на майбутнє не влізай у конфлікт із комісією без мого дозволу».", "\"Good math, but next time don't challenge the commission without my permission.\""),
           tag: L("Сувора пересторога", "Strict Caution"),
-          effects: { affection: { gena: -6 }, suspicion: -3, compass: -1 },
+          effects: { affection: { gena: -6 }, suspicion: -3, moral: -8 },
           next: "week_after_weekday"
         }
       ]
@@ -214,7 +214,7 @@
         {
           label: L("Притягнути його до себе й ніжно поцілувати під зорями: «Тоді тримайся за мене, мій упертий фізику».", "Draw him close and kiss him softly beneath the stars: \"Then hold onto me, my stubborn physicist.\""),
           tag: L("Зізнання серця", "Heart's Promise"),
-          effects: { affection: { gena: 22 }, compass: 1, flags: { genaConfessed: true } },
+          effects: { affection: { gena: 22 }, moral: 8, flags: { genaConfessed: true } },
           next: "week_after_weekday"
         },
         {
@@ -365,7 +365,7 @@
         {
           label: L("Покласти в його посилку свої апельсини й міцно обійняти друга по-братськи.", "Tuck your own oranges into his parcel and clap your friend warmly on the back."),
           tag: L("Братня допомога й доказ", "Brotherhood & Clue"),
-          effects: { moleClue: 1, rubles: -4, compass: 1, battalion: 6 },
+          effects: { moleClue: 1, rubles: -4, moral: 8, battalion: 6 },
           next: "week_after_weekday"
         },
         {
@@ -422,7 +422,7 @@
         {
           label: L("Сісти поруч і попросити навчити тебе цієї грузинської пісні: «Твій дім живе у кожному, кого ти зігріла тут, Ніно».", "Sit beside her and ask her to teach you the melody: \"Your home lives inside every heart you warmed here, Nino.\""),
           tag: L("Щира глибина", "Deep Understanding"),
-          effects: { affection: { nino: 18 }, compass: 1 },
+          effects: { affection: { nino: 18 }, moral: 8 },
           next: "week_after_weekday"
         },
         {
@@ -501,7 +501,7 @@
         {
           label: L("«Дякую за чай, Раджеше, але тримай закордонні листи подалі від столу — інспектори скрізь».", "\"Thanks for the chai, Rajesh, but hide foreign letters—auditors are everywhere.\""),
           tag: L("Холодна пересторога", "Cold Warning"),
-          effects: { affection: { rajesh: -10 }, resentment: { rajesh: 1 }, suspicion: -4, compass: -1 },
+          effects: { affection: { rajesh: -10 }, resentment: { rajesh: 1 }, suspicion: -4, moral: -8 },
           next: "rajesh_ch_1_hurt"
         }
       ]
@@ -549,7 +549,7 @@
         {
           label: L("Взяти його за руку поверх розгорнутого томика Тагора: «Ти зберіг чисту совість, Радже. Саме тому ти й є нашим сонцем».", "Cover his hand gently atop the open volume of Tagore: \"You kept your conscience clean, Raj. That is why you are our sunshine.\""),
           tag: L("Єдність сумління й серця", "Kindred Conscience & Heart"),
-          effects: { affection: { rajesh: 20 }, bimba: 6, samizdat: 2, compass: 2 },
+          effects: { affection: { rajesh: 20 }, bimba: 6, samizdat: 2, moral: 14 },
           next: "week_after_weekday"
         },
         {
@@ -561,7 +561,7 @@
         {
           label: L("«Наївність, Раджеше. Велика політика завжди брудна — нам краще просто мовчки рахувати інтеграли».", "\"Naive, Rajesh. Great-power politics is always dirty—better we just shut up and solve integrals.\""),
           tag: L("Холодний цинізм", "Cold Cynicism"),
-          effects: { affection: { rajesh: -10 }, resentment: { rajesh: 1 }, bimba: 4, compass: -2 },
+          effects: { affection: { rajesh: -10 }, resentment: { rajesh: 1 }, bimba: 4, moral: -14 },
           next: "week_after_weekday"
         }
       ]
@@ -615,7 +615,7 @@
         {
           label: L("Ніжно обійняти його й поцілувати під яблуневим цвітом: «Я піду з тобою хоч до самої Калькутти, Радже».", "Draw him close and kiss him softly beneath the apple blossoms: \"I'd follow your smile all the way to Calcutta, Raj.\""),
           tag: L("Зізнання серця", "Heart's Promise"),
-          effects: { affection: { rajesh: 22 }, compass: 1, flags: { rajeshConfessed: true } },
+          effects: { affection: { rajesh: 22 }, moral: 8, flags: { rajeshConfessed: true } },
           next: "week_after_weekday"
         },
         {
@@ -1026,7 +1026,7 @@
           )
         }
       ],
-      effects: { samizdat: 6, battalion: 10, compass: 2, suspicion: 6, affection: { klava: 8, sofiya: 8 }, noRivalry: true },
+      effects: { samizdat: 6, battalion: 10, moral: 14, suspicion: 6, affection: { klava: 8, sofiya: 8 }, noRivalry: true },
       next: (st) => { st.week = 6; return "week_weekday_hub"; }
     },
 
@@ -1190,7 +1190,7 @@
           )
         }
       ],
-      effects: { bimba: 12, compass: 2, suspicion: -6, affection: { valeria: 8, sofiya: 8, marta: 8, gena: 10 }, noRivalry: true },
+      effects: { bimba: 12, moral: 14, suspicion: -6, affection: { valeria: 8, sofiya: 8, marta: 8, gena: 10 }, noRivalry: true },
       next: (st) => { st.week = 24; return "week_weekday_hub"; }
     }
   });
@@ -1518,7 +1518,7 @@
           {
             label: L("Спокійно взяти їх за руку, заступити собою й знову запалити сірник: «Я поруч — гляньмо разом, хто там!»", "Take their hand calmly, step beside them, and strike a match: \"I've got you—let's see who's there together!\""),
             tag: L("Справжня хоробрість", "True Courage"),
-            effects: { affection: { [pid]: 18 }, compass: 1, noRivalry: true },
+            effects: { affection: { [pid]: 18 }, moral: 8, noRivalry: true },
             next: "spring_camping_reveal_brave"
           },
           {
@@ -1618,7 +1618,7 @@
       en: "📻 **FRONTLINE DISPATCH (MARCH–APRIL 1944 • DRIVE ON ODESSA):** Spring mud cannot stall the offensive—frontline divisions reach the Dniester and close in on Klava's beloved Odessa! Klava sits glued to her shortwave all night while Dr. Rajesh quietly refills her glass with hot masala chai."
     },
     22: {
-      note: "ukraine_front_1943_44",
+      note: "crimean_tatar_deportation_1944",
       uk: "📻 **ЗВЕДЕННЯ З ФРОНТУ (ТРАВЕНЬ 1944 • КРИМ І ЧОРНА ЗВІСТКА):** З репродуктора лунають марші про визволення Севастополя — того самого Криму, який колись у 1918-му брав полковник Петро Болбочан. Та за кілька днів залізничники приносять страшну звістку: цілий кримськотатарський народ уночі вивозять у товарняках на схід. У бараці ніхто не спить до світанку.",
       en: "📻 **FRONTLINE DISPATCH (MAY 1944 • CRIMEA & A DARK SHADOW):** State loudspeakers celebrate the retaking of Sevastopol—the very peninsula Colonel Petro Bolbochan liberated in 1918. Yet days later, railwaymen whisper a chilling report: the entire Crimean Tatar people are being deported east in cattle cars overnight. Nobody in the barracks sleeps until dawn."
     },
@@ -1668,7 +1668,7 @@
           label: L("Пожертвувати частиною таємних запасів (віддати 12 рублів «компенсації» й знищити 2 зошити самвидаву), перевівши все у сухий фізичний звіт.", "Sacrifice contraband (pay 12 Rubles 'material audit' & burn 2 Samizdat notebooks) to bury the charge under dry physics logs."),
           tag: L("Важка жертва заради порятунку", "Heavy Sacrifice for Survival"),
           condition: () => st.rubles >= 10 || st.samizdat >= 2,
-          effects: { rubles: -12, samizdat: -2, suspicion: -18, bimba: 4, compass: -2 },
+          effects: { rubles: -12, samizdat: -2, suspicion: -18, bimba: 4, moral: -14 },
           next: "nkvd_crisis_survived"
         },
         {
@@ -1683,7 +1683,7 @@
         {
           label: L("Гнівно кинути слідчому правду в очі: «Ваш терор і табори не зламали Україну і не зламають мене!»", "Defiantly throw the truth in his face: \"Your terror and GULAG camps never broke Ukraine and won't break me!\""),
           tag: L("Смертельний ризик ГУЛАГу!", "Extreme GULAG Risk!"),
-          effects: { suspicion: 24, compass: 4, samizdat: 1 },
+          effects: { suspicion: 24, moral: 22, samizdat: 1 },
           next: (s) => (s.suspicion >= 100 ? "ending_bad_kolyma" : "nkvd_crisis_worse")
         }
       ]
@@ -1779,7 +1779,7 @@
           cardImg: "assets/items/lend_lease_parcel.jpg",
           cardSub: L("Поділити шоколад і тушонку між усіма в лабораторії", "Share chocolate & rations with everyone"),
           label: L("🍫 Влаштувати теплу вечерю для всієї команди й спалити конверт у печі заради безпеки", "🍫 Share the American Feast with Everyone & Safely Burn the Envelope"),
-          effects: { affection: { valeria: 5, sofiya: 6, nino: 6, gena: 6, rajesh: 6 }, noRivalry: true, rubles: 8, suspicion: 3, compass: 1, flags: { lendLeaseDone: true } },
+          effects: { affection: { valeria: 5, sofiya: 6, nino: 6, gena: 6, rajesh: 6 }, noRivalry: true, rubles: 8, suspicion: 3, moral: 8, flags: { lendLeaseDone: true } },
           next: (st) => { st.week = 10; return "week_weekday_hub"; }
         },
         {
@@ -1793,7 +1793,7 @@
           cardImg: "assets/items/frontline_radio.jpg",
           cardSub: L("Зберегти лист і слухати вільний ефір (ризик НКВС!)", "Keep the letter & free radio (NKVD Risk!)"),
           label: L("📻 Зберегти лист із Піттсбурга в зошиті самвидаву та слухати короткі хвилі далі", "📻 Hide the Pittsburgh Letter in Your Samizdat & Keep Tuning the Shortwave"),
-          effects: { samizdat: 3, compass: 3, suspicion: 8, affection: { klava: 8, rajesh: 8 }, noRivalry: true, flags: { lendLeaseDone: true, keptAmericaLetter: true } },
+          effects: { samizdat: 3, moral: 18, suspicion: 8, affection: { klava: 8, rajesh: 8 }, noRivalry: true, flags: { lendLeaseDone: true, keptAmericaLetter: true } },
           next: (st) => { st.week = 10; return "week_weekday_hub"; }
         }
       ]
@@ -1849,7 +1849,7 @@
           cardImg: "assets/items/samizdat_book.jpg",
           cardSub: L("Занотувати чесні новини BBC і VOA у самвидав (Ризик НКВС!)", "Transcribe uncensored BBC/VOA news (NKVD Risk!)"),
           label: L("📕 Занотувати нецензуровані зведення BBC та VOA для барака (небезпечно!)", "📕 Transcribe Uncensored BBC & VOA News for the Barracks (Risky!)"),
-          effects: { samizdat: 3, compass: 3, suspicion: 7, affection: { sofiya: 8, valeria: -3 }, noRivalry: true, flags: { voaBbcDone: true } },
+          effects: { samizdat: 3, moral: 18, suspicion: 7, affection: { sofiya: 8, valeria: -3 }, noRivalry: true, flags: { voaBbcDone: true } },
           next: (st) => { st.week = 14; return "week_weekday_hub"; }
         },
         {
@@ -1857,7 +1857,7 @@
           cardPortrait: true,
           cardSub: L("Вчасно вимкнути лампи, поки патруль не помітив", "Cut power cleanly before patrols hear"),
           label: L("🏛️ Послухати ще хвилину й обережно сховати приймач до приходу варти", "🏛️ Listen One Quiet Minute, Then Hide the Radio Before Patrols Pass"),
-          effects: { suspicion: -6, compass: -1, affection: { valeria: 6, sofiya: 5 }, noRivalry: true, flags: { voaBbcDone: true } },
+          effects: { suspicion: -6, moral: -8, affection: { valeria: 6, sofiya: 5 }, noRivalry: true, flags: { voaBbcDone: true } },
           next: (st) => { st.week = 14; return "week_weekday_hub"; }
         }
       ]

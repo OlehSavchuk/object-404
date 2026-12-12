@@ -193,5 +193,29 @@ window.HISTORICAL_NOTES = {
     title: "Carpathian & Ukrainian Hearth Cuisine: Banosh, Kovbasa & Bograch",
     category: "Ukrainian Regional Gastronomy",
     summary: "Western Ukraine's Carpathian mountain regions (Hutsulshchyna, Bukovyna, and Transcarpathia) boast some of Europe's heartiest winter cuisine: 'banosh'—cornmeal slow-cooked exclusively in rich sour cream over live embers and topped with salty sheep 'brynza', crispy pork 'shkvarky', and wild porcini mushrooms; wood-smoked garlicky coiled 'domashnia kovbasa' and spicy paprika Carpathian 'piknytsia' sausages served with ruby beetroot horseradish ('khrin'); and steaming cauldron 'bograch' stew alongside crispy grated potato 'deruny' with wild mushroom gravy."
+  },
+  crimean_tatar_deportation_1944: {
+    id: "crimean_tatar_deportation_1944",
+    wikiGroup: "history",
+    img: "assets/items/frontline_radio.jpg",
+    title: "The May 1944 Deportation of the Crimean Tatars (Sürgünlik)",
+    category: "WWII & Soviet Repressions • May 1944",
+    summary: "Between May 18 and May 20, 1944—days after Red Army forces retook Crimea—roughly 32,000 NKVD troops executed State Defense Committee Decree No. 5859ss, forcibly loading over 191,000 Crimean Tatars (predominantly women, children, and elderly people while thousands of Crimean Tatar men were fighting at the front) onto sealed cattle cars bound for Uzbekistan and the Urals. Mainstream Western and Ukrainian historians document immense mortality during transit and early exile, as well as the systematic renaming of Crimea's historic towns and villages."
+  },
+  bengal_holodomor_empires: {
+    id: "bengal_holodomor_empires",
+    wikiGroup: "world",
+    img: "assets/chars/rajesh.jpg",
+    title: "Imperial Grain Policies & Famine: Ukraine (1932–33) and Bengal (1943)",
+    category: "Comparative 20th-Century History",
+    summary: "Economic historians including Nobel laureate Amartya Sen and specialists in Eastern European history have examined how modern authoritarian and colonial administrations turned food supply into an instrument of policy. While Stalin's 1932–33 Holodomor in Ukraine enforced punitive confiscation quotas, internal passport cordons, and 'blackboard' blockades on farming villages, the 1943 Bengal Famine in British-ruled India saw wartime rice-denial policies, inflation, and relief failures claim roughly two to three million lives—forging deep moral empathy among Ukrainian and Indian scholars who lived through both tragedies."
+  },
+  kakheti_georgia_1937: {
+    id: "kakheti_georgia_1937",
+    wikiGroup: "world",
+    img: "assets/chars/nino.jpg",
+    title: "Kakheti's 8,000-Year Qvevri Wine Heritage & the 1937 Purges in Georgia",
+    category: "Caucasus Culture & History",
+    summary: "Georgia's Alazani Valley in Kakheti preserves one of humanity's oldest continuous winemaking traditions (recognized by UNESCO): fermenting whole Saperavi and Rkatsiteli grapes in beeswax-lined clay 'qvevri' vessels buried underground, paired with the 'supra' table led by an eloquent toastmaster ('tamada'). During the 1937–1938 Great Terror, Soviet purges devastated Georgia's writers, agronomists, and family vintners—including poet Paolo Iashvili, Titsian Tabidze, and theatre visionary Sandro Akhmeteli, friend and contemporary of Ukraine's martyred Les Kurbas."
   }
 };

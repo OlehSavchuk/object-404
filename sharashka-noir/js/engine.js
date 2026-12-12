@@ -1289,6 +1289,8 @@
       if (sceneId === "festival_ukr_christmas_done") window.SteamBridge.unlock("ACH_SVIATYI_VECHIR", showToast);
       if (sceneId === "milestone_jan_triumph") window.SteamBridge.unlock("ACH_KRUTOV_AUDIT", showToast);
       if (sceneId === "noir_mole_redeemed") window.SteamBridge.unlock("ACH_SOVA_REDEEMED", showToast);
+      if (sceneId === "event_theater_national_dress") window.SteamBridge.unlock("ACH_NOIR_NATIONAL_DRESS", showToast);
+      if (/^krutov_clash_[1-5]_a$/.test(sceneId)) window.SteamBridge.unlock("ACH_KRUTOV_HUMILIATED", showToast);
       if (sceneId.startsWith("max_love_")) window.SteamBridge.unlock("ACH_MAX_LOVE", showToast);
     }
     state.sceneId = sceneId;
@@ -1303,6 +1305,9 @@
     if (window.SteamBridge) {
       window.SteamBridge.unlock("ACH_ENDING_ANY", showToast);
       if (endingId === "harem_end") window.SteamBridge.unlock("ACH_SYNDICATE", showToast);
+      if (endingId !== "bad_kolyma" && !(state.flags && state.flags.nkvdCrisisDone)) {
+        window.SteamBridge.unlock("ACH_NO_INTERROGATION", showToast);
+      }
     }
     const endToHero = {
       valeria_end: "valeria",
@@ -1330,7 +1335,7 @@
         : baseMeta;
 
     const cleanRecord =
-      endingId !== "kolyma_end" &&
+      endingId !== "bad_kolyma" &&
       !(state.flags && state.flags.nkvdCrisisDone)
         ? isUk()
           ? " | 🕵️ Підвал НКВС: 0 допитів (Бездоганна конспірація!)"
@@ -1344,7 +1349,7 @@
     el.endingTitle.textContent = meta.title;
     el.endingDesc.textContent = meta.summary;
     el.endingStats.textContent = `${isUk() ? "Позивний" : "Callsign"}: ${getCallsign()} | ${tUI("hudBimba")}: ${state.bimba}% ${state.phaseKeyInstalled ? "(🔑)" : ""} | 👁️ ${tUI("hudNkvd")}: ${state.suspicion}%${cleanRecord} | CG: ${getList("cgs").length}/${Object.keys(window.CG_CATALOG).length}`;
-    if (endingId !== "kolyma_end" && !(state.flags && state.flags.nkvdCrisisDone)) {
+    if (endingId !== "bad_kolyma" && !(state.flags && state.flags.nkvdCrisisDone)) {
       showToast(
         isUk()
           ? "🏅 БЕЗДОГАННА КОНСПІРАЦІЯ: Ви пройшли всі 28 тижнів без жодного нічного допиту в підвалі НКВС!"

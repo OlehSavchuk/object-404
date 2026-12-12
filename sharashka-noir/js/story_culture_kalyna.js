@@ -445,7 +445,7 @@
           },
           {
             label: L("Дати тиху обіцянку після війни обов'язково повернутися до мирного квітучого саду разом.", "Make a quiet promise that when the war ends, you will walk through peaceful blooming gardens together."),
-            effects: { affection: { [pid]: 14 }, compass: 1, noRivalry: true },
+            effects: { affection: { [pid]: 14 }, moral: 10, noRivalry: true },
             next: "kalyna_sunset_epilogue"
           }
         ];

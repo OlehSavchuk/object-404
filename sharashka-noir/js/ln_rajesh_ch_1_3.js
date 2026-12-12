@@ -727,7 +727,7 @@
       bg: "boiler",
       item: "frontline_radio",
       music: "noir",
-      note: "holodomor_kyiv",
+      note: ["holodomor_kyiv", "bengal_holodomor_empires"],
       clearStage: true,
       lines: () => [
         {

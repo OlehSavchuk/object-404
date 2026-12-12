@@ -20,7 +20,10 @@
     ACH_MAX_LOVE: { uk: "100💗 Тепло двох сердець", en: "100💗 Heart-Bond Unlocked" },
     ACH_ENDING_ANY: { uk: "Крізь довгу зиму", en: "Through the Long Winter" },
     ACH_SYNDICATE: { uk: "Великий Синдикат Бімби", en: "Grand Syndicate of Bimba" },
-    ACH_CODEX_8: { uk: "Хранитель Самвидаву", en: "Keeper of Samizdat" }
+    ACH_CODEX_8: { uk: "Хранитель Самвидаву", en: "Keeper of Samizdat" },
+    ACH_NO_INTERROGATION: { uk: "Тінь поза підозрою (0 допитів у підвалі)", en: "Uninterrogated Shadow (0 NKVD Cellar Summons)" },
+    ACH_NOIR_NATIONAL_DRESS: { uk: "Оксамитовий льох: Ніч забороненої спадщини", en: "Velvet Speakeasy: Night of Forbidden Heritage" },
+    ACH_KRUTOV_HUMILIATED: { uk: "На місце, академіку! (Відсіч Крутову)", en: "Put Krutov in His Place!" }
   };
 
   function getUnlockedAch() {
@@ -161,6 +164,21 @@
 
   window.showSteamDemoEndModal = function () {
     const modal = document.getElementById("demo-end-modal");
-    if (modal) modal.classList.remove("hidden");
+    if (!modal) return;
+    const tEl = document.getElementById("demo-end-title");
+    const dEl = document.getElementById("demo-end-desc");
+    if (tEl) {
+      tEl.textContent = L(
+        "Дякуємо за гру у безкоштовному демо!",
+        "Thank You for Playing the Free Steam Demo!"
+      );
+    }
+    if (dEl) {
+      dEl.textContent = L(
+        "Ви завершили Жовтень 1943 (Тижні 1–4), першу відсіч Крутову, Дебати біля самовара та ревізію генерала Зубова! Додайте повну версію у список бажаного в Steam, щоб відкрити всі 28 тижнів, 8 рутів кохання із 100💗 CG, підпільний нуар-бар, таємницю «Сови» та всі 12 фіналів!",
+        "You have completed October 1943 (Weeks 1–4), your first clash with Krutov, the Samovar Debate, and General Zubov's inspection! Wishlist the full edition on Steam to experience all 28 four-season weeks, 8 full romance routes with 100💗 CGs, the underground noir bar, the 'Sova' mystery, and all 12 endings!"
+      );
+    }
+    modal.classList.remove("hidden");
   };
 })();

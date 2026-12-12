@@ -739,6 +739,7 @@
       ),
       bg: "boiler",
       music: "mountain_echoes",
+      note: "kakheti_georgia_1937",
       clearStage: true,
       lines: () => [
         {
