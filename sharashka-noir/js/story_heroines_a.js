@@ -201,7 +201,7 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Insufferable! Completely incorrigible! If you weren't the only brain within five hundred kilometers who can balance Bimba-1's flux equations, I'd make you copy the entire Criminal Code in Old Church Slavonic!\""
       },
       {
-        text: "Despite the ferocious bark, she hastily straightens her crimson collar tabs in the brass samovar's reflection—checking, very subtly, whether her dark hair is neat."
+        text: "Despite the ferocious bark, she hastily straightens her crimson collar tabs in the brass samovar's reflection—checking, very subtly, whether her silver-blonde braids are neat."
       }
     ],
     next: "valeria_ch_1_end"

@@ -241,7 +241,7 @@ window.CG_CATALOG = {
     id: "cg_banya_boys",
     title: "Banya Brotherhood With the Boys",
     img: "assets/cg/cg_banya_boys.jpg",
-    desc: "105°C cedar steam, green birch veniki, tin mugs of cold kvass, and unshakeable mustache dignity with Starshina Chumak and Prof. Ostap."
+    desc: "105°C cedar steam, green birch veniki, foaming wooden mugs of cold kvass, and unshakeable mustache dignity with Starshina Chumak, Prof. Ostap, Prof. Berger, Dr. Rajesh, Gena, and Semyon 'Balaganov'!"
   },
   cg_banya_mashup: {
     id: "cg_banya_mashup",

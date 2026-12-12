@@ -532,7 +532,10 @@
     const season = seasonKeyForWeek(state.week);
     let bgUrl = info.url;
     let pType = info.particles || "dust";
-    if (bgKey === "chess_park" || bgKey === "photo_atelier") {
+    if (bgKey === "courtyard") {
+      bgUrl = `assets/bg/monastery_${season}.jpg`;
+      pType = season === "winter" ? "snow" : "dust";
+    } else if (bgKey === "chess_park" || bgKey === "photo_atelier") {
       bgUrl = season === "winter" ? `assets/bg/${bgKey}.jpg` : `assets/bg/${bgKey}_${season}.jpg`;
       pType = season === "winter" && bgKey === "chess_park" ? "snow" : "dust";
     }

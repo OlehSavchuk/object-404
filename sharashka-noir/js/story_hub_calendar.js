@@ -50,7 +50,7 @@
         if (disp) {
           out.push({
             bg: "barracks",
-            music: "tension",
+            music: "noir",
             item: "frontline_radio",
             note: disp.note,
             protagMood: isUk() ? "Зведення з фронту" : "Frontline Radio Bulletin",
@@ -99,9 +99,9 @@
           { id: "gena", maxCh: 6, labelEn: "Aspirant Gena", labelUk: "Аспірант Гена", subEn: "Blackboard & Attic Study", subUk: "Дошка та мансарда", prefix: "gena_ch_" },
           { id: "rajesh", maxCh: 6, labelEn: "Dr. Rajesh 'Raj'", labelUk: "Д-р Раджеш «Радж»", subEn: "Calcutta Masala Chai & Stars", subUk: "Масала-чай і поезія", prefix: "rajesh_ch_" },
           { id: "bubnov", maxCh: 4, labelEn: "Semyon 'Balaganov'", labelUk: "Семен «Балаганов»", subEn: "Pickles & 'Sova' Clues", subUk: "Огірки й докази «Сови»", prefix: "bubnov_ch_" },
-          { id: "lev", maxCh: 4, labelEn: "Prof. Lev Berger", labelUk: "Проф. Лев Бергер", subEn: "Theoretical Seminar", subUk: "Теоретичний семінар", prefix: "lev_seminar_" },
+          { id: "lev", maxCh: 6, labelEn: "Prof. Lev Berger", labelUk: "Проф. Лев Бергер", subEn: "Theoretical Seminar", subUk: "Теоретичний семінар", prefix: "lev_seminar_" },
           { id: "ostap", maxCh: 6, labelEn: "Prof. Ostap & Chumak", labelUk: "Проф. Остап і Чумак", subEn: "Barracks Stove & 312th", subUk: "Барак і 312-й батальйон", prefix: "ostap_ch_" },
-          { id: "cat", maxCh: 1, labelEn: "Comrade Schrödinger", labelUk: "Кіт Шредінгер", subEn: "Warm Vacuum Tubes", subUk: "Теплі лампи в залі", prefix: "cat_shift_" }
+          { id: "cat", maxCh: 3, labelEn: "Comrade Schrödinger", labelUk: "Кіт Шредінгер", subEn: "Warm Vacuum Tubes", subUk: "Теплі лампи в залі", prefix: "cat_shift_" }
         ];
 
         const list = items.map((item) => {

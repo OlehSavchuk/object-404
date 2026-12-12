@@ -67,7 +67,7 @@
 
     gena_ch_1_hurt: {
       bg: "lab",
-      music: "drama",
+      music: "valse_noir",
       lines: () => [
         {
           stage: { center: { char: "gena", mood: L("Ображена гордість", "Stung Pride"), emote: "💢" } },
@@ -136,7 +136,7 @@
 
     gena_ch_2_cold: {
       bg: "lab",
-      music: "drama",
+      music: "valse_noir",
       lines: () => [
         {
           stage: { center: { char: "gena", mood: L("Закритий погляд", "Guarded & Hurt"), emote: "❄️" } },
@@ -159,7 +159,7 @@
     gena_ch_3: {
       chapter: () => L("АСПІРАНТ ГЕНА • РОЗДІЛ 3: ЗАХИСТ БІЛЯ ДОШКИ", "ASPIRANT GENA • CH. 3: STANDING UP TO KRUTOV"),
       bg: "lab",
-      music: "tension",
+      music: "noir",
       lines: () => [
         {
           stage: {
@@ -333,7 +333,7 @@
 
     bubnov_ch_1_hurt: {
       bg: "cafeteria",
-      music: "drama",
+      music: "valse_noir",
       lines: () => [
         {
           stage: { center: { char: "bubnov", mood: L("Сумна тиша", "Quietly Wounded"), emote: "…" } },
@@ -509,7 +509,7 @@
 
     rajesh_ch_1_hurt: {
       bg: "cafeteria",
-      music: "drama",
+      music: "valse_noir",
       lines: () => [
         {
           stage: { center: { char: "rajesh", mood: L("Стримана печаль", "Quietly Hurt"), emote: "…" } },
@@ -949,7 +949,7 @@
 
     date_venue_cold: {
       bg: "town",
-      music: "drama",
+      music: "valse_noir",
       lines: (st) => {
         const pid = st.selectedDatePartner || "valeria";
         const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
@@ -978,7 +978,7 @@
     branch_autumn_split: {
       chapter: () => L("ОСІННЯ РОЗВИЛКА (ТИЖДЕНЬ 5) • ДВА ШЛЯХИ", "AUTUMN EXCLUSIVE BRANCH (WEEK 5) • TWO PATHS"),
       bg: "monastery_autumn",
-      music: "tension",
+      music: "noir",
       clearStage: true,
       lines: () => [
         {
@@ -1498,7 +1498,7 @@
 
     spring_camping_trail: {
       bg: "ural_forest_camp",
-      music: "tension",
+      music: "noir",
       lines: (st) => {
         const pid = st.flags.couragePartner || "valeria";
         const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
@@ -1561,7 +1561,7 @@
 
     spring_camping_reveal_coward: {
       bg: "ural_forest_camp",
-      music: "drama",
+      music: "valse_noir",
       lines: (st) => {
         const pid = st.flags.couragePartner || "valeria";
         const p = window.LANG === "uk" ? window.CHARACTERS_UK[pid] : window.CHARACTERS[pid];
@@ -1691,7 +1691,7 @@
 
     nkvd_crisis_survived: {
       bg: "office",
-      music: "tension",
+      music: "noir",
       lines: () => [
         {
           stage: { center: { char: "valeria", mood: L("Тремтячий видих", "Trembling Relief"), emote: "💧" } },
