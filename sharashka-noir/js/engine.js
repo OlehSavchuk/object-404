@@ -585,13 +585,20 @@
     }
   }
 
-  function showToast(msg, color = "#d8b26e") {
+  function showToast(msg, color = "#d8b26e", onClickFn = null) {
     const div = document.createElement("div");
-    div.className = "stat-toast";
+    div.className = onClickFn ? "stat-toast clickable-toast" : "stat-toast";
     div.style.borderLeftColor = color;
     div.textContent = msg;
+    if (typeof onClickFn === "function") {
+      div.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        onClickFn();
+        div.remove();
+      });
+    }
     el.toasts.appendChild(div);
-    setTimeout(() => div.remove(), 3100);
+    setTimeout(() => div.remove(), onClickFn ? 4600 : 3100);
   }
 
   function flashScreen(color = "rgba(255,255,255,0.75)") {
@@ -614,12 +621,25 @@
 
   function unlockNote(noteId) {
     if (!window.HISTORICAL_NOTES || !window.HISTORICAL_NOTES[noteId]) return;
-    if (addUnique("notes", noteId)) {
+    const isNew = addUnique("notes", noteId);
+    if (isNew) {
+      if (window.SteamBridge && getList("notes").length >= 8) {
+        window.SteamBridge.unlock("ACH_CODEX_8", showToast);
+      }
       const title =
         isUk() && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[noteId]
           ? window.HISTORICAL_NOTES_UK[noteId].title
           : window.HISTORICAL_NOTES[noteId].title;
-      showToast(`📖 ${isUk() ? "Історична довідка" : "Historical Note"}: ${title}`, "#82ccdd");
+      showToast(
+        `📖 ${isUk() ? "Історична довідка" : "Historical Note"}: ${title} ↗`,
+        "#82ccdd",
+        () => {
+          codexActiveTab = "all";
+          codexSearchQuery = title;
+          renderCodexModal();
+          el.codexModal.classList.remove("hidden");
+        }
+      );
     }
   }
 
@@ -669,6 +689,10 @@
     }
     if (typeof effects.moral === "number" && effects.moral !== 0) {
       state.moral = clamp((state.moral || 0) + effects.moral, -100, 100);
+    }
+    if (effects.note) {
+      const notes = Array.isArray(effects.note) ? effects.note : [effects.note];
+      notes.forEach((nId) => unlockNote(nId));
     }
     if (typeof effects.moleClue === "number" && effects.moleClue > 0) {
       state.moleClues = Math.min(3, (state.moleClues || 0) + effects.moleClue);
@@ -1198,6 +1222,34 @@
     return txt;
   }
 
+  const REPEATABLE_HUB_SCENES = new Set([
+    "week_weekday_hub",
+    "week_quest_hub",
+    "week_after_quest",
+    "week_date_venue_hub"
+  ]);
+
+  function getSeenChoiceSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(storagePrefix() + "seen_choices") || "[]");
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function markChoiceSeen(sceneId, idx) {
+    if (!sceneId || REPEATABLE_HUB_SCENES.has(sceneId)) return;
+    try {
+      const set = getSeenChoiceSet();
+      const key = `${sceneId}::${idx}`;
+      if (!set.has(key)) {
+        set.add(key);
+        localStorage.setItem(storagePrefix() + "seen_choices", JSON.stringify([...set]));
+      }
+    } catch (_) {}
+  }
+
   function presentChoices(promptText, choices) {
     skipMode = false;
     document.getElementById("btn-skip").classList.remove("active");
@@ -1207,13 +1259,18 @@
     el.nextIndicator.style.visibility = "hidden";
     activeChoiceButtons = [];
 
-    const visible = (choices || []).filter((ch) => !ch.condition || ch.condition(state));
-    const isVisualGrid = visible.some((ch) => !!ch.cardImg);
+    const seenSet = REPEATABLE_HUB_SCENES.has(state.sceneId) ? null : getSeenChoiceSet();
+    const visible = (choices || [])
+      .map((ch, origIdx) => ({ ch, origIdx }))
+      .filter(({ ch }) => !ch.condition || ch.condition(state));
+    const isVisualGrid = visible.some(({ ch }) => !!ch.cardImg);
     el.choiceList.classList.toggle("choice-visual-grid", isVisualGrid);
 
-    visible.forEach((ch, idx) => {
+    visible.forEach(({ ch, origIdx }, idx) => {
+      const wasExplored = !!(seenSet && seenSet.has(`${state.sceneId}::${origIdx}`));
       const btn = document.createElement("button");
       btn.className = isVisualGrid && ch.cardImg ? "choice-btn choice-pic-card" : "choice-btn";
+      if (wasExplored) btn.classList.add("choice-explored");
 
       if (isVisualGrid && ch.cardImg) {
         const imgClass = ch.cardPortrait ? "choice-card-img portrait-crop" : "choice-card-img";
@@ -1226,7 +1283,7 @@
             ${safeTag ? `<span class="choice-card-badge">${escapeHtml(safeTag)}</span>` : ""}
           </div>
           <div class="choice-card-body">
-            <div class="choice-card-title">${escapeHtml(interpolateText(ch.label))}</div>
+            <div class="choice-card-title">${escapeHtml(interpolateText(ch.label))}${wasExplored ? ` <span class="choice-seen-badge" title="${isUk() ? "Вже обирали раніше" : "Previously explored"}">✓</span>` : ""}</div>
             ${subLine}
           </div>
         `;
@@ -1247,18 +1304,33 @@
         leftWrap.appendChild(labelSpan);
         btn.appendChild(leftWrap);
 
+        const rightWrap = document.createElement("span");
+        rightWrap.style.display = "flex";
+        rightWrap.style.alignItems = "center";
+        rightWrap.style.gap = "6px";
+
+        if (wasExplored) {
+          const seenSpan = document.createElement("span");
+          seenSpan.className = "choice-seen-badge";
+          seenSpan.title = isUk() ? "Вже обирали раніше" : "Previously explored";
+          seenSpan.textContent = "✓";
+          rightWrap.appendChild(seenSpan);
+        }
+
         const safeTag = sanitizeChoiceTag(ch.tag ? interpolateText(ch.tag) : "");
         if (safeTag) {
           const tagSpan = document.createElement("span");
           tagSpan.className = "choice-tag";
           tagSpan.textContent = safeTag;
-          btn.appendChild(tagSpan);
+          rightWrap.appendChild(tagSpan);
         }
+        if (rightWrap.childNodes.length > 0) btn.appendChild(rightWrap);
       }
 
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         window.audio.sfxChoice();
+        markChoiceSeen(state.sceneId, origIdx);
         el.choiceOverlay.classList.add("hidden");
         activeChoiceButtons = [];
         if (ch.effects) applyEffects(ch.effects);
@@ -1434,13 +1506,49 @@
       const data = raw ? JSON.parse(raw) : null;
       const card = document.createElement("div");
       card.className = "save-slot-card";
+      let metaHtml = uk ? "Порожня тека (відкриється автоматично або збережіть вручну)" : "Empty Folder";
+      if (data && data.state) {
+        const st = data.state;
+        const wk = st.week || 1;
+        const sIcon = wk <= 8 ? "🍂" : wk <= 18 ? "❄️" : wk <= 22 ? "🌸" : "🌻";
+        const mVal = st.moral || 0;
+        const mIcon = mVal >= 20 ? "🗽" : mVal <= -20 ? "🏛️" : "⚖️";
+        let topCharId = null;
+        let topAff = -1;
+        Object.keys(window.CHARACTERS || {}).forEach((cid) => {
+          if (window.CHARACTERS[cid] && window.CHARACTERS[cid].romanceable) {
+            const av = (st.affection && st.affection[cid]) || 0;
+            if (av > topAff) {
+              topAff = av;
+              topCharId = cid;
+            }
+          }
+        });
+        const topMeta = topCharId ? getCharMeta(topCharId) : null;
+        const avatarHtml = topMeta
+          ? `<img src="${topMeta.img}" alt="${escapeHtml(topMeta.shortName)}" title="${escapeHtml(topMeta.shortName)}" class="save-slot-avatar" />`
+          : "";
+        metaHtml = `
+          <div class="save-slot-header-row">
+            ${avatarHtml}
+            <div>
+              <strong>${escapeHtml(st.chapter || "")}</strong><br/>
+              <span style="font-size:0.72rem;opacity:0.85;">${escapeHtml(data.savedAt || "")}</span>
+            </div>
+          </div>
+          <div class="save-slot-telemetry">
+            <span>${sIcon} ${uk ? "Т." : "Wk "}${wk}/28</span>
+            <span>☢️ ${st.bimba ?? 0}%</span>
+            <span>👁️ ${st.suspicion ?? 0}%</span>
+            <span>🎟️ ${st.rubles ?? 0}</span>
+            <span>${mIcon} ${mVal > 0 ? "+" + mVal : mVal}</span>
+          </div>
+          <em style="display:block;margin-top:4px;">"${escapeHtml(data.preview || "")}"</em>
+        `;
+      }
       card.innerHTML = `
         <div class="save-slot-title">${slot.title}</div>
-        <div class="save-slot-meta">${
-          data
-            ? `<strong>${data.state.chapter}</strong><br/>${data.savedAt}<br/><em>"${data.preview}"</em>`
-            : uk ? "Порожня тека (відкриється автоматично або збережіть вручну)" : "Empty Folder"
-        }</div>
+        <div class="save-slot-meta">${metaHtml}</div>
         <div class="save-slot-actions">
           ${slot.manual ? `<button data-save="${slot.id}" ${!inGame ? "disabled" : ""}>${uk ? "Зберегти" : "Save"}</button>` : ""}
           <button data-load="${slot.id}" ${!data ? "disabled" : ""}>${uk ? "Завантажити" : "Load"}</button>
@@ -1610,6 +1718,7 @@
       if (cg.maxLove && !unlocked) {
         const hMeta = cg.heroineId ? getCharMeta(cg.heroineId) : null;
         const hName = hMeta ? hMeta.shortName : "";
+        const pronEn = ["gena", "rajesh"].includes(cg.heroineId) ? "his" : "her";
         html += `
           <div class="gallery-tile" style="cursor:default;border-color:rgba(232,67,147,0.45);background:linear-gradient(135deg,rgba(40,18,36,0.75),rgba(18,16,28,0.85));">
             <div style="height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:rgba(0,0,0,0.45);border:1px dashed rgba(232,67,147,0.5);">
@@ -1619,8 +1728,8 @@
             <div style="font-weight:700;color:#ff9ff3;font-size:0.9rem;margin-top:6px;">${cg.title}</div>
             <div style="font-size:0.78rem;color:var(--text-muted);">${
               uk
-                ? `Досягніть максимуму симпатії (90–100💗) із ${hName}, щоб відкрити таємну романтичну сцену й цей арт!`
-                : `Reach Max Love (90–100💗) with ${hName} to unlock her secret Heart-Bond scene and this exclusive CG!`
+                ? `Досягніть найвищої близькості (90–100💗 • ${hName}), щоб відкрити таємну романтичну сцену й цей арт!`
+                : `Reach Max Love (90–100💗) with ${hName} to unlock ${pronEn} secret Heart-Bond scene and this exclusive CG!`
             }</div>
           </div>
         `;
@@ -1682,82 +1791,110 @@
   }
 
   let codexActiveTab = "all";
+  let codexSearchQuery = "";
 
-  function renderCodexModal() {
+  function renderCodexBodyResults() {
+    const gridMount = el.codexContent.querySelector("#codex-results-mount");
+    if (!gridMount) return;
     const uk = isUk();
     const unlockedNotes = getList("notes");
     const unlockedEnds = getList("endings");
     const allNotes = Object.entries(window.HISTORICAL_NOTES);
-
-    const tabs = [
-      { id: "all", label: uk ? `📚 Усі статті (${allNotes.length})` : `📚 All Wiki (${allNotes.length})` },
-      { id: "history", label: uk ? "📜 Історія" : "📜 History" },
-      { id: "culture", label: uk ? "🎭 Культура і побут" : "🎭 Culture & Food" },
-      { id: "allies", label: uk ? "🌍 Союзники й Радіо" : "🌍 Allies & Radio" },
-      { id: "science", label: uk ? "☢️ Наука та СРСР" : "☢️ Science & Soviet Life" },
-      { id: "cast", label: uk ? "👥 Персонажі" : "👥 Cast" },
-      { id: "endings", label: uk ? `🎖️ Кінцівки (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length})` : `🎖️ Endings (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length})` }
-    ];
-
-    let html = `
-      <div class="wiki-intro-banner">
-        <span>🌍 ${
-          uk
-            ? "Історично-культурна міні-вікі для гравців усього світу — заснована на загальноприйнятій міжнародній історіографії (Britannica, Снайдер, Епплбом, Плохій)."
-            : "Illustrated Historical & Cultural Wiki for international players — grounded in mainstream Western academic consensus (Britannica, Timothy Snyder, Anne Applebaum, Serhii Plokhy)."
-        }</span>
-      </div>
-      <div class="wiki-tab-bar">
-        ${tabs
-          .map(
-            (t) =>
-              `<button type="button" class="wiki-tab-btn ${codexActiveTab === t.id ? "active" : ""}" data-wiki-tab="${t.id}">${t.label}</button>`
-          )
-          .join("")}
-      </div>
-    `;
+    const q = codexSearchQuery.trim().toLowerCase();
+    let html = "";
 
     if (codexActiveTab !== "cast" && codexActiveTab !== "endings") {
-      const filtered = allNotes.filter(([, n]) => codexActiveTab === "all" || n.wikiGroup === codexActiveTab);
-      html += `<div class="codex-grid">`;
-      for (const [id, baseNote] of filtered) {
-        const note = uk && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[id]
-          ? window.HISTORICAL_NOTES_UK[id]
-          : baseNote;
-        const seen = unlockedNotes.includes(id);
-        const thumb = baseNote.img || "assets/items/samizdat_book.jpg";
-        html += `
-          <div class="codex-card wiki-article-card" style="border-color:${seen ? "rgba(130,204,221,0.68)" : "rgba(216,178,110,0.28)"}">
-            <img src="${thumb}" class="wiki-thumb" alt="${note.title}" />
-            <div>
-              <h3>${note.title}</h3>
-              <div class="codex-archetype">${note.category} ${
-                seen ? (uk ? "• ✓ У сюжеті" : "• ✓ Seen in Story") : uk ? "• Довідник" : "• Wiki Guide"
-              }</div>
-              <div class="codex-bio">${note.summary}</div>
+      const filtered = allNotes.filter(([id, n]) => {
+        if (codexActiveTab !== "all" && n.wikiGroup !== codexActiveTab) return false;
+        if (!q) return true;
+        const loc = uk && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[id] ? window.HISTORICAL_NOTES_UK[id] : n;
+        const hay = `${loc.title} ${loc.category} ${loc.summary} ${n.title} ${n.summary}`.toLowerCase();
+        return hay.includes(q);
+      });
+      if (filtered.length === 0) {
+        html += `<p style="color:var(--text-muted);font-size:0.88rem;padding:12px 4px;">${uk ? "Нічого не знайдено за вашим запитом." : "No Samizdat entries matched your search."}</p>`;
+      } else {
+        html += `<div class="codex-grid">`;
+        for (const [id, baseNote] of filtered) {
+          const note = uk && window.HISTORICAL_NOTES_UK && window.HISTORICAL_NOTES_UK[id]
+            ? window.HISTORICAL_NOTES_UK[id]
+            : baseNote;
+          const seen = unlockedNotes.includes(id);
+          const thumb = baseNote.img || "assets/items/samizdat_book.jpg";
+          html += `
+            <div class="codex-card wiki-article-card" style="border-color:${seen ? "rgba(130,204,221,0.68)" : "rgba(216,178,110,0.28)"}">
+              <img src="${thumb}" class="wiki-thumb zoomable-thumb" data-zoom="${thumb}" title="${uk ? "Натисніть, щоб збільшити" : "Click to enlarge"}" alt="${escapeHtml(note.title)}" />
+              <div>
+                <h3>${note.title}</h3>
+                <div class="codex-archetype">${note.category} ${
+                  seen ? (uk ? "• ✓ У сюжеті" : "• ✓ Seen in Story") : uk ? "• Довідник" : "• Wiki Guide"
+                }</div>
+                <div class="codex-bio">${note.summary}</div>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
+        html += `</div>`;
       }
-      html += `</div>`;
     }
 
     if (codexActiveTab === "cast") {
-      html += `<div class="codex-grid">`;
-      Object.keys(window.CHARACTERS).forEach((id) => {
+      const chMaxMap = {
+        valeria: 6, sofiya: 6, darya: 6, marta: 6, klava: 6,
+        nino: 6, gena: 6, rajesh: 6, bubnov: 4, lev: 6, ostap: 6, cat: 3
+      };
+      const castIds = Object.keys(window.CHARACTERS).filter((id) => {
+        if (!q) return true;
         const c = getCharMeta(id);
-        html += `
-          <div class="codex-card">
-            <img src="${c.img}" alt="${c.name}" />
-            <div>
-              <h3>${c.name}</h3>
-              <div class="codex-archetype">${c.archetype} • ${c.title}</div>
-              <div class="codex-bio">${c.bio}</div>
-            </div>
-          </div>
-        `;
+        const raw = window.CHARACTERS[id];
+        return `${c.name} ${c.archetype} ${c.title} ${c.bio} ${raw.name} ${raw.title}`.toLowerCase().includes(q);
       });
-      html += `</div>`;
+      if (castIds.length === 0) {
+        html += `<p style="color:var(--text-muted);font-size:0.88rem;padding:12px 4px;">${uk ? "Персонажів за цим запитом не знайдено." : "No dossier personnel matched your search."}</p>`;
+      } else {
+        html += `<div class="codex-grid">`;
+        castIds.forEach((id) => {
+          const c = getCharMeta(id);
+          const baseChar = window.CHARACTERS[id];
+          const maxCh = chMaxMap[id];
+          const curRaw = (state.charChapter && state.charChapter[id]) || 1;
+          const doneCh = maxCh ? Math.min(maxCh, Math.max(0, curRaw - 1)) : null;
+          let badgeRow = "";
+          if (maxCh) {
+            const chLabel = doneCh >= maxCh
+              ? (uk ? `✓ Усі ${maxCh}/${maxCh} розд.` : `✓ All ${maxCh}/${maxCh} Ch.`)
+              : (uk ? `📖 Розд. ${doneCh}/${maxCh}` : `📖 Ch. ${doneCh}/${maxCh}`);
+            badgeRow += `<span class="codex-prog-pill">${chLabel}</span>`;
+          }
+          if (baseChar && baseChar.romanceable) {
+            const val = (state.affection && state.affection[id]) || 0;
+            const res = (state.resentment && state.resentment[id]) || 0;
+            const hasMaxCg = getList("cgs").includes(`cg_max_${id}`);
+            const imp = (res >= 3 || val <= 10)
+              ? (uk ? "🥶 Холод і образа" : "🥶 Distant & Hurt")
+              : (hasMaxCg || val >= 88)
+                ? (uk ? "💞 Нерозривне серце" : "💞 Deep Devotion")
+                : val >= 55
+                  ? (uk ? "🕯️ Глибока довіра" : "🕯️ Deep Trust")
+                  : val >= 32
+                    ? (uk ? "☕ Теплішає" : "☕ Warming Up")
+                    : (uk ? "❄️ Придивляється" : "❄️ Guarded");
+            badgeRow += `<span class="codex-prog-pill heart">${imp}</span>`;
+          }
+          html += `
+            <div class="codex-card">
+              <img src="${c.img}" class="zoomable-thumb" data-zoom="${c.img}" title="${uk ? "Натисніть, щоб збільшити" : "Click to enlarge"}" alt="${escapeHtml(c.name)}" />
+              <div>
+                <h3>${c.name}</h3>
+                <div class="codex-archetype">${c.archetype} • ${c.title}</div>
+                ${badgeRow ? `<div class="codex-prog-row">${badgeRow}</div>` : ""}
+                <div class="codex-bio">${c.bio}</div>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
     }
 
     if (codexActiveTab === "endings") {
@@ -1765,6 +1902,7 @@
       for (const [id, baseInfo] of Object.entries(window.ENDINGS_CATALOG)) {
         const info = uk && window.ENDINGS_UK && window.ENDINGS_UK[id] ? window.ENDINGS_UK[id] : baseInfo;
         const isOpen = unlockedEnds.includes(id);
+        if (q && isOpen && !`${info.title} ${info.heroine} ${info.summary}`.toLowerCase().includes(q)) continue;
         html += `
           <div class="codex-card" style="opacity:${isOpen ? 1 : 0.55}">
             <div style="font-size:1.8rem;display:flex;align-items:center;padding:0 6px;">${isOpen ? "🎖️" : "🔒"}</div>
@@ -1781,13 +1919,75 @@
       html += `</div>`;
     }
 
-    el.codexContent.innerHTML = html;
+    gridMount.innerHTML = html;
+    gridMount.querySelectorAll("[data-zoom]").forEach((img) => {
+      img.addEventListener("click", () => {
+        el.lightboxImg.src = img.dataset.zoom;
+        el.lightboxModal.classList.remove("hidden");
+      });
+    });
+  }
+
+  function renderCodexModal() {
+    const uk = isUk();
+    const unlockedNotes = getList("notes");
+    const unlockedEnds = getList("endings");
+    const allNotes = Object.entries(window.HISTORICAL_NOTES);
+
+    const tabs = [
+      { id: "all", label: uk ? `📚 Усі статті (${allNotes.length})` : `📚 All Wiki (${allNotes.length})` },
+      { id: "history", label: uk ? "📜 Історія" : "📜 History" },
+      { id: "culture", label: uk ? "🎭 Культура і побут" : "🎭 Culture & Food" },
+      { id: "allies", label: uk ? "🌍 Світ, Союзники й Радіо" : "🌍 World, Allies & Radio" },
+      { id: "science", label: uk ? "☢️ Наука та СРСР" : "☢️ Science & Soviet Life" },
+      { id: "cast", label: uk ? `👥 Персонажі (${Object.keys(window.CHARACTERS).length})` : `👥 Cast (${Object.keys(window.CHARACTERS).length})` },
+      { id: "endings", label: uk ? `🎖️ Кінцівки (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length})` : `🎖️ Endings (${unlockedEnds.length}/${Object.keys(window.ENDINGS_CATALOG).length})` }
+    ];
+
+    el.codexContent.innerHTML = `
+      <div class="wiki-intro-banner">
+        <span>🌍 ${
+          uk
+            ? `Історично-культурна міні-вікі для гравців усього світу — заснована на загальноприйнятій міжнародній історіографії (Britannica, Снайдер, Епплбом, Плохій). Відкрито у сюжеті: <strong>${unlockedNotes.length}/${allNotes.length}</strong>.`
+            : `Illustrated Historical & Cultural Wiki for international players — grounded in mainstream Western academic consensus (Britannica, Timothy Snyder, Anne Applebaum, Serhii Plokhy). Discovered in story: <strong>${unlockedNotes.length}/${allNotes.length}</strong>.`
+        }</span>
+      </div>
+      <div class="wiki-toolbar-row">
+        <div class="wiki-tab-bar">
+          ${tabs
+            .map(
+              (t) =>
+                `<button type="button" class="wiki-tab-btn ${codexActiveTab === t.id ? "active" : ""}" data-wiki-tab="${t.id}">${t.label}</button>`
+            )
+            .join("")}
+        </div>
+        <input
+          type="search"
+          id="codex-search-input"
+          class="wiki-search-input"
+          value="${escapeHtml(codexSearchQuery)}"
+          placeholder="${uk ? "🔍 Пошук статей, страв, персонажів..." : "🔍 Search wiki, dishes, cast..."}"
+        />
+      </div>
+      <div id="codex-results-mount"></div>
+    `;
+
     el.codexContent.querySelectorAll("[data-wiki-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         codexActiveTab = btn.dataset.wikiTab;
         renderCodexModal();
       });
     });
+
+    const searchInput = el.codexContent.querySelector("#codex-search-input");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        codexSearchQuery = searchInput.value || "";
+        renderCodexBodyResults();
+      });
+    }
+
+    renderCodexBodyResults();
   }
 
   function refreshPortalProfile() {
@@ -1889,6 +2089,7 @@
     el.galleryModal.classList.remove("hidden");
   });
   document.getElementById("btn-open-codex").addEventListener("click", () => {
+    codexSearchQuery = "";
     renderCodexModal();
     el.codexModal.classList.remove("hidden");
   });
@@ -1920,6 +2121,7 @@
   });
 
   document.getElementById("btn-notes").addEventListener("click", () => {
+    codexSearchQuery = "";
     renderCodexModal();
     el.codexModal.classList.remove("hidden");
   });
@@ -2068,6 +2270,14 @@
         const seen = !!state.completedDates[dateId];
         if (!seen) state.completedDates[dateId] = true;
         applyEffects({ affection: { [pid]: seen ? 8 : 12 } });
+        if (state.resentment && state.resentment[pid] > 0) state.resentment[pid]--;
+        const riv = window.RIVAL_PAIRS && window.RIVAL_PAIRS[pid];
+        if (riv) {
+          state.affection[riv] = Math.max(0, (state.affection[riv] || 0) - 5);
+          if (!state.resentment) state.resentment = {};
+          state.resentment[riv] = Math.min(5, (state.resentment[riv] || 0) + 1);
+        }
+        updateHUD();
         el.choiceOverlay.classList.add("hidden");
         jumpToScene(seen ? (genericNew || `revisit_${venueKey}`) : (window.STORY_SCENES[dateId] ? dateId : genericNew || `revisit_${venueKey}`));
       },
@@ -2093,9 +2303,10 @@
     );
   };
 
-  const openMinigamesNow = () => {
+  const openMinigamesNow = (initialTab = "math") => {
     if (!window.openLabMinigame) return;
-    window.openLabMinigame("math", (drillId, rewardFx) => {
+    const startTab = typeof initialTab === "string" ? initialTab : "math";
+    window.openLabMinigame(startTab, (drillId, rewardFx) => {
       if (window.SteamBridge) {
         if (drillId === "math") window.SteamBridge.unlock("ACH_GENA_MATH", showToast);
         if (drillId === "reactor") window.SteamBridge.unlock("ACH_BIMBA_99", showToast);
@@ -2112,11 +2323,64 @@
   const btnMapHud = document.getElementById("btn-map-hud");
   if (btnMapHud) btnMapHud.addEventListener("click", openMapNow);
   const btnMgHud = document.getElementById("btn-minigame-hud");
-  if (btnMgHud) btnMgHud.addEventListener("click", openMinigamesNow);
+  if (btnMgHud) btnMgHud.addEventListener("click", () => openMinigamesNow("math"));
   const btnFcHud = document.getElementById("btn-flowchart-hud");
   if (btnFcHud) btnFcHud.addEventListener("click", openFlowchartNow);
   const btnPortalFc = document.getElementById("btn-portal-flowchart");
   if (btnPortalFc) btnPortalFc.addEventListener("click", openFlowchartNow);
+
+  // Interactive HUD Stat Pill Shortcuts
+  const hudSeasonPill = document.getElementById("hud-season-pill");
+  if (hudSeasonPill) {
+    hudSeasonPill.classList.add("interactive-pill");
+    hudSeasonPill.addEventListener("click", openFlowchartNow);
+  }
+  const hudBimbaPill = document.querySelector(".stat-pill.bimba");
+  if (hudBimbaPill) {
+    hudBimbaPill.classList.add("interactive-pill");
+    hudBimbaPill.addEventListener("click", () => openMinigamesNow("reactor"));
+  }
+  const hudSamizdatPill = document.querySelector(".stat-pill.samizdat");
+  if (hudSamizdatPill) {
+    hudSamizdatPill.classList.add("interactive-pill");
+    hudSamizdatPill.addEventListener("click", () => {
+      codexSearchQuery = "";
+      renderCodexModal();
+      el.codexModal.classList.remove("hidden");
+    });
+  }
+  const hudMoralPill = document.getElementById("hud-moral-pill");
+  if (hudMoralPill) {
+    hudMoralPill.classList.add("interactive-pill");
+    hudMoralPill.addEventListener("click", () => el.affDrawer.classList.toggle("hidden"));
+  }
+  const hudMolePill = document.getElementById("hud-mole-pill");
+  if (hudMolePill) {
+    hudMolePill.classList.add("interactive-pill");
+    hudMolePill.addEventListener("click", () => el.affDrawer.classList.toggle("hidden"));
+  }
+  const hudSuspPill = document.querySelector(".stat-pill.suspicion");
+  if (hudSuspPill) {
+    hudSuspPill.classList.add("interactive-pill");
+    hudSuspPill.addEventListener("click", () => {
+      const s = state.suspicion || 0;
+      const dopyts = (state.flags && state.flags.nkvdInterrogations) || 0;
+      const uk = isUk();
+      const tier =
+        s >= 80
+          ? uk ? "⛓️ КАРАНТИН СТАТТІ 58 (Перепустки скасовано — 100% = Колима!)" : "⛓️ ARTICLE 58 LOCKDOWN (Town passes revoked — 100% = Kolyma!)"
+          : s >= 65
+            ? uk ? "🚨 АКТИВНЕ СЛІДСТВО (Загроза нічного допиту о 2:00 в підвалі!)" : "🚨 ACTIVE INVESTIGATION (2:00 AM cellar interrogation risk!)"
+            : s >= 45
+              ? uk ? "⚠️ ПІД НАГЛЯДОМ СТУКАЧІВ (Стежте за кожним словом)" : "⚠️ WATCHED BY INFORMANTS (Watch your words carefully)"
+              : uk ? "✓ НАДІЙНЕ ПРИКРИТТЯ (Спокійний режим)" : "✓ SAFE SPECIALIST COVER";
+      const rec =
+        dopyts === 0
+          ? uk ? "0 нічних допитів ✓" : "0 cellar summons ✓"
+          : uk ? `Допитів: ${dopyts}` : `Summons: ${dopyts}`;
+      showToast(`👁️ ${s}% • ${tier} (${rec})`, s >= 65 ? "#e63946" : s >= 45 ? "#ff9f43" : "#2ed573");
+    });
+  }
 
   document.getElementById("btn-hide-ui").addEventListener("click", (e) => {
     e.stopPropagation();
@@ -2237,10 +2501,31 @@
     });
   });
 
-  window.addEventListener("keydown", (e) => {
-    if (document.activeElement === el.callsignInput) return;
+  let ctrlHoldSkip = false;
 
-    if (e.key.toLowerCase() === "l" || e.key.toLowerCase() === "д") {
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "Control" && ctrlHoldSkip) {
+      ctrlHoldSkip = false;
+      skipMode = false;
+      clearTimeout(autoTimer);
+      document.getElementById("btn-skip").classList.remove("active");
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    const activeTag = document.activeElement && document.activeElement.tagName;
+    if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") {
+      if (e.key === "Escape") document.activeElement.blur();
+      return;
+    }
+
+    if (e.key === "F11" && window.SteamBridge) {
+      e.preventDefault();
+      window.SteamBridge.toggleFullscreen();
+      return;
+    }
+
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key.toLowerCase() === "l" || e.key.toLowerCase() === "д")) {
       setLanguage(isUk() ? "en" : "uk");
       return;
     }
@@ -2259,9 +2544,12 @@
       !el.endingModal.classList.contains("hidden");
     if (anyModalOpen) {
       if (e.key === "Escape") {
+        if (!el.lightboxModal.classList.contains("hidden")) {
+          el.lightboxModal.classList.add("hidden");
+          return;
+        }
         el.saveModal.classList.add("hidden");
         el.galleryModal.classList.add("hidden");
-        el.lightboxModal.classList.add("hidden");
         el.historyModal.classList.add("hidden");
         el.codexModal.classList.add("hidden");
         if (el.jukeboxModal) el.jukeboxModal.classList.add("hidden");
@@ -2269,14 +2557,33 @@
         document.getElementById("map-modal").classList.add("hidden");
         document.getElementById("flowchart-modal").classList.add("hidden");
         document.getElementById("credits-modal").classList.add("hidden");
+      } else if (e.key === "Tab" && !document.getElementById("map-modal").classList.contains("hidden")) {
+        e.preventDefault();
+        document.getElementById("map-modal").classList.add("hidden");
       }
       return;
     }
     if (!el.gameScreen.classList.contains("active")) return;
 
+    if (e.key === "Control" && el.choiceOverlay.classList.contains("hidden") && !skipMode) {
+      ctrlHoldSkip = true;
+      skipMode = true;
+      document.getElementById("btn-skip").classList.add("active");
+      advanceDialogue();
+      return;
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
     if (e.key === "Backspace") {
       e.preventDefault();
       stepBack();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      e.preventDefault();
+      openMapNow();
       return;
     }
 
@@ -2291,6 +2598,16 @@
     if (e.key.toLowerCase() === "m" || e.key.toLowerCase() === "ь") {
       renderJukeboxModal();
       el.jukeboxModal.classList.remove("hidden");
+      return;
+    }
+    if (e.key.toLowerCase() === "c" || e.key.toLowerCase() === "с") {
+      codexSearchQuery = "";
+      renderCodexModal();
+      el.codexModal.classList.remove("hidden");
+      return;
+    }
+    if (e.key.toLowerCase() === "f" || e.key.toLowerCase() === "а") {
+      openFlowchartNow();
       return;
     }
 

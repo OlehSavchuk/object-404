@@ -2819,7 +2819,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         speaker: "darya",
-        text: "\"WE DID IT, PETRO! Brains plus Brawn undefeated! Twenty rubles from the fur hat for our champion coach—and Bear-Paw owes me extra компот tomorrow!\""
+        text: "\"WE DID IT, PETRO! Brains plus Brawn undefeated! Twenty rubles from the fur hat for our champion coach—and Bear-Paw owes me extra *kompot* tomorrow!\""
       },
       {
         speaker: "taras",

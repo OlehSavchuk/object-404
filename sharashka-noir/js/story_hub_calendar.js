@@ -455,7 +455,7 @@
             bg: st.week >= 21 ? "river" : "town",
             stage: { center: { char: pid, mood: isUk() ? "Недільний вихід" : "Weekend Outing", emote: "💗" } },
             text: isUk()
-              ? `Вирушаємо за прохідну разом із ${p.shortName}. Куди саме поведемо її цієї неділі?`
+              ? `Вирушаємо за прохідну! Поруч крокує ${p.shortName} — куди саме рушимо разом цієї неділі?`
               : `Stepping out alongside ${p.name}, where should we spend our Sunday date today?`
           }
         ];

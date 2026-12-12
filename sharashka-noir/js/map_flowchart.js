@@ -64,22 +64,44 @@
         <div class="map-region-tag map-region-town" style="right:3%;top:3%;">${L("🚋 ЗАРІЧНИЙ-404 І ЧУСОВА", "🚋 ZARECHNY-404 & RIVER")}</div>
     `;
 
+    const maxChMap = { bubnov: 4, cat: 3 };
     MAP_PINS.forEach((p) => {
       const c = window.CHARACTERS[p.id];
       const res = (state.resentment && state.resentment[p.id]) || 0;
-      const est = c && c.romanceable && (res >= 3 || (state.affection[p.id] || 0) <= 10);
+      const val = (state.affection && state.affection[p.id]) || 0;
+      const est = c && c.romanceable && (res >= 3 || val <= 10);
+      const maxCh = maxChMap[p.id] || 6;
+      const curRaw = (state.charChapter && state.charChapter[p.id]) || 1;
+      const doneCh = Math.min(maxCh, Math.max(0, curRaw - 1));
+      const progBadge = est
+        ? "🥶"
+        : (c && c.romanceable && val >= 88)
+          ? "💞"
+          : doneCh >= maxCh
+            ? "☕"
+            : `${doneCh}/${maxCh}`;
       html += `
         <button type="button" class="map-pin ${isWeekdayHub ? "clickable" : ""}" data-map-char="${p.id}" style="left:${p.x}%;top:${p.y}%;">
+          <span class="map-pin-prog">${progBadge}</span>
           <img src="${c.img}" alt="${c.shortName}" class="map-pin-img" />
           <span class="map-pin-lbl">${est ? "🥶 " : ""}${L(p.uk, p.en)}</span>
         </button>
       `;
     });
 
+    const venueCosts = {
+      river: 0, banya: 5, cafe: 8, cinema: 6, town: 4, park: 0,
+      dancefloor: 4, photo_atelier: 6, chess_park: 0, shooting_gallery: 5, kalyna_sunset: 0
+    };
+    const pid = state.selectedDatePartner || "valeria";
     TOWN_PINS.forEach((tp) => {
       const lockedSeason = (tp.key === "river" && !isSummer) || (tp.key === "kalyna_sunset" && !isSpring);
+      const seenVenue = !!(state.completedDates && state.completedDates[`date_${pid}_${tp.key}`]);
+      const cost = venueCosts[tp.key] || 0;
+      const showNew = isVenueHub && !lockedSeason && !seenVenue;
       html += `
-        <button type="button" class="map-town-pin ${isVenueHub && !lockedSeason ? "clickable" : ""}" data-map-venue="${tp.key}" style="left:${tp.x}%;top:${tp.y}%;opacity:${lockedSeason ? 0.45 : 1};">
+        <button type="button" class="map-town-pin ${isVenueHub && !lockedSeason ? "clickable" : ""}" data-map-venue="${tp.key}" title="${cost > 0 ? `-${cost} 🎟️` : L("Безкоштовно", "Free")}" style="left:${tp.x}%;top:${tp.y}%;opacity:${lockedSeason ? 0.45 : 1};">
+          ${showNew ? `<span class="map-pin-prog fresh">✨</span>` : ""}
           <span>${tp.icon}</span>
           <small>${L(tp.uk, tp.en)}</small>
         </button>

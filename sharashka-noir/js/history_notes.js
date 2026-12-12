@@ -204,7 +204,7 @@ window.HISTORICAL_NOTES = {
   },
   bengal_holodomor_empires: {
     id: "bengal_holodomor_empires",
-    wikiGroup: "world",
+    wikiGroup: "allies",
     img: "assets/chars/rajesh.jpg",
     title: "Imperial Grain Policies & Famine: Ukraine (1932–33) and Bengal (1943)",
     category: "Comparative 20th-Century History",
@@ -212,7 +212,7 @@ window.HISTORICAL_NOTES = {
   },
   kakheti_georgia_1937: {
     id: "kakheti_georgia_1937",
-    wikiGroup: "world",
+    wikiGroup: "culture",
     img: "assets/chars/nino.jpg",
     title: "Kakheti's 8,000-Year Qvevri Wine Heritage & the 1937 Purges in Georgia",
     category: "Caucasus Culture & History",

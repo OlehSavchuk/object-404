@@ -2,11 +2,11 @@
 
 ## 1. Steam Store Page Copy (English & Ukrainian)
 
-### Short Description (EN — 278 chars)
-> Survive a long Ural winter with warmth, wit, and dignity. Lead a quirky multicultural team inside a secret 1943 monastery lab—navigate clashes of Liberty vs. Control, spot math blunders, uncover a coerced informant, and find love across 471 scenes and 10 endings.
+### Short Description (EN — 284 chars)
+> Survive a long Ural winter with warmth, wit, and dignity. Lead a multicultural team inside a secret 1943 monastery lab—navigate Liberty vs. Control, watch every word around the NKVD, spot math blunders, redeem a coerced informant, and find love across 904 scenes, 8 routes & 12 endings.
 
-### Short Description (UK — 276 chars)
-> Переживіть довгу уральську зиму з теплом, гумором і гідністю. Очольте неповторну команду в таємній монастирській лабораторії 1943 року: дебати Свободи й Порядку, міні-ігри, таємниця «Сови», 6 героїнь із 100💗 артами, 471 сцена та 10 фіналів.
+### Short Description (UK — 282 chars)
+> Переживіть довгу уральську зиму з теплом, гумором і гідністю. Очольте неповторну команду в таємній монастирській лабораторії 1943 року: Свобода чи Контроль, пильність перед НКВС, міні-ігри, таємниця «Сови», 8 романтичних маршрутів із 100💗 артами, 904 сцени та 12 фіналів.
 
 ### Recommended Steam Tags
 `Visual Novel`, `Dating Sim`, `Choices Matter`, `Historical`, `Cozy`, `Comedy`, `Multiple Endings`, `Story Rich`, `Romance`, `2D`, `LGBT/Multicultural Cast`, `Indie`
@@ -14,7 +14,7 @@
 ---
 
 ## 2. Steamworks Achievements (Exact API Names Wired in `js/steam_bridge.js`)
-Configure these 12 Achievement API IDs in Steamworks Partner -> *Stats & Achievements*:
+Configure these 16 Achievement API IDs in Steamworks Partner -> *Stats & Achievements*:
 
 | API Name | English Title | Ukrainian Title |
 | :--- | :--- | :--- |
@@ -30,6 +30,10 @@ Configure these 12 Achievement API IDs in Steamworks Partner -> *Stats & Achieve
 | `ACH_ENDING_ANY` | Through the Long Winter | Крізь довгу зиму |
 | `ACH_SYNDICATE` | Grand Syndicate of Bimba | Великий Синдикат Бімби |
 | `ACH_CODEX_8` | Keeper of Samizdat | Хранитель Самвидаву |
+| `ACH_NO_INTERROGATION` | Uninterrogated Shadow (0 NKVD Cellar Summons) | Тінь поза підозрою (0 допитів у підвалі) |
+| `ACH_NOIR_NATIONAL_DRESS` | Velvet Speakeasy: Night of Forbidden Heritage | Оксамитовий льох: Ніч забороненої спадщини |
+| `ACH_KRUTOV_HUMILIATED` | Put Krutov in His Place! | На місце, академіку! (Відсіч Крутову) |
+| `ACH_ENSEMBLE_CHAINS` | Unbroken Winter Circle (Interconnected Fates) | Тепло спільного кола (Переплетені долі) |
 
 ---
 

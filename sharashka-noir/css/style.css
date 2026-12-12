@@ -2319,3 +2319,205 @@ kbd {
   border: 1px solid rgba(216, 178, 110, 0.45);
   flex-shrink: 0;
 }
+
+.zoomable-thumb {
+  cursor: zoom-in;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.zoomable-thumb:hover {
+  transform: scale(1.05);
+  border-color: var(--cherenkov);
+  box-shadow: 0 0 12px rgba(56, 217, 245, 0.35);
+}
+
+.wiki-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wiki-toolbar-row .wiki-tab-bar {
+  margin-bottom: 0;
+}
+
+.wiki-search-input {
+  min-width: 215px;
+  flex: 0 1 260px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 110, 0.45);
+  background: rgba(10, 12, 20, 0.78);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  outline: none;
+  user-select: text;
+}
+
+.wiki-search-input:focus {
+  border-color: var(--cherenkov);
+  box-shadow: 0 0 10px rgba(56, 217, 245, 0.28);
+}
+
+.codex-prog-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.codex-prog-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #8ce8ff;
+  background: rgba(56, 217, 245, 0.12);
+  border: 1px solid rgba(56, 217, 245, 0.38);
+}
+
+.codex-prog-pill.heart {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.12);
+  border-color: rgba(255, 209, 102, 0.4);
+}
+
+.choice-seen-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #2ed573;
+  background: rgba(46, 213, 115, 0.14);
+  border: 1px solid rgba(46, 213, 115, 0.45);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.map-pin-prog {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: rgba(12, 16, 28, 0.94);
+  border: 1px solid rgba(216, 178, 110, 0.75);
+  color: #ffd166;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.map-pin-prog.fresh {
+  border-color: var(--cherenkov);
+  color: #8ce8ff;
+}
+
+.stat-toast.clickable-toast {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.stat-toast.clickable-toast:hover {
+  transform: translateX(4px);
+  background: rgba(24, 34, 48, 0.98);
+  border-left-width: 5px;
+}
+
+.interactive-pill {
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.interactive-pill:hover {
+  border-color: var(--gold-light);
+  background: rgba(216, 178, 110, 0.18);
+  transform: translateY(-1px);
+}
+
+.save-slot-header-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+
+.save-slot-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid var(--gold);
+  flex-shrink: 0;
+}
+
+.save-slot-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+
+.save-slot-telemetry span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(216, 178, 110, 0.26);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+/* RESPONSIVE STEAM DECK (1280x800) & 13" LAPTOP HUD COMPACT LAYOUT */
+@media (max-width: 1440px) {
+  #hud-bar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 6px 12px;
+  }
+  .hud-stats {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    padding: 3px 8px;
+    font-size: 0.7rem;
+  }
+  .stat-bar {
+    width: 44px;
+  }
+  .hud-controls {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .hud-btn {
+    padding: 4px 7px;
+    font-size: 0.73rem;
+  }
+}
+
+@media (max-height: 820px) {
+  #dialogue-dock {
+    height: 184px;
+    padding: 0 16px 10px;
+  }
+  #choice-overlay {
+    inset: 48px 0 190px 0;
+  }
+  .char-portrait-wrap {
+    width: clamp(175px, 18.5vw, 250px);
+  }
+}

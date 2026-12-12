@@ -67,9 +67,10 @@
     }
   };
 
-  // Steam Deck / Gamepad Controller Loop (D-Pad, A/B/X/Y, Start)
+  // Steam Deck / Gamepad Controller Loop (D-Pad, Left Stick, 2D Grid Navigation, A/B/X/Y, LB/RB, Start)
   let padCursor = 0;
   let prevButtons = {};
+  let lastStickMoveMs = 0;
   function pollGamepad() {
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     const pad = pads && pads[0];
@@ -80,13 +81,49 @@
         prevButtons[idx] = now;
         return now && !was;
       };
-      const choicesOpen = !document.getElementById("choice-overlay").classList.contains("hidden");
+      const nowMs = Date.now();
+      const axX = (pad.axes && pad.axes[0]) || 0;
+      const axY = (pad.axes && pad.axes[1]) || 0;
+      let stickDir = null;
+      if (nowMs - lastStickMoveMs > 185) {
+        if (axY < -0.55) stickDir = "up";
+        else if (axY > 0.55) stickDir = "down";
+        else if (axX < -0.55) stickDir = "left";
+        else if (axX > 0.55) stickDir = "right";
+        if (stickDir) lastStickMoveMs = nowMs;
+      }
+
+      const choiceOverlay = document.getElementById("choice-overlay");
+      const choicesOpen = choiceOverlay && !choiceOverlay.classList.contains("hidden");
       if (choicesOpen) {
+        const listEl = document.getElementById("choice-list");
         const btns = [...document.querySelectorAll("#choice-list .choice-btn")];
         if (btns.length > 0) {
-          if (pressed(12)) padCursor = (padCursor - 1 + btns.length) % btns.length; // D-Pad Up
-          if (pressed(13)) padCursor = (padCursor + 1) % btns.length; // D-Pad Down
+          if (padCursor >= btns.length) padCursor = 0;
+          const isGrid = listEl && listEl.classList.contains("choice-visual-grid") && btns.length > 1;
+          let cols = 1;
+          if (isGrid) {
+            const firstTop = btns[0].offsetTop;
+            cols = btns.filter((b) => Math.abs(b.offsetTop - firstTop) < 12).length || 1;
+          }
+          let moved = false;
+          if (pressed(12) || stickDir === "up") {
+            padCursor = (padCursor - cols + btns.length) % btns.length;
+            moved = true;
+          } else if (pressed(13) || stickDir === "down") {
+            padCursor = (padCursor + cols) % btns.length;
+            moved = true;
+          } else if (pressed(14) || stickDir === "left") {
+            padCursor = (padCursor - 1 + btns.length) % btns.length;
+            moved = true;
+          } else if (pressed(15) || stickDir === "right") {
+            padCursor = (padCursor + 1) % btns.length;
+            moved = true;
+          }
           btns.forEach((b, i) => b.classList.toggle("pad-focus", i === padCursor));
+          if (moved && btns[padCursor] && btns[padCursor].scrollIntoView) {
+            btns[padCursor].scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
           if (pressed(0) && btns[padCursor]) {
             btns[padCursor].click();
             padCursor = 0;
@@ -94,7 +131,6 @@
         }
       } else if (pressed(0)) {
         // A button advances dialogue
-        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
         window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
       }
       if (pressed(1)) {
@@ -103,6 +139,11 @@
       }
       if (pressed(2)) window.dispatchEvent(new KeyboardEvent("keydown", { key: "h" })); // X = Log
       if (pressed(3)) window.dispatchEvent(new KeyboardEvent("keydown", { key: "v" })); // Y = Hide UI
+      if (pressed(4)) window.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" })); // LB = Map
+      if (pressed(5)) {
+        const autoBtn = document.getElementById("btn-auto");
+        if (autoBtn) autoBtn.click(); // RB = Auto-Advance
+      }
       if (pressed(9)) {
         const sm = document.getElementById("btn-save-menu");
         if (sm) sm.click();
