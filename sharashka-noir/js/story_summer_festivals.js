@@ -2217,7 +2217,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         stage: { center: { char: "marta", mood: "Thermodynamic Hubris!", emote: "📐" } },
-        text: "Swaddled in a fluffy white bath towel twisted into a toga—her dark hair pinned in a messy topknot and her brass goggles mercifully left on the anteroom peg—Marta marches toward the upper cedar tier like Napoleon ascending the Alps."
+        text: "Swaddled in a fluffy white bath towel twisted into a toga—her silver-white bob pinned in a messy topknot and her brass goggles mercifully left on the anteroom peg—Marta marches toward the upper cedar tier like Napoleon ascending the Alps."
       },
       {
         speaker: "marta",

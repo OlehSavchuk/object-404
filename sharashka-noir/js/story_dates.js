@@ -1125,7 +1125,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         stage: { center: { char: "valeria", mood: "Secretly Pleased", emote: "💗" } },
-        text: "Valeria bites her lip to suppress a smile, leaning just close enough that a lock of her dark hair brushes my shoulder in the silver light."
+        text: "Valeria bites her lip to suppress a smile, leaning just close enough that a silver-blonde lock from her braid brushes my shoulder in the silver light."
       },
       {
         speaker: "valeria",

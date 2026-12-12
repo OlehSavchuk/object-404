@@ -86,13 +86,21 @@
       `;
     });
 
-    const availCozy = (window.COZY_HANGOUT_CATALOG || []).find(
-      (h) => !(state.completedQuests || []).includes(h.id) && (state.week || 1) >= h.minWeek
+    const availChain = (window.CHAIN_EPISODE_CATALOG || []).find(
+      (ep) =>
+        !(state.completedQuests || []).includes(ep.id) &&
+        (state.week || 1) >= (ep.minWeek || 1) &&
+        (!ep.condition || ep.condition(state))
     );
+    const availCozy =
+      availChain ||
+      (window.COZY_HANGOUT_CATALOG || []).find(
+        (h) => !(state.completedQuests || []).includes(h.id) && (state.week || 1) >= h.minWeek
+      );
     if (availCozy && isWeekdayHub) {
       html += `
         <button type="button" class="map-cozy-banner" data-map-cozy="${availCozy.id}">
-          🔥 ${L(availCozy.titleUk, availCozy.titleEn)} ✨
+          ${availChain ? "🔗" : "🔥"} ${L(availCozy.titleUk, availCozy.titleEn)} ✨
         </button>
       `;
     }
@@ -227,6 +235,23 @@
       blood_crypt_end: L("Таємниця крипти + нерозкрита «Сова»", "Crypt Cover-Up + 'Sova' not turned"),
       bad_kolyma: L("Підозра НКВС досягла 100%", "NKVD Suspicion hits 100%")
     };
+
+    const chains = window.CHAIN_EPISODE_CATALOG || [];
+    if (chains.length > 0) {
+      const doneList = state.completedQuests || [];
+      const doneCnt = chains.filter((ep) => doneList.includes(ep.id)).length;
+      html += `<h3 class="fc-end-title">🔗 ${L(`ПЕРЕПЛЕТЕНІ ІСТОРІЇ АНСАМБЛЮ (${doneCnt}/${chains.length} ПРОЙДЕНО)`, `INTERCONNECTED ENSEMBLE ARCS (${doneCnt}/${chains.length} EXPERIENCED)`)}</h3><div class="fc-end-grid">`;
+      chains.forEach((ep) => {
+        const seen = doneList.includes(ep.id);
+        html += `
+          <div class="fc-end-card ${seen ? "open" : ""}">
+            <div class="fc-end-head">${seen ? "🔗 " : "○ "}${L(ep.titleUk, ep.titleEn)}</div>
+            <div class="fc-end-hint">${L(ep.subUk || `Від Тиж. ${ep.minWeek || 1}`, ep.subEn || `From Wk ${ep.minWeek || 1}`)}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
 
     const totalEnds = Object.keys(window.ENDINGS_CATALOG).length;
     html += `<h3 class="fc-end-title">🎖️ ${L(`ДЕРЕВО ${totalEnds} КІНЦІВОК (${unlockedEnds.length}/${totalEnds} ВІДКРИТО)`, `${totalEnds} ENDINGS TREE (${unlockedEnds.length}/${totalEnds} UNLOCKED)`)}</h3><div class="fc-end-grid">`;

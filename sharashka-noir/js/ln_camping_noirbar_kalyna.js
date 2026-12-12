@@ -1104,7 +1104,7 @@
           speaker: "valeria",
           text: L(
             "Без жодного натяку на форму Валерія ступає на плоский валун у вишуканому вінтажному чорному суцільному купальнику, ледь збентежено поправляючи пасмо волосся: «Вода тут, мабуть, крижана з гір... але відступати не збираюся».",
-            "With zero trace of uniform anywhere, Valeria steps onto a flat sun-warmed boulder in a sleek vintage black one-piece swimsuit, tucking back dark hair with poised shyness: 'That mountain current looks freezing... yet I refuse to retreat.'"
+            "With zero trace of uniform anywhere, Valeria steps onto a flat sun-warmed boulder in a sleek vintage black one-piece swimsuit, tucking back a silver-blonde braid with poised shyness: 'That mountain current looks freezing... yet I refuse to retreat.'"
           )
         },
         {
@@ -1389,8 +1389,8 @@
         },
         {
           text: L(
-            "Захекана й рум'яна Валерія відкидає назад мокре темне пасмо з чола, опинившись зовсім поруч із Петром по пояс у бірюзовій течії. Її очі світяться чистою, беззахисною радістю без жодних казенних мурів.",
-            "Breathless and rosy-cheeked, Valeria sweeps wet dark hair back from her forehead beside Petro waist-deep in turquoise current. Her eyes shine with pure, unguarded joy stripped of every official wall."
+            "Захекана й рум'яна Валерія відкидає назад мокре сріблясто-золоте пасмо з чола, опинившись зовсім поруч із Петром по пояс у бірюзовій течії. Її очі світяться чистою, беззахисною радістю без жодних казенних мурів.",
+            "Breathless and rosy-cheeked, Valeria sweeps a wet silver-blonde lock back from her forehead beside Petro waist-deep in turquoise current. Her eyes shine with pure, unguarded joy stripped of every official wall."
           )
         },
         {
@@ -2580,8 +2580,8 @@
             },
             {
               text: L(
-                "Теплий подих вітру з озера струшує кілька дрібних білих пелюсток на її темне волосся й плече. Валерія не змахує їх — лише повільно повертає голову до Петра з глибокою, беззахисною ніжністю.",
-                "A warm sigh of lake wind drifts several tiny white petals onto her dark hair and shoulder. Rather than brushing them off, Valeria turns toward Petro with deep, unguarded tenderness."
+                "Теплий подих вітру з озера струшує кілька дрібних білих пелюсток на її сріблясто-золоті коси й плече. Валерія не змахує їх — лише повільно повертає голову до Петра з глибокою, беззахисною ніжністю.",
+                "A warm sigh of lake wind drifts several tiny white petals onto her silver-blonde braids and shoulder. Rather than brushing them off, Valeria turns toward Petro with deep, unguarded tenderness."
               )
             },
             {

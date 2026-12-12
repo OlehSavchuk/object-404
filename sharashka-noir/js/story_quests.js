@@ -1944,7 +1944,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         speaker: "sofiya",
-        text: "\"Hold still just one second, Comrade Major—this silver foil star looks lovely against your dark hair, and I'll whisper every line from the prompt box!\""
+        text: "\"Hold still just one second, Comrade Major—this silver foil star looks lovely against your silver-blonde braids, and I'll whisper every line from the prompt box!\""
       },
       {
         music: "comedy",

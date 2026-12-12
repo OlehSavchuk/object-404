@@ -881,7 +881,7 @@ Object.assign(window.STORY_SCENES, {
         stage: {
           center: { char: "valeria", mood: "Wearing Headphones", emote: "🎧" }
         },
-        text: "Crammed between racks of glowing 6Zh7 vacuum tubes and spinning magnetic steel-wire spools sits Valeria, wearing oversized bakelite headphones over her dark hair and scowling furiously at a notepad."
+        text: "Crammed between racks of glowing 6Zh7 vacuum tubes and spinning magnetic steel-wire spools sits Valeria, wearing oversized bakelite headphones over her silver-blonde braids and scowling furiously at a notepad."
       },
       {
         speaker: "valeria",

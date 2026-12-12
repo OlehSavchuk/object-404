@@ -122,19 +122,48 @@
                 ? uk ? `Р.${cur}/${maxC} ✨` : `Ch.${cur}/${maxC} ✨`
                 : uk ? "Вечірній чай" : "Evening Tea",
             onSelect: (s) => {
+              s.flags = s.flags || {};
+              s.flags.lastTalkChar = item.id;
+              s.flags.lastTalkWeek = s.week;
+              s.flags.talkHistory = (s.flags.talkHistory || []).concat(item.id).slice(-10);
               if (estranged) {
                 s.flags.reconcileTarget = item.id;
                 return;
               }
               if (cur <= maxC) {
+                s.flags.lastTalkCh = cur;
                 s.charChapter[item.id] = cur + 1;
               } else {
+                s.flags.lastTalkCh = maxC;
                 s.flags.extraTalkChar = item.id;
               }
             },
             next: estranged ? "noir_reconcile_heroine" : hasStory ? `${item.prefix}${cur}` : "weekday_extra_tea"
           };
         });
+        const availChain = (window.CHAIN_EPISODE_CATALOG || []).find(
+          (ep) =>
+            !(st.completedQuests || []).includes(ep.id) &&
+            (st.week || 1) >= (ep.minWeek || 1) &&
+            (!ep.condition || ep.condition(st))
+        );
+        if (availChain) {
+          list.unshift({
+            cardImg: availChain.cardImg || "assets/cg/cover_art.jpg",
+            cardPortrait: !!availChain.cardPortrait,
+            cardSub: uk ? (availChain.subUk || "🔗 Переплетена історія ансамблю") : (availChain.subEn || "🔗 Interconnected Ensemble Arc"),
+            label: uk ? availChain.titleUk : availChain.titleEn,
+            tag: (uk ? availChain.tagUk : availChain.tagEn) + " ✨",
+            onSelect: (s) => {
+              s.flags = s.flags || {};
+              s.flags.lastEnsembleId = availChain.id;
+              s.flags.lastTalkWeek = s.week;
+              if (!s.completedQuests) s.completedQuests = [];
+              if (!s.completedQuests.includes(availChain.id)) s.completedQuests.push(availChain.id);
+            },
+            next: availChain.id
+          });
+        }
         const availCozy = (window.COZY_HANGOUT_CATALOG || []).find(
           (h) => !(st.completedQuests || []).includes(h.id) && (st.week || 1) >= h.minWeek
         );
@@ -145,6 +174,9 @@
             label: uk ? availCozy.titleUk : availCozy.titleEn,
             tag: (uk ? availCozy.tagUk : availCozy.tagEn) + " ✨",
             onSelect: (s) => {
+              s.flags = s.flags || {};
+              s.flags.lastEnsembleId = availCozy.id;
+              s.flags.lastTalkWeek = s.week;
               if (!s.completedQuests) s.completedQuests = [];
               if (!s.completedQuests.includes(availCozy.id)) s.completedQuests.push(availCozy.id);
             },
@@ -281,6 +313,10 @@
             label: ukMeta ? ukMeta.title : q.title,
             tag: (ukMeta ? ukMeta.tag : q.tag) + " ✨",
             onSelect: (s) => {
+              s.flags = s.flags || {};
+              s.flags.lastQuestId = q.id;
+              s.flags.lastQuestScene = q.scene;
+              s.flags.lastQuestWeek = s.week;
               if (!s.completedQuests.includes(q.id)) s.completedQuests.push(q.id);
             },
             next: q.scene
@@ -294,6 +330,11 @@
             ? "🧖‍♂️ Швидка суботня баня та зміна біля «Бімби-1»"
             : "🧖‍♂️ Quick Saturday Banya & Bimba-1 Shift",
           tag: uk ? "+14 Рублів | +6% Бімба | -4% НКВС" : "+14 Rubles | +6% Bimba | -4 NKVD",
+          onSelect: (s) => {
+            s.flags = s.flags || {};
+            s.flags.lastQuestId = "quick_banya_shift";
+            s.flags.lastQuestWeek = s.week;
+          },
           effects: { rubles: 14, bimba: 6, suspicion: -4 },
           next: "week_after_quest"
         });
@@ -568,6 +609,10 @@
             label: `${v.icon} ${uk ? v.nameUk : v.nameEn}`,
             tag: `${!seen ? "✨ " : ""}${v.cost > 0 ? `-${v.cost}🎟️` : (uk ? "Вільно" : "Free")}`,
             onSelect: (s) => {
+              s.flags = s.flags || {};
+              s.flags.lastDatePartner = pid;
+              s.flags.lastDateVenue = v.key;
+              s.flags.lastDateWeek = s.week;
               s.rubles = Math.max(0, s.rubles - v.cost);
               if (!s.completedDates) s.completedDates = {};
               const gain = seen ? 8 : 12;

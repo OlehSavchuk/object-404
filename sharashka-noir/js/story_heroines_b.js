@@ -2088,7 +2088,7 @@ Object.assign(window.STORY_SCENES, {
       },
       {
         stage: { center: { char: "marta", mood: "Suspiciously Serious!", emote: "🧐" } },
-        text: "Even stranger: she has combed her dark hair, tied a neat violet ribbon from a capacitor box at her throat, and sits beside a gleaming dual-beam **cathode-ray oscilloscope** while clutching a pink, rose-perfumed French paperback!"
+        text: "Even stranger: she has combed her silver-white bob, tied a neat violet ribbon from a capacitor box at her throat, and sits beside a gleaming dual-beam **cathode-ray oscilloscope** while clutching a pink, rose-perfumed French paperback!"
       },
       {
         speaker: "bolbochan",
@@ -2459,7 +2459,7 @@ Object.assign(window.STORY_SCENES, {
         text: "\"Gold-plated brass goggles AND emerald velvet! While you stand beside me looking devastatingly aristocratic in white tie! Oh, Petro... I've never felt safe dreaming past tomorrow until tonight.\""
       },
       {
-        text: "Kissing the crown of her dark hair while green sky-fire shimmers across the snow, we linger five quiet minutes above a world that can no longer cage our minds."
+        text: "Kissing the crown of her silver-white hair while green sky-fire shimmers across the snow, we linger five quiet minutes above a world that can no longer cage our minds."
       },
       {
         speaker: "marta",

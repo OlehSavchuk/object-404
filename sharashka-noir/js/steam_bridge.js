@@ -23,7 +23,8 @@
     ACH_CODEX_8: { uk: "Хранитель Самвидаву", en: "Keeper of Samizdat" },
     ACH_NO_INTERROGATION: { uk: "Тінь поза підозрою (0 допитів у підвалі)", en: "Uninterrogated Shadow (0 NKVD Cellar Summons)" },
     ACH_NOIR_NATIONAL_DRESS: { uk: "Оксамитовий льох: Ніч забороненої спадщини", en: "Velvet Speakeasy: Night of Forbidden Heritage" },
-    ACH_KRUTOV_HUMILIATED: { uk: "На місце, академіку! (Відсіч Крутову)", en: "Put Krutov in His Place!" }
+    ACH_KRUTOV_HUMILIATED: { uk: "На місце, академіку! (Відсіч Крутову)", en: "Put Krutov in His Place!" },
+    ACH_ENSEMBLE_CHAINS: { uk: "Тепло спільного кола (Переплетені долі)", en: "Unbroken Winter Circle (Interconnected Fates)" }
   };
 
   function getUnlockedAch() {

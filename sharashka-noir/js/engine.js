@@ -1291,6 +1291,10 @@
       if (sceneId === "noir_mole_redeemed") window.SteamBridge.unlock("ACH_SOVA_REDEEMED", showToast);
       if (sceneId === "event_theater_national_dress") window.SteamBridge.unlock("ACH_NOIR_NATIONAL_DRESS", showToast);
       if (/^krutov_clash_[1-5]_a$/.test(sceneId)) window.SteamBridge.unlock("ACH_KRUTOV_HUMILIATED", showToast);
+      if (sceneId.startsWith("chain_")) {
+        const seenChains = (state.completedQuests || []).filter((q) => String(q).startsWith("chain_")).length;
+        if (seenChains >= 3) window.SteamBridge.unlock("ACH_ENSEMBLE_CHAINS", showToast);
+      }
       if (sceneId.startsWith("max_love_")) window.SteamBridge.unlock("ACH_MAX_LOVE", showToast);
     }
     state.sceneId = sceneId;
@@ -2007,12 +2011,16 @@
       state,
       (charId) => {
         if (state.sceneId !== "week_weekday_hub") return;
-        const maxMap = { nino: 5, gena: 4, rajesh: 4, bubnov: 3, lev: 4, cat: 1 };
+        const maxMap = { bubnov: 4, cat: 3 };
         const maxCh = maxMap[charId] || 6;
         const cur = (state.charChapter && state.charChapter[charId]) || 1;
         const res = (state.resentment && state.resentment[charId]) || 0;
         const c = window.CHARACTERS[charId];
         const est = c && c.romanceable && (res >= 3 || (state.affection[charId] || 0) <= 10);
+        state.flags = state.flags || {};
+        state.flags.lastTalkChar = charId;
+        state.flags.lastTalkWeek = state.week;
+        state.flags.talkHistory = (state.flags.talkHistory || []).concat(charId).slice(-10);
         el.choiceOverlay.classList.add("hidden");
         if (est) {
           state.flags.reconcileTarget = charId;
@@ -2026,9 +2034,11 @@
           rajesh: "rajesh_ch_", ostap: "ostap_ch_", cat: "cat_shift_"
         };
         if (cur <= maxCh && prefixMap[charId]) {
+          state.flags.lastTalkCh = cur;
           state.charChapter[charId] = cur + 1;
           jumpToScene(`${prefixMap[charId]}${cur}`);
         } else {
+          state.flags.lastTalkCh = maxCh;
           state.flags.extraTalkChar = charId;
           jumpToScene("weekday_extra_tea");
         }
@@ -2038,17 +2048,21 @@
         const pid = state.selectedDatePartner || "valeria";
         const costs = {
           river: 0, banya: 5, cafe: 8, cinema: 6, town: 4, park: 0,
-          dancefloor: 4, photo_atelier: 6, chess_park: 0, shooting_gallery: 5
+          dancefloor: 4, photo_atelier: 6, chess_park: 0, shooting_gallery: 5, kalyna_sunset: 0
         };
         const cost = costs[venueKey] || 0;
         if (state.rubles < cost) {
           showToast(isUk() ? "Недостатньо рублів для цієї локації!" : "Not enough Rubles for this venue!", "#ff7675");
           return;
         }
+        state.flags = state.flags || {};
+        state.flags.lastDatePartner = pid;
+        state.flags.lastDateVenue = venueKey;
+        state.flags.lastDateWeek = state.week;
         state.rubles -= cost;
         if (!state.completedDates) state.completedDates = {};
         const dateId = `date_${pid}_${venueKey}`;
-        const genericNew = ["dancefloor", "photo_atelier", "chess_park", "shooting_gallery"].includes(venueKey)
+        const genericNew = ["kalyna_sunset", "dancefloor", "photo_atelier", "chess_park", "shooting_gallery"].includes(venueKey)
           ? `date_any_${venueKey}`
           : null;
         const seen = !!state.completedDates[dateId];
@@ -2058,6 +2072,9 @@
         jumpToScene(seen ? (genericNew || `revisit_${venueKey}`) : (window.STORY_SCENES[dateId] ? dateId : genericNew || `revisit_${venueKey}`));
       },
       (cozyId) => {
+        state.flags = state.flags || {};
+        state.flags.lastEnsembleId = cozyId;
+        state.flags.lastTalkWeek = state.week;
         if (!state.completedQuests) state.completedQuests = [];
         if (!state.completedQuests.includes(cozyId)) state.completedQuests.push(cozyId);
         el.choiceOverlay.classList.add("hidden");
