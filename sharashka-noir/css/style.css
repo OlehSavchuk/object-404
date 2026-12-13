@@ -2587,12 +2587,31 @@ kbd {
     flex-shrink: 0;
     flex-wrap: nowrap;
   }
-  .hud-location {
+  .hud-location,
+  .stat-pill .stat-label {
     display: none;
   }
+  .chapter-badge {
+    font-size: 0.64rem;
+    padding: 2px 6px;
+    max-width: 135px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .stat-pill {
+    padding: 2px 6px;
+    font-size: 0.66rem;
+    gap: 4px;
+  }
+  .stat-bar,
+  .moral-track {
+    width: 28px;
+    height: 5px;
+  }
   .hud-btn {
-    padding: 5px 8px;
-    font-size: 0.72rem;
+    padding: 4px 6px;
+    font-size: 0.68rem;
     white-space: nowrap;
   }
   #stage-characters {

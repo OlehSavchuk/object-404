@@ -765,7 +765,13 @@
     el.valRubles.textContent = `${state.rubles}`;
     el.valSamizdat.textContent = `${state.samizdat}`;
     el.valBattalion.textContent = `${state.battalion}`;
-    el.protagMood.textContent = state.protagMood || (isUk() ? "Стоїчні вуса" : "Stoic Mustache");
+    const rawMood = state.protagMood || "";
+    el.protagMood.textContent =
+      isUk() && (!rawMood || rawMood === "Stoic Mustache")
+        ? "Стоїчні вуса"
+        : !isUk() && rawMood === "Стоїчні вуса"
+          ? "Stoic Mustache"
+          : rawMood || "Stoic Mustache";
 
     // Update Moral Compass & Agent 'Sova' Mole HUD Pills
     const mVal = state.moral || 0;
