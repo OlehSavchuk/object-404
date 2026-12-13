@@ -45,14 +45,14 @@ Configure these 16 Achievement API IDs in Steamworks Partner -> *Stats & Achieve
 ## 4. Pricing & Festival Launch Strategy
 - **Base Price:** `$8.99 USD` (Launch Week Discount `-15%` -> `$7.64 USD`; Ukraine Regional Price `~₴189 UAH`).
 - **Free 4-Week Demo (`?demo=1` / `STEAM_DEMO=1`):** Covers Weeks 1–4 through the First Samovar Debate and General Zubov's Inspection (~35–45 mins). Submit to **Steam Next Fest** and the **Ukrainian Games Festival** on Steam!
-- **Ready-to-Upload 1080p30 Official Gameplay & Story Trailer (`.mp4`):**
-  - Rendered and ready at `steam-release/OBJECT-404-Official-Trailer-1080p.mp4` (`1920×1080`, `30 fps`, H.264 `yuv420p` + AAC `192 kbps`, scored with Mykola Lysenko's *Zaporozhian Cossack March*) — drag and drop directly into **Steamworks → Edit Store Page → Trailers**!
-- **Trailer Beat Sheet (Music: Mykola Lysenko's *Zaporozhian March*):**
-  - `0:00–0:10`: Animated Cherenkov glow & snow falling over St. Nicholas Monastery; Bolbochan meets Dr. Rajesh pouring masala chai & Nino holding molten khachapuri.
-  - `0:10–0:24`: Rapid cuts of expressive heroine portraits smiling/blushing/debating (`Liberty 🗽 vs. Order 🏛️`).
-  - `0:24–0:36`: Tactile gameplay flash — clicking Gena's `a - b = 0` blunder on the chalkboard, balancing Bimba-1 at `99.2%`, tuning Klava's shortwave radio, clicking the Interactive Map!
-  - `0:36–0:50`: Emotional montage — Candlelit *Sviatyi Vechir* supper, Cedar Banya comedy, 1775 Catacombs solidarity pact, *Ivana Kupala* bonfire!
-  - `0:50–1:00`: Key Art + Title + *"Full Ukrainian & English • Free Demo Out Now • Wishlist on Steam!"*
+- **Ready-to-Upload 1080p30 High-Stakes Official Gameplay & Story Trailer (`.mp4`):**
+  - Rendered and ready at `steam-release/OBJECT-404-Official-Trailer-1080p.mp4` (`1920×1080`, `30 fps`, `52.8s`, H.264 `yuv420p` + AAC `192 kbps`, scored with Mykola Lysenko's *Zaporozhian Cossack March* + synced NKVD rubber-stamp slams, iron-bar impacts & Geiger counter SFX) — drag and drop directly into **Steamworks → Edit Store Page → Trailers**!
+- **High-Stakes Trailer Beat Sheet:**
+  - `0:00–0:09`: **The Sharashka Trap & 99% Gambit** — Prisoner-physicist behind barbed wire: finish the bomb and arm a tyrant, or fail and vanish into the Gulag; stalling `Bimba-1` at `99.2%` readiness.
+  - `0:09–0:22`: **State Censorship, Wiretaps & Informant "Sova"** — Live black Glavlit censorship redaction bars slashing across intercepted samizdat & 1942 VOA/BBC transcripts (`[CENSORED • ARTICLE 58-10]`), climbing `ПІДОЗРА НКВС / SUSPICION` gauge, and Academician Krutov's Moscow raid.
+  - `0:22–0:31`: **2:00 AM Cellar Interrogation & 100% Kolyma Gulag Climax** — Glaring basement lamp interrogation under Article 58 (`96%`) escalating to `100% [ГУЛАГ • KOLYMA!]` with the 3:00 AM *Voronok* van, barred *Stolypin* prisoner railcar, and Siberian watchtower blizzard (`cg_kolyma_gulag.jpg`).
+  - `0:31–0:48`: **Defiance, 1775 Crypt Pact & Fragile Human Warmth** — Risking `+20%` NKVD Suspicion for Forbidden National Dress Night, secret pacts in the 1775 Cossack catacombs, candlelit *Sviatyi Vechir* resistance, and guarding 8 romance routes to *Ivana Kupala* & 12 distinct endings.
+  - `0:48–0:53`: **Call to Action** — *"OBJECT-404: Winter of Warm Hearts — Watch Every Word. Outwit the Gulag."*
 
 ---
 

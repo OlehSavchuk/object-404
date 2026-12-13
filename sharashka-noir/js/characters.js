@@ -462,6 +462,12 @@ window.CG_CATALOG = {
     title: "Spring Sunset Beneath the Blossoming Kalyna",
     img: "assets/cg/cg_kalyna_sunset_date.jpg",
     desc: "Snowy-white Ukrainian kalyna blossoms overhanging the golden sunset lake, two steaming tea glasses on an embroidered rushnyk, and quiet peace by the water."
+  },
+  cg_kolyma_gulag: {
+    id: "cg_kolyma_gulag",
+    title: "Article 58: 3:00 AM Voronok & Kolyma Gulag Echelon",
+    img: "assets/cg/cg_kolyma_gulag.jpg",
+    desc: "When NKVD Suspicion reaches 100%, a black Voronok van and barred Stolypin prisoner railcar carry Petro past Gulag searchlights and barbed wire into the howling Siberian blizzard."
   }
 };
 

@@ -1280,6 +1280,8 @@
           )
         },
         {
+          cg: "cg_kolyma_gulag",
+          sfx: "stamp",
           text: L(
             "На сірому світанку вздовж промерзлої східної колії стоїть нескінченна валка зелених ґратчастих «столипінських» вагонів у клубах білої пари. Повз захриплих вівчарок у тісні залізні клітки заганяють десятки мовчазних людей — київських інженерів, галицьких учителів, харківських студентів, карпатських селян — етапом на Владивосток і трюми Колими.",
             "At ash-grey dawn an endless string of green barred *Stolypin* prisoner railcars hisses frozen steam along the eastern track. Past lunging guard dogs, dozens of silent men—Kyiv engineers, Galician schoolteachers, Kharkiv students, Carpathian farmers—are herded into iron-grated cages bound for Vladivostok and the Kolyma hulls."
