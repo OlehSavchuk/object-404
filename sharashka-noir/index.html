@@ -110,7 +110,14 @@
 
     <!-- GAME STAGE -->
     <section id="game-screen" class="screen">
-      <!-- Top Status HUD -->
+      <!-- Android / Mobile Floating Dropdown Menu Trigger & Backdrop -->
+      <div id="mobile-menu-backdrop" class="mobile-menu-backdrop hidden"></div>
+      <button id="btn-mobile-menu" class="mobile-menu-toggle" type="button" aria-expanded="false" title="Menu">
+        <span id="ui-mobile-menu-lbl">☰ Меню ▾</span>
+        <span id="mobile-nkvd-dot" class="mobile-nkvd-dot hidden"></span>
+      </button>
+
+      <!-- Top Status HUD (Becomes Dropdown Menu Panel on Android & Mobile) -->
       <header id="hud-bar">
         <div class="hud-left">
           <span id="hud-season-pill" class="hud-season-pill" title="Season &amp; 28-Week Chronicle Progress">

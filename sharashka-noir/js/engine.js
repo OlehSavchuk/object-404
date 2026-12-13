@@ -456,6 +456,7 @@
     setTxt("btn-portal-flowchart", "btnPortalFlowchart");
     setTxt("btn-portal-credits", "btnPortalCredits");
     setTxt("btn-install-pwa", "btnInstallPwa");
+    updateMobileMenuLabel();
     setTxt("credits-modal-title", "creditsModalTitle");
     setTxt("btn-jukebox-fullscreen", "jukeboxFullscreen");
     setTxt("btn-jukebox-credits", "jukeboxCredits");
@@ -758,6 +759,8 @@
     const suspPrefix = state.suspicion >= 85 ? "⛓️ " : state.suspicion >= 65 ? "🚨 " : state.suspicion >= 45 ? "⚠️ " : "";
     el.valSuspicion.textContent = `${suspPrefix}${state.suspicion}%`;
     el.valSuspicion.classList.toggle("nkvd-danger-val", state.suspicion >= 65);
+    const mobDot = document.getElementById("mobile-nkvd-dot");
+    if (mobDot) mobDot.classList.toggle("hidden", state.suspicion < 55);
     if (el.gameScreen) {
       el.gameScreen.classList.toggle("nkvd-alert-warn", state.suspicion >= 55 && state.suspicion < 75);
       el.gameScreen.classList.toggle("nkvd-alert-danger", state.suspicion >= 75);
@@ -881,11 +884,86 @@
       });
   }
 
+  function applyStageStep(stepStage, step) {
+    if (!stepStage) return;
+    const incomingChars = new Set();
+    for (const val of Object.values(stepStage)) {
+      if (val && val.char && val.char !== "bolbochan") {
+        incomingChars.add(val.char);
+      }
+    }
+    // Clear any existing slot holding a character moving into a new slot (or any stale bolbochan slot)
+    ["left", "center", "right"].forEach((pos) => {
+      const cur = state.stage[pos];
+      if (cur && cur.char && (cur.char === "bolbochan" || incomingChars.has(cur.char))) {
+        if (!(pos in stepStage)) {
+          state.stage[pos] = null;
+        }
+      }
+    });
+    // Place characters into requested slots while routing "bolbochan" exclusively to #protag-box
+    const placed = new Set(["bolbochan"]);
+    ["center", "left", "right"].forEach((pos) => {
+      if (!(pos in stepStage)) return;
+      const val = stepStage[pos];
+      if (!val || !val.char) {
+        state.stage[pos] = null;
+        return;
+      }
+      if (val.char === "bolbochan") {
+        if (val.mood && !(step && step.protagMood)) state.protagMood = interpolateText(val.mood);
+        if (val.emote !== undefined && !(step && step.protagEmote !== undefined)) state.protagEmote = val.emote;
+        state.stage[pos] = null;
+        return;
+      }
+      if (placed.has(val.char)) {
+        state.stage[pos] = null;
+        return;
+      }
+      placed.add(val.char);
+      state.stage[pos] = val;
+    });
+    // Guarantee uniqueness across all 3 slots
+    const finalSeen = new Set(["bolbochan"]);
+    ["center", "left", "right"].forEach((pos) => {
+      const s = state.stage[pos];
+      if (!s || !s.char) return;
+      if (finalSeen.has(s.char)) {
+        state.stage[pos] = null;
+      } else {
+        finalSeen.add(s.char);
+      }
+    });
+  }
+
   function renderStage(activeSpeakerId) {
+    const protagBox = document.getElementById("protag-box");
+    if (protagBox) {
+      protagBox.classList.toggle("protag-speaking", activeSpeakerId === "bolbochan");
+    }
+    // Defensive deduplication across slots (even when loading older saves):
+    // prioritize activeSpeakerId's slot, then center, left, right, and never duplicate bolbochan on stage.
+    const chosenSlotForChar = new Map();
+    const order = ["center", "left", "right"];
+    order.forEach((pos) => {
+      const sd = state.stage[pos];
+      if (!sd || !sd.char || sd.char === "bolbochan") return;
+      if (!chosenSlotForChar.has(sd.char) || activeSpeakerId === sd.char) {
+        if (!chosenSlotForChar.has(sd.char)) {
+          chosenSlotForChar.set(sd.char, pos);
+        }
+      }
+    });
+
     ["left", "center", "right"].forEach((pos) => {
       const slotEl = el.slots[pos];
       const slotData = state.stage[pos];
-      if (!slotData || !slotData.char) {
+      if (
+        !slotData ||
+        !slotData.char ||
+        slotData.char === "bolbochan" ||
+        chosenSlotForChar.get(slotData.char) !== pos
+      ) {
         slotEl.classList.add("hidden");
         return;
       }
@@ -902,7 +980,7 @@
       }
       img.setAttribute("alt", charInfo.name);
       slotEl.querySelector(".char-caption").textContent = slotData.mood
-        ? `${charInfo.shortName} • ${slotData.mood}`
+        ? `${charInfo.shortName} • ${interpolateText(slotData.mood)}`
         : charInfo.shortName;
 
       const emoteEl = slotEl.querySelector(".char-emote");
@@ -1095,9 +1173,7 @@
     if (step.chapter) state.chapter = interpolateText(step.chapter);
     if (step.clearStage) state.stage = { left: null, center: null, right: null };
     if (step.stage) {
-      for (const [pos, val] of Object.entries(step.stage)) {
-        state.stage[pos] = val;
-      }
+      applyStageStep(step.stage, step);
     }
     if (step.protagMood) state.protagMood = step.protagMood;
     if (step.protagEmote !== undefined) state.protagEmote = step.protagEmote;
@@ -2113,12 +2189,67 @@
     el.codexModal.classList.remove("hidden");
   });
 
+  let mobileMenuOpen = false;
+  const hudBarEl = document.getElementById("hud-bar");
+  const btnMobileMenu = document.getElementById("btn-mobile-menu");
+  const mobileBackdropEl = document.getElementById("mobile-menu-backdrop");
+
+  if (typeof window !== "undefined" && window.ANDROID_BRIDGE) {
+    document.body.classList.add("android-mode");
+  }
+
+  function updateMobileMenuLabel() {
+    const lbl = document.getElementById("ui-mobile-menu-lbl");
+    if (lbl) {
+      lbl.textContent = mobileMenuOpen ? tUI("mobileMenuClose") : tUI("mobileMenuOpen");
+    }
+    if (btnMobileMenu) {
+      btnMobileMenu.setAttribute("aria-expanded", mobileMenuOpen ? "true" : "false");
+      btnMobileMenu.classList.toggle("open", mobileMenuOpen);
+    }
+  }
+
+  function setMobileMenuOpen(open) {
+    mobileMenuOpen = !!open;
+    if (hudBarEl) hudBarEl.classList.toggle("mobile-dropdown-open", mobileMenuOpen);
+    if (mobileBackdropEl) mobileBackdropEl.classList.toggle("hidden", !mobileMenuOpen);
+    updateMobileMenuLabel();
+  }
+
+  if (btnMobileMenu) {
+    btnMobileMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.vibrate) {
+        try { window.ANDROID_BRIDGE.vibrate(10); } catch (_) {}
+      }
+      setMobileMenuOpen(!mobileMenuOpen);
+    });
+  }
+  if (mobileBackdropEl) {
+    mobileBackdropEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMobileMenuOpen(false);
+    });
+  }
+  if (hudBarEl) {
+    hudBarEl.addEventListener("click", (e) => {
+      const clickedAction = e.target.closest(".hud-btn, .interactive-pill");
+      if (!clickedAction) return;
+      const keepOpenIds = new Set(["btn-lang-hud", "btn-audio"]);
+      if (!keepOpenIds.has(clickedAction.id)) {
+        setMobileMenuOpen(false);
+      }
+    });
+  }
+
   el.dialogueBox.addEventListener("click", advanceDialogue);
 
   // Allow clicking anywhere on the open stage/CG area (outside HUD/drawers/choices) to advance dialogue smoothly
   el.gameScreen.addEventListener("click", (e) => {
     if (
       e.target.closest("#hud-bar") ||
+      e.target.closest("#btn-mobile-menu") ||
+      e.target.closest("#mobile-menu-backdrop") ||
       e.target.closest("#affection-drawer") ||
       e.target.closest("#item-showcase") ||
       e.target.closest("#choice-overlay") ||
@@ -2204,7 +2335,9 @@
 
   function setUiHidden(hidden) {
     uiHidden = !!hidden;
+    if (uiHidden) setMobileMenuOpen(false);
     el.gameScreen.classList.toggle("ui-hidden-mode", uiHidden);
+    if (btnMobileMenu) btnMobileMenu.classList.toggle("hidden", uiHidden);
     if (el.restoreUiBtn) {
       el.restoreUiBtn.classList.toggle("hidden", !uiHidden);
     }
@@ -2662,6 +2795,10 @@
 
   // Android Hardware / Edge-Swipe Back Handler
   window.triggerAndroidBack = function () {
+    if (mobileMenuOpen) {
+      setMobileMenuOpen(false);
+      return "handled";
+    }
     if (!el.lightboxModal.classList.contains("hidden")) {
       el.lightboxModal.classList.add("hidden");
       return "handled";
@@ -2765,6 +2902,8 @@
     if (!e.changedTouches || e.changedTouches.length !== 1) return;
     if (
       e.target.closest("#hud-bar") ||
+      e.target.closest("#btn-mobile-menu") ||
+      e.target.closest("#mobile-menu-backdrop") ||
       e.target.closest("#affection-drawer") ||
       e.target.closest("#choice-overlay") ||
       e.target.closest(".modal-backdrop")
