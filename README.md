@@ -1,19 +1,21 @@
 # ☢️ OBJECT-404: Моя ядерна Бімба не може бути такою милою!
 ### *My Nuclear Bimba Can't Be This Cute!* — Complete Bilingual (`🇺🇦 УКР` / `🇬🇧 ENG`) 2D Visual Novel & 3D WebGL Editions
 
-![OBJECT-404 Cover Art](sharashka-vn/assets/cg/cover_art.jpg)
+![OBJECT-404 Cover Art](sharashka-noir/assets/cg/cover_art.jpg)
 
-A four-season historical romantic comedy-thriller (**Autumn 1943 – Summer 1944**) set inside a secret Ural monastery laboratory (**Object-404**) and neighboring Closed Town **Zarechny-404**—playable in your browser in **both 2D Visual Novel and walkable 3D WebGL editions**, with instant live switching between **Ukrainian (`🇺🇦 УКР`)** and **English (`🇬🇧 ENG`)**.
+A four-season historical romantic comedy-thriller (**Autumn 1943 – Summer 1944**) set inside a secret Ural monastery laboratory (**Object-404**) and neighboring Closed Town **Zarechny-404**—available on **Web / Offline Android PWA**, **Native Android (`.apk` & Google Play `.aab`)**, and **Standalone Steam Desktop (`.exe` / `.AppImage`)**, with instant live switching between **Ukrainian (`🇺🇦 УКР`)** and **English (`🇬🇧 ENG`)**.
 
 ---
 
-## 🎮 Play Online Right Now
+## 🎮 Play Online & Platform Releases
 
-| Edition | Live Netlify Link | Folder in Repo |
+| Edition / Platform | Link / Build Pipeline | Folder in Repo |
 | :--- | :--- | :--- |
-| **🕯️ Winter of Warm Hearts (Director's Cut)** | [https://sharashka-winter.netlify.app](https://sharashka-winter.netlify.app) | [`./sharashka-noir/`](./sharashka-noir/) |
-| **📖 2D Visual Novel Edition** | [https://sharashka-vn.netlify.app](https://sharashka-vn.netlify.app) | [`./sharashka-vn/`](./sharashka-vn/) |
-| **🧊 3D First/Third-Person WebGL Edition** | [https://sharashka-3d.netlify.app](https://sharashka-3d.netlify.app) | [`./sharashka-3d/`](./sharashka-3d/) |
+| **🕯️ Winter of Warm Hearts (Director's Cut — Web & Android PWA)** | [https://olehsavchuk.github.io/object-404/sharashka-noir/](https://olehsavchuk.github.io/object-404/sharashka-noir/) | [`./sharashka-noir/`](./sharashka-noir/) |
+| **📱 Native Android Release (`.apk` + Google Play `.aab`, API 35)** | GitHub Actions: `Build Android APK & Google Play App Bundle (.aab)` | [`./android-app/`](./android-app/) & [`./android-release/`](./android-release/) |
+| **🚀 Standalone Steam Desktop (`.exe` + `.AppImage`)** | GitHub Actions: `Build Standalone Steam Desktop Apps` | [`./steam-app/`](./steam-app/) & [`./steam-release/`](./steam-release/) |
+| **📖 Classic 2D Visual Novel Edition** | [https://olehsavchuk.github.io/object-404/sharashka-vn/](https://olehsavchuk.github.io/object-404/sharashka-vn/) | [`./sharashka-vn/`](./sharashka-vn/) |
+| **🧊 3D First/Third-Person WebGL Edition** | [https://olehsavchuk.github.io/object-404/sharashka-3d/](https://olehsavchuk.github.io/object-404/sharashka-3d/) | [`./sharashka-3d/`](./sharashka-3d/) |
 
 ---
 
@@ -30,12 +32,12 @@ You play as **Dr. Petro "Bolbochan"**, a sharp-tongued, mustache-twirling Ukrain
 
 ---
 
-## ✨ Key Features Across Both Editions
+## ✨ Flagship Director's Cut Highlights (`sharashka-noir/`)
 
-- **428 Branching Scenes (~242,000 Bilingual Words):** Full Ukrainian (`🇺🇦`) and English (`🇬🇧`) script with instant mid-line language toggling (`L`).
-- **Four Seasons & Ukrainian Cultural Milestones:** October Zubov Inspection, November Holiday Parade, secret **Sviatyi Vechir** (12-dish Ukrainian Christmas Eve supper & *Shchedryk*), **January Moscow Sabotage Audit** (where heroines `< 45💗` can be pressured against you while `>= 45💗` allies counter-sabotage Krutov!), **Maslianytsia**, **Summer Chusovaya River** transfer, **Cedar Steam Banya**, and jumping the **Ivana Kupala** bonfire into **7 distinct endings**.
-- **16 Illustrated Samizdat Historical Codex Entries:** Covering Colonel Petro Bolbochan, Academician Mykhailo Kravchuk, the 1932–33 Holodomor, Kharkiv's *Slovo* House & Executed Renaissance, 1775 Zaporozhian Sich exiles, *Sviatyi Vechir*, *Ivana Kupala*, and X-ray *"ribs"* jazz records.
-- **Standalone Zero-Build Web Architecture:** Pure HTML5/CSS3/JS (+ bundled offline `Three.js r160` in `sharashka-3d`)—runs directly from `index.html` or `./play.sh` with zero external dependencies!
+- **904 Interconnected Scenes (~555,000 Bilingual Words — ~296k EN / ~259k UK):** 10–15+ hours of full light-novel storytelling across 28 serialized weeks, with instant mid-sentence Ukrainian/English toggling (`L`).
+- **8 Full Romance Routes + 12 Endings:** Major Valeria Voronova, Dr. Sofiya Vyshnevska, Sgt. Darya Gromova, Marta "Frau Blitz" Lindemann, Klava Zaitseva, Nino Kipiani, Aspirant Gena Pyatakov, and Dr. Rajesh Chatterjee—each with 6 deep chapters, 11 bespoke Sunday town/river/Kalyna sunset dates (88 bespoke dates total), and exclusive 100💗 Heart-Bond CGs.
+- **Tactical NKVD Surveillance, Interactive Map & Lab Drills:** Watch every word around informants, clash with Academician Krutov, redeem Agent "Sova", balance `Bimba-1` at `99.2%`, spot Gena's bilingual chalkboard math blunders, tune 1942 VOA/BBC shortwave broadcasts, and explore 26 illustrated Samizdat Historical Wiki articles.
+- **Steam & Android Ready:** 16 Steamworks achievements, controller/Steam Deck 2D grid support, Android touch gestures & haptics, portable `.json` save export/import across PC, Web, and Android, and 1-click GitHub Actions builders for Windows, Linux, and Android (`.apk` + Google Play `.aab`).
 
 ---
 

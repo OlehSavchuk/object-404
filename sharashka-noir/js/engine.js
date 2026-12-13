@@ -455,6 +455,7 @@
     setTxt("btn-flowchart-hud", "hudFlowchart");
     setTxt("btn-portal-flowchart", "btnPortalFlowchart");
     setTxt("btn-portal-credits", "btnPortalCredits");
+    setTxt("btn-install-pwa", "btnInstallPwa");
     setTxt("credits-modal-title", "creditsModalTitle");
     setTxt("btn-jukebox-fullscreen", "jukeboxFullscreen");
     setTxt("btn-jukebox-credits", "jukeboxCredits");
@@ -1330,6 +1331,9 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         window.audio.sfxChoice();
+        if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.vibrate) {
+          try { window.ANDROID_BRIDGE.vibrate(14); } catch (_) {}
+        }
         markChoiceSeen(state.sceneId, origIdx);
         el.choiceOverlay.classList.add("hidden");
         activeChoiceButtons = [];
@@ -1575,7 +1579,16 @@
   const ALL_SLOT_IDS = ["autosave", "1", "2", "3", "4", "5", "cp_winter", "cp_jan", "cp_summer", "cp_kupala"];
 
   function downloadJsonFile(filename, payloadObj) {
-    const blob = new Blob([JSON.stringify(payloadObj, null, 2)], { type: "application/json" });
+    const jsonText = JSON.stringify(payloadObj, null, 2);
+    if (window.ANDROID_BRIDGE && typeof window.ANDROID_BRIDGE.exportSaveJson === "function") {
+      try {
+        window.ANDROID_BRIDGE.exportSaveJson(filename, jsonText);
+        return;
+      } catch (err) {
+        console.warn("ANDROID_BRIDGE export fallback:", err);
+      }
+    }
+    const blob = new Blob([jsonText], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -2640,6 +2653,164 @@
       saveSlot("1");
     }
   });
+
+  // Android Hardware / Edge-Swipe Back Handler
+  window.triggerAndroidBack = function () {
+    if (!el.lightboxModal.classList.contains("hidden")) {
+      el.lightboxModal.classList.add("hidden");
+      return "handled";
+    }
+    const modals = [
+      "save-modal", "gallery-modal", "history-modal", "codex-modal",
+      "jukebox-modal", "minigame-modal", "map-modal", "flowchart-modal",
+      "credits-modal", "demo-end-modal"
+    ];
+    for (const mid of modals) {
+      const m = document.getElementById(mid);
+      if (m && !m.classList.contains("hidden")) {
+        m.classList.add("hidden");
+        return "handled";
+      }
+    }
+    if (!el.affDrawer.classList.contains("hidden")) {
+      el.affDrawer.classList.add("hidden");
+      return "handled";
+    }
+    if (uiHidden) {
+      setUiHidden(false);
+      return "handled";
+    }
+    if (el.gameScreen.classList.contains("active")) {
+      renderSaveModal();
+      el.saveModal.classList.remove("hidden");
+      return "handled";
+    }
+    return "exit";
+  };
+
+  // Android / Mobile Touch Gestures (Swipe-Right Rollback, Swipe-Up Log, 2-Finger Hide-UI, Long-Press Skip)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
+  let touchHoldTimer = null;
+  let touchHoldSkipping = false;
+  let twoFingerTap = false;
+
+  el.gameScreen.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 2) {
+        twoFingerTap = true;
+        clearTimeout(touchHoldTimer);
+        return;
+      }
+      if (e.touches.length !== 1) return;
+      twoFingerTap = false;
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchStartTime = Date.now();
+      if (
+        e.target.closest("#dialogue-box") &&
+        el.choiceOverlay.classList.contains("hidden")
+      ) {
+        touchHoldTimer = setTimeout(() => {
+          touchHoldSkipping = true;
+          skipMode = true;
+          document.getElementById("btn-skip").classList.add("active");
+          if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.vibrate) {
+            try { window.ANDROID_BRIDGE.vibrate(18); } catch (_) {}
+          }
+          advanceDialogue();
+        }, 480);
+      }
+    },
+    { passive: true }
+  );
+
+  el.gameScreen.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!touchHoldTimer || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > 18) {
+        clearTimeout(touchHoldTimer);
+        touchHoldTimer = null;
+      }
+    },
+    { passive: true }
+  );
+
+  const finishTouchGesture = (e) => {
+    clearTimeout(touchHoldTimer);
+    touchHoldTimer = null;
+    if (touchHoldSkipping) {
+      touchHoldSkipping = false;
+      skipMode = false;
+      clearTimeout(autoTimer);
+      document.getElementById("btn-skip").classList.remove("active");
+      return;
+    }
+    if (twoFingerTap && e.touches.length === 0 && Date.now() - touchStartTime < 420) {
+      twoFingerTap = false;
+      setUiHidden(!uiHidden);
+      return;
+    }
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+    if (
+      e.target.closest("#hud-bar") ||
+      e.target.closest("#affection-drawer") ||
+      e.target.closest("#choice-overlay") ||
+      e.target.closest(".modal-backdrop")
+    ) {
+      return;
+    }
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    const dt = Date.now() - touchStartTime;
+    if (dt < 550 && dx > 72 && Math.abs(dy) < 48 && el.choiceOverlay.classList.contains("hidden")) {
+      stepBack();
+    } else if (dt < 550 && dy < -72 && Math.abs(dx) < 48 && el.choiceOverlay.classList.contains("hidden") && !e.target.closest("#dialogue-text")) {
+      renderHistoryModal();
+      el.historyModal.classList.remove("hidden");
+    }
+  };
+  el.gameScreen.addEventListener("touchend", finishTouchGesture, { passive: true });
+  el.gameScreen.addEventListener("touchcancel", finishTouchGesture, { passive: true });
+
+  // PWA Service Worker & Android Chrome "Install App" Prompt
+  let deferredPwaPrompt = null;
+  const installPwaBtn = document.getElementById("btn-install-pwa");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    if (window.ANDROID_BRIDGE || window.DESKTOP_BRIDGE) return;
+    e.preventDefault();
+    deferredPwaPrompt = e;
+    if (installPwaBtn) installPwaBtn.classList.remove("hidden");
+  });
+  if (installPwaBtn) {
+    installPwaBtn.addEventListener("click", async () => {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      try {
+        await deferredPwaPrompt.userChoice;
+      } catch (_) {}
+      deferredPwaPrompt = null;
+      installPwaBtn.classList.add("hidden");
+    });
+  }
+  if (
+    "serviceWorker" in navigator &&
+    !window.ANDROID_BRIDGE &&
+    !window.DESKTOP_BRIDGE &&
+    window.location &&
+    (window.location.protocol === "https:" || window.location.hostname === "localhost") &&
+    window.location.hostname !== "appassets.androidplatform.net"
+  ) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 
   el.bgA.style.backgroundImage = "url('assets/bg/lab.jpg')";
   el.bgA.classList.add("visible");

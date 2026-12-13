@@ -1,0 +1,89 @@
+name: Build Android APK & Google Play App Bundle (.aab)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_demo:
+        description: "Also build Free 4-Week Android Demo APK? (true/false)"
+        required: false
+        default: "true"
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK (API 35)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android Platform 35 & Build-Tools 35.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Prepare Release Keystore (From GitHub Secrets or Auto-Generated Sideload Key)
+        working-directory: android-app
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "Using production Google Play upload keystore from GitHub Secrets..."
+            echo "$KS_B64" | base64 --decode > release-keystore.jks
+            printf 'storeFile=release-keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$KS_PASS" "$KEY_ALIAS" "${KEY_PASS:-$KS_PASS}" > keystore.properties
+          else
+            echo "No custom keystore secrets configured — generating signed standalone APK/AAB keystore..."
+            keytool -genkeypair -v \
+              -keystore release-keystore.jks \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias object404 \
+              -storepass object404pass \
+              -keypass object404pass \
+              -dname "CN=Oleh Savchuk, OU=GameDev, O=Object404, L=Kyiv, C=UA"
+            printf 'storeFile=release-keystore.jks\nstorePassword=object404pass\nkeyAlias=object404\nkeyPassword=object404pass\n' > keystore.properties
+          fi
+
+      - name: Build Signed Full APK, Google Play AAB & Demo APK
+        working-directory: android-app
+        run: |
+          TASKS="assembleFullRelease bundleFullRelease"
+          if [ "${{ inputs.build_demo }}" != "false" ]; then
+            TASKS="$TASKS assembleDemoRelease"
+          fi
+          gradle --no-daemon $TASKS
+
+      - name: Collect Signed APK & AAB Release Files
+        run: |
+          mkdir -p dist-android
+          cp android-app/app/build/outputs/apk/full/release/*.apk dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk
+          cp android-app/app/build/outputs/bundle/fullRelease/*.aab dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore.aab
+          if ls android-app/app/build/outputs/apk/demo/release/*.apk >/dev/null 2>&1; then
+            cp android-app/app/build/outputs/apk/demo/release/*.apk dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-demo.apk
+          fi
+          cp android-release/store-assets/*.png dist-android/
+          ls -lh dist-android/
+
+      - name: Upload Android Release Artifacts (.apk + Google Play .aab + Store Graphics)
+        uses: actions/upload-artifact@v4
+        with:
+          name: object404-android-release
+          path: dist-android/*

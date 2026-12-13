@@ -4,9 +4,10 @@
   const L = (uk, en) => (window.LANG === "uk" ? uk : en);
 
   window.STEAM_DEMO_MODE =
-    typeof window !== "undefined" &&
-    window.location &&
-    new URLSearchParams(window.location.search).get("demo") === "1";
+    (typeof window !== "undefined" &&
+      window.location &&
+      new URLSearchParams(window.location.search).get("demo") === "1") ||
+    !!(typeof window !== "undefined" && window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.isDemo && window.ANDROID_BRIDGE.isDemo());
 
   const ACHIEVEMENTS = {
     ACH_ZUBOV_PUMPKIN: { uk: "Гарбузовий атом", en: "Soviet Pumpkin Atom" },
@@ -48,6 +49,9 @@
       if (window.DESKTOP_BRIDGE && window.DESKTOP_BRIDGE.unlockAchievement) {
         try { window.DESKTOP_BRIDGE.unlockAchievement(id); } catch (_) {}
       }
+      if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.vibrate) {
+        try { window.ANDROID_BRIDGE.vibrate(28); } catch (_) {}
+      }
       if (typeof toastFn === "function") {
         const meta = ACHIEVEMENTS[id];
         toastFn(`🏆 ${L("Досягнення", "Achievement")}: ${L(meta.uk, meta.en)}`, "#ffd166");
@@ -57,6 +61,10 @@
     toggleFullscreen() {
       if (window.DESKTOP_BRIDGE && window.DESKTOP_BRIDGE.toggleFullscreen) {
         window.DESKTOP_BRIDGE.toggleFullscreen();
+        return;
+      }
+      if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.toggleImmersive) {
+        window.ANDROID_BRIDGE.toggleImmersive();
         return;
       }
       if (!document.fullscreenElement) {

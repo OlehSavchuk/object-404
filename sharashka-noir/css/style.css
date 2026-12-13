@@ -34,7 +34,9 @@ html, body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ANIMATED LIVING BACKGROUND LAYERS */
@@ -2519,5 +2521,182 @@ kbd {
   }
   .char-portrait-wrap {
     width: clamp(175px, 18.5vw, 250px);
+  }
+}
+
+/* ANDROID & MOBILE TOUCHSCREEN OPTIMIZATION (LANDSCAPE & PORTRAIT PHONES) */
+#hud-bar {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+  padding-top: max(6px, env(safe-area-inset-top));
+}
+
+#dialogue-dock {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 960px) {
+  .hud-stats {
+    display: flex !important;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .hud-stats::-webkit-scrollbar,
+  .hud-controls::-webkit-scrollbar,
+  #hud-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .hud-controls {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+}
+
+/* Landscape Smartphone Mode (e.g. Android 800x360 .. 940x440) */
+@media (max-height: 520px) and (orientation: landscape) {
+  #title-screen {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  }
+  .login-portal {
+    grid-template-columns: 0.95fr 1.15fr;
+    min-height: auto;
+    max-height: none;
+  }
+  .portal-art-overlay {
+    padding: 14px 16px;
+  }
+  .portal-login-pane {
+    padding: 12px 16px;
+  }
+  #hud-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+    scrollbar-width: none;
+  }
+  .hud-left, .hud-stats, .hud-controls {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+  .hud-location {
+    display: none;
+  }
+  .hud-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  #stage-characters {
+    padding: 4px 18px 2px;
+    gap: 12px;
+  }
+  .char-portrait-wrap {
+    width: clamp(104px, 14.5vw, 152px);
+  }
+  .char-caption {
+    font-size: 0.62rem;
+    padding: 1px 7px;
+  }
+  #dialogue-dock {
+    height: 118px;
+    gap: 8px;
+    padding: 0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  #protag-box {
+    width: 82px;
+    padding: 4px;
+  }
+  .protag-name { font-size: 0.62rem; }
+  .protag-mood { font-size: 0.58rem; }
+  #dialogue-box {
+    padding: 13px 16px 10px;
+  }
+  #speaker-banner {
+    top: -12px;
+    padding: 2px 10px;
+  }
+  #speaker-name { font-size: 0.82rem; }
+  #speaker-title { font-size: 0.64rem; }
+  #dialogue-text {
+    font-size: 0.9rem;
+    line-height: 1.42;
+  }
+  #choice-overlay {
+    inset: 38px 0 120px 0;
+    padding: 6px max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left));
+  }
+  .choice-prompt {
+    font-size: 0.72rem;
+    padding: 3px 12px;
+    margin-bottom: 6px;
+  }
+  .choice-btn {
+    padding: 8px 13px;
+    font-size: 0.84rem;
+  }
+  #choice-list.choice-visual-grid {
+    grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+    max-height: 100%;
+    gap: 7px;
+  }
+  .choice-card-media {
+    height: 74px;
+  }
+  .choice-card-title { font-size: 0.75rem; }
+  .choice-card-sub { font-size: 0.65rem; }
+  .item-showcase {
+    width: 145px;
+    top: 42px;
+    right: max(12px, env(safe-area-inset-right));
+    padding: 6px;
+  }
+  .modal-backdrop {
+    padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  }
+  .modal-card {
+    max-height: 93dvh;
+    padding: 12px 16px;
+  }
+  .modal-header {
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+  }
+  .map-canvas {
+    min-height: 215px;
+  }
+  .map-pin-img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Portrait Smartphone Mode (e.g. Android 360x800 .. 430x932) */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hud-location {
+    display: none;
+  }
+  #choice-list.choice-visual-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-height: 56dvh;
+  }
+  .choice-card-media {
+    height: 96px;
+  }
+  .hud-btn {
+    min-height: 32px;
+    white-space: nowrap;
+  }
+  .map-canvas {
+    aspect-ratio: 4 / 3.2;
+    min-height: 290px;
   }
 }
