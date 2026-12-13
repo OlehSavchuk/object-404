@@ -3,6 +3,79 @@
 (function () {
   const CALLSIGN_KEY = "object404_active_callsign";
   const LANG_KEY = "object404_active_lang";
+  const FONT_SIZE_KEY = "object404_font_size";
+  const FONT_SCALE_MAP = { compact: "0.9", normal: "1", large: "1.16", xlarge: "1.32" };
+
+  // Native Android File-Backed Save Mirroring & Google Drive Auto-Backup Restore
+  let nativeBackupTimer = null;
+  function hasAnyLocalSaveKey() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.startsWith("obj404_p_") && k.includes("_save_")) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function restoreNativeAndroidBackupIfNeeded() {
+    if (!window.ANDROID_BRIDGE || typeof window.ANDROID_BRIDGE.readNativeBackup !== "function") return;
+    if (hasAnyLocalSaveKey()) return;
+    try {
+      const raw = window.ANDROID_BRIDGE.readNativeBackup();
+      if (!raw) return;
+      const parsed = JSON.parse(String(raw));
+      const entries = parsed && parsed.entries;
+      if (!entries || typeof entries !== "object") return;
+      for (const [k, v] of Object.entries(entries)) {
+        if ((k.startsWith("obj404_") || k.startsWith("object404_")) && typeof v === "string") {
+          localStorage.setItem(k, v);
+        }
+      }
+    } catch (err) {
+      console.warn("Native Android backup restore skipped:", err);
+    }
+  }
+  restoreNativeAndroidBackupIfNeeded();
+
+  function flushNativeAndroidBackupNow() {
+    if (!window.ANDROID_BRIDGE || typeof window.ANDROID_BRIDGE.writeNativeBackup !== "function") return;
+    try {
+      const entries = {};
+      let count = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.startsWith("obj404_") || k.startsWith("object404_")) {
+          const val = localStorage.getItem(k);
+          if (typeof val === "string") {
+            entries[k] = val;
+            count++;
+          }
+        }
+      }
+      if (count > 0) {
+        window.ANDROID_BRIDGE.writeNativeBackup(
+          JSON.stringify({
+            format: "object404-native-backup-v1",
+            updatedAt: new Date().toISOString(),
+            entries
+          })
+        );
+      }
+    } catch (err) {
+      console.warn("Native Android backup sync failed:", err);
+    }
+  }
+
+  window.syncNativeAndroidBackup = function (immediate = false) {
+    if (!window.ANDROID_BRIDGE || typeof window.ANDROID_BRIDGE.writeNativeBackup !== "function") return;
+    clearTimeout(nativeBackupTimer);
+    if (immediate) {
+      flushNativeAndroidBackupNow();
+    } else {
+      nativeBackupTimer = setTimeout(flushNativeAndroidBackupNow, 320);
+    }
+  };
 
   window.LANG = localStorage.getItem(LANG_KEY) || "uk";
   const isUk = () => window.LANG === "uk";
@@ -131,6 +204,18 @@
   let particleType = "cherenkov";
   let activeChoiceButtons = [];
   let textSpeed = localStorage.getItem("object404_text_speed") || "normal";
+  let fontSizeMode = localStorage.getItem(FONT_SIZE_KEY) || "normal";
+  if (!FONT_SCALE_MAP[fontSizeMode]) fontSizeMode = "normal";
+
+  function applyFontSize(mode) {
+    fontSizeMode = FONT_SCALE_MAP[mode] ? mode : "normal";
+    document.documentElement.style.setProperty("--dlg-font-scale", FONT_SCALE_MAP[fontSizeMode]);
+    document.querySelectorAll(".fontsize-pill[data-fontsize]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.fontsize === fontSizeMode);
+    });
+  }
+  applyFontSize(fontSizeMode);
+
   let uiHidden = false;
   let rollbackStack = [];
   const EXPRESSION_HEROES = new Set(["valeria", "sofiya", "darya", "marta", "klava", "nino", "gena", "rajesh", "bubnov"]);
@@ -398,6 +483,7 @@
       arr.push(id);
       localStorage.setItem(storagePrefix() + suffix, JSON.stringify(arr));
       refreshPortalProfile();
+      window.syncNativeAndroidBackup();
       return true;
     }
     return false;
@@ -476,15 +562,24 @@
     setTxt("jukebox-modal-title", "jukeboxModalTitle");
     setTxt("ui-jukebox-vol", "jukeboxVolume");
     setTxt("ui-jukebox-speed", "jukeboxSpeed");
+    setTxt("ui-jukebox-fontsize", "jukeboxFontSize");
     setTxt("btn-restore-ui", "restoreUiLabel");
     document.title = tUI("docTitle");
-    document.querySelectorAll(".speed-pill").forEach((b) => {
+    document.querySelectorAll(".speed-pill[data-speed]").forEach((b) => {
       const sp = b.dataset.speed;
       if (sp === "slow") b.textContent = tUI("speedSlow");
       else if (sp === "normal") b.textContent = tUI("speedNormal");
       else if (sp === "fast") b.textContent = tUI("speedFast");
       else if (sp === "instant") b.textContent = tUI("speedInstant");
       b.classList.toggle("active", sp === textSpeed);
+    });
+    document.querySelectorAll(".fontsize-pill[data-fontsize]").forEach((b) => {
+      const fs = b.dataset.fontsize;
+      if (fs === "compact") b.textContent = tUI("fontCompact");
+      else if (fs === "normal") b.textContent = tUI("fontNormal");
+      else if (fs === "large") b.textContent = tUI("fontLarge");
+      else if (fs === "xlarge") b.textContent = tUI("fontXLarge");
+      b.classList.toggle("active", fs === fontSizeMode);
     });
     document.getElementById("btn-audio").textContent = window.audio.enabled ? tUI("hudAudioOn") : tUI("hudAudioOff");
     setTxt("ui-drawer-title", "drawerTitle");
@@ -516,6 +611,7 @@
     window.audio.init();
     window.audio.sfxChoice();
     applyLanguageUI();
+    window.syncNativeAndroidBackup();
     showToast(isUk() ? "🇺🇦 Мову змінено: Українська" : "🇬🇧 Language switched: English", "#ffd166");
   }
 
@@ -1437,6 +1533,7 @@
 
   function jumpToScene(sceneId) {
     if (window.STEAM_DEMO_MODE && state.week >= 5 && sceneId === "week_weekday_hub") {
+      saveSlot("autosave", true);
       if (window.showSteamDemoEndModal) window.showSteamDemoEndModal();
       return;
     }
@@ -1522,6 +1619,29 @@
     el.endingModal.classList.remove("hidden");
   }
 
+  window.onAndroidFullUnlock = function (silent = false) {
+    window.STEAM_DEMO_MODE = false;
+    const demoModal = document.getElementById("demo-end-modal");
+    const wasAtGate = !!(demoModal && !demoModal.classList.contains("hidden"));
+    if (demoModal) demoModal.classList.add("hidden");
+    if (!silent) {
+      window.audio.sfxStamp();
+      showToast(
+        isUk()
+          ? "🔓 Повну кампанію Об'єкта-404 (28 тижнів) відкрито назавжди!"
+          : "🔓 Full 28-Week Object-404 Campaign Permanently Unlocked!",
+        "#2ed573"
+      );
+    }
+    if (wasAtGate && el.gameScreen.classList.contains("active") && (state.week || 1) >= 5) {
+      jumpToScene("week_weekday_hub");
+    }
+  };
+
+  window.onAndroidIapMessage = function (ukMsg, enMsg, color) {
+    showToast(isUk() ? ukMsg : enMsg, color || "#ffd166");
+  };
+
   // Automatic Season Checkpoints so players can replay any route easily!
   window.saveSeasonCheckpoint = function (cpId, label) {
     const payload = {
@@ -1531,6 +1651,7 @@
       preview: fullLineText.slice(0, 72) + (fullLineText.length > 72 ? "…" : "")
     };
     localStorage.setItem(storagePrefix() + "save_" + cpId, JSON.stringify(payload));
+    window.syncNativeAndroidBackup();
   };
 
   function saveSlot(slotId, silent = false) {
@@ -1541,6 +1662,7 @@
     };
     localStorage.setItem(storagePrefix() + "save_" + slotId, JSON.stringify(payload));
     refreshPortalProfile();
+    window.syncNativeAndroidBackup();
     if (!silent) {
       window.audio.sfxStamp();
       showToast(`💾 ${isUk() ? "Збережено у слот" : "Saved to Slot"} ${slotId.toUpperCase()}`, "#2ed573");
@@ -1777,6 +1899,7 @@
           });
         }
         refreshPortalProfile();
+        window.syncNativeAndroidBackup(true);
         if (!el.saveModal.classList.contains("hidden")) {
           renderSaveModal();
         }
@@ -1864,8 +1987,7 @@
 
     el.galleryContent.querySelectorAll("[data-zoom]").forEach((tile) => {
       tile.addEventListener("click", () => {
-        el.lightboxImg.src = tile.dataset.zoom;
-        el.lightboxModal.classList.remove("hidden");
+        openLightbox(tile.dataset.zoom);
       });
     });
   }
@@ -2017,8 +2139,7 @@
     gridMount.innerHTML = html;
     gridMount.querySelectorAll("[data-zoom]").forEach((img) => {
       img.addEventListener("click", () => {
-        el.lightboxImg.src = img.dataset.zoom;
-        el.lightboxModal.classList.remove("hidden");
+        openLightbox(img.dataset.zoom);
       });
     });
   }
@@ -2130,11 +2251,214 @@
     el.itemShowcase.classList.add("hidden");
   });
 
+  // Interactive Pinch-to-Zoom, Drag-Pan & Double-Tap Lightbox Controller
+  let lbScale = 1;
+  let lbPanX = 0;
+  let lbPanY = 0;
+  let lbMoved = false;
+
+  function applyLightboxTransform() {
+    if (!el.lightboxImg) return;
+    lbScale = Math.max(1, Math.min(4, lbScale));
+    if (lbScale <= 1.01) {
+      lbScale = 1;
+      lbPanX = 0;
+      lbPanY = 0;
+    } else {
+      const maxX = (window.innerWidth * (lbScale - 1)) / 2;
+      const maxY = (window.innerHeight * (lbScale - 1)) / 2;
+      lbPanX = Math.max(-maxX, Math.min(maxX, lbPanX));
+      lbPanY = Math.max(-maxY, Math.min(maxY, lbPanY));
+    }
+    el.lightboxImg.style.transform = `translate3d(${lbPanX.toFixed(1)}px, ${lbPanY.toFixed(1)}px, 0) scale(${lbScale.toFixed(3)})`;
+    const resetBtn = document.getElementById("lightbox-zoom-reset");
+    if (resetBtn) resetBtn.textContent = `${Math.round(lbScale * 100)}%`;
+    const vp = document.getElementById("lightbox-viewport");
+    if (vp) vp.classList.toggle("is-zoomed", lbScale > 1.01);
+  }
+
+  function openLightbox(src) {
+    if (!src || !el.lightboxImg || !el.lightboxModal) return;
+    lbScale = 1;
+    lbPanX = 0;
+    lbPanY = 0;
+    lbMoved = false;
+    el.lightboxImg.src = src;
+    applyLightboxTransform();
+    el.lightboxModal.classList.remove("hidden");
+  }
+
+  (function wireLightboxZoom() {
+    const vp = document.getElementById("lightbox-viewport");
+    const btnIn = document.getElementById("lightbox-zoom-in");
+    const btnOut = document.getElementById("lightbox-zoom-out");
+    const btnReset = document.getElementById("lightbox-zoom-reset");
+    const btnClose = document.getElementById("lightbox-close");
+    if (!vp || !el.lightboxModal) return;
+
+    if (btnIn) {
+      btnIn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lbScale += 0.45;
+        applyLightboxTransform();
+      });
+    }
+    if (btnOut) {
+      btnOut.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lbScale -= 0.45;
+        applyLightboxTransform();
+      });
+    }
+    if (btnReset) {
+      btnReset.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lbScale = 1;
+        lbPanX = 0;
+        lbPanY = 0;
+        applyLightboxTransform();
+      });
+    }
+    if (btnClose) {
+      btnClose.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.lightboxModal.classList.add("hidden");
+      });
+    }
+
+    vp.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        lbScale += e.deltaY < 0 ? 0.25 : -0.25;
+        applyLightboxTransform();
+      },
+      { passive: false }
+    );
+
+    vp.addEventListener("dblclick", (e) => {
+      e.stopPropagation();
+      lbScale = lbScale > 1.2 ? 1 : 2.2;
+      applyLightboxTransform();
+    });
+
+    let dragging = false;
+    let sx = 0;
+    let sy = 0;
+    let bx = 0;
+    let by = 0;
+    let pinchDist = 0;
+    let pinchScale = 1;
+    let lastTap = 0;
+
+    vp.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      lbMoved = false;
+      if (lbScale <= 1.01) return;
+      dragging = true;
+      sx = e.clientX;
+      sy = e.clientY;
+      bx = lbPanX;
+      by = lbPanY;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      if (Math.hypot(dx, dy) > 6) lbMoved = true;
+      lbPanX = bx + dx;
+      lbPanY = by + dy;
+      applyLightboxTransform();
+    });
+    window.addEventListener("mouseup", () => {
+      dragging = false;
+    });
+
+    vp.addEventListener("click", (e) => {
+      if (lbMoved) {
+        lbMoved = false;
+        return;
+      }
+      if (lbScale <= 1.01 && e.target !== el.lightboxImg) {
+        el.lightboxModal.classList.add("hidden");
+      } else if (lbScale <= 1.01 && e.target === el.lightboxImg) {
+        // Single click on unzoomed desktop image closes lightbox just like before unless double-clicked
+        el.lightboxModal.classList.add("hidden");
+      }
+    });
+
+    vp.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 2) {
+          dragging = false;
+          lbMoved = true;
+          pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          pinchScale = lbScale;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - lastTap < 280) {
+            lbScale = lbScale > 1.2 ? 1 : 2.2;
+            applyLightboxTransform();
+            lbMoved = true;
+            lastTap = 0;
+            return;
+          }
+          lastTap = now;
+          lbMoved = false;
+          if (lbScale > 1.01) {
+            dragging = true;
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+            bx = lbPanX;
+            by = lbPanY;
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    vp.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length === 2 && pinchDist > 8) {
+          e.preventDefault();
+          const d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          lbScale = pinchScale * (d / pinchDist);
+          applyLightboxTransform();
+        } else if (e.touches.length === 1 && dragging && lbScale > 1.01) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - sx;
+          const dy = e.touches[0].clientY - sy;
+          if (Math.hypot(dx, dy) > 8) lbMoved = true;
+          lbPanX = bx + dx;
+          lbPanY = by + dy;
+          applyLightboxTransform();
+        }
+      },
+      { passive: false }
+    );
+
+    const endTouch = (e) => {
+      if (!e.touches || e.touches.length === 0) {
+        dragging = false;
+        pinchDist = 0;
+      }
+    };
+    vp.addEventListener("touchend", endTouch, { passive: true });
+    vp.addEventListener("touchcancel", endTouch, { passive: true });
+  })();
+
   el.itemImg.addEventListener("click", (e) => {
     e.stopPropagation();
     if (el.itemImg.src) {
-      el.lightboxImg.src = el.itemImg.src;
-      el.lightboxModal.classList.remove("hidden");
+      openLightbox(el.itemImg.src);
     }
   });
 
@@ -2143,6 +2467,7 @@
     window.audio.sfxStamp();
     const val = (el.callsignInput.value || "").trim() || "Bolbochan_0404";
     localStorage.setItem(CALLSIGN_KEY, val);
+    window.syncNativeAndroidBackup();
     el.clearancePill.textContent = isUk() ? "ШТАМП ✓" : "STAMPED ✓";
     el.clearancePill.style.transform = "scale(1.18) rotate(-6deg)";
     setTimeout(() => {
@@ -2600,13 +2925,30 @@
     stepBack();
   };
 
-  document.querySelectorAll(".speed-pill").forEach((btn) => {
+  document.querySelectorAll(".speed-pill[data-speed]").forEach((btn) => {
     btn.addEventListener("click", () => {
       textSpeed = btn.dataset.speed || "normal";
       localStorage.setItem("object404_text_speed", textSpeed);
-      document.querySelectorAll(".speed-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".speed-pill[data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
       window.audio.sfxChoice();
+      window.syncNativeAndroidBackup();
     });
+  });
+
+  document.querySelectorAll(".fontsize-pill[data-fontsize]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextFs = btn.dataset.fontsize || "normal";
+      localStorage.setItem(FONT_SIZE_KEY, nextFs);
+      applyFontSize(nextFs);
+      window.audio.sfxChoice();
+      window.syncNativeAndroidBackup();
+    });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      window.syncNativeAndroidBackup(true);
+    }
   });
 
   document.getElementById("btn-audio").addEventListener("click", (e) => {

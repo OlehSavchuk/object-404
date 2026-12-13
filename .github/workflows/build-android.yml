@@ -34,7 +34,7 @@ jobs:
         with:
           gradle-version: "8.10.2"
 
-      - name: Prepare Release Keystore (From GitHub Secrets or Auto-Generated Sideload Key)
+      - name: Prepare Release Keystore (From GitHub Secrets or Auto-Generated Key)
         working-directory: android-app
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -45,27 +45,19 @@ jobs:
           if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ]; then
             echo "Using production Google Play upload keystore from GitHub Secrets..."
             echo "$KS_B64" | base64 --decode > release-keystore.jks
+            umask 077
             printf 'storeFile=release-keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
               "$KS_PASS" "$KEY_ALIAS" "${KEY_PASS:-$KS_PASS}" > keystore.properties
           else
-            echo "No custom keystore secrets configured — generating signed standalone APK/AAB keystore..."
-            keytool -genkeypair -v \
-              -keystore release-keystore.jks \
-              -storetype PKCS12 \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -alias object404 \
-              -storepass object404pass \
-              -keypass object404pass \
-              -dname "CN=Oleh Savchuk, OU=GameDev, O=Object404, L=Kyiv, C=UA"
-            printf 'storeFile=release-keystore.jks\nstorePassword=object404pass\nkeyAlias=object404\nkeyPassword=object404pass\n' > keystore.properties
+            echo "No custom keystore secrets configured — generating ephemeral 4096-bit RSA signing key..."
+            chmod +x ./generate-private-keystore.sh
+            ./generate-private-keystore.sh --force
           fi
 
-      - name: Build Signed Full APK, Google Play AAB & Demo APK
+      - name: Build Signed Full, Freemium IAP & Demo APKs + Google Play AABs
         working-directory: android-app
         run: |
-          TASKS="assembleFullRelease bundleFullRelease"
+          TASKS="assembleFullRelease bundleFullRelease assembleFreemiumRelease bundleFreemiumRelease"
           if [ "${{ inputs.build_demo }}" != "false" ]; then
             TASKS="$TASKS assembleDemoRelease"
           fi
@@ -75,7 +67,9 @@ jobs:
         run: |
           mkdir -p dist-android
           cp android-app/app/build/outputs/apk/full/release/*.apk dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk
-          cp android-app/app/build/outputs/bundle/fullRelease/*.aab dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore.aab
+          cp android-app/app/build/outputs/bundle/fullRelease/*.aab dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-paid.aab
+          cp android-app/app/build/outputs/bundle/freemiumRelease/*.aab dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-freemium.aab
+          cp android-app/app/build/outputs/apk/freemium/release/*.apk dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-freemium.apk
           if ls android-app/app/build/outputs/apk/demo/release/*.apk >/dev/null 2>&1; then
             cp android-app/app/build/outputs/apk/demo/release/*.apk dist-android/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-demo.apk
           fi

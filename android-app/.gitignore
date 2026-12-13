@@ -5,6 +5,7 @@ build/
 app/build/
 local.properties
 keystore.properties
+KEYSTORE_BACKUP_PRIVATE.txt
 *.jks
 *.keystore
 .idea/

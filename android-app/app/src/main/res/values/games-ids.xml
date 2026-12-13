@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paste your 12-digit Google Play Games Services Project ID from Play Console -> Play Games Services -> Configuration -->
+    <string name="game_services_project_id" translatable="false">000000000000</string>
+
+    <!-- Paste your 16 Google Play Games Achievement IDs (CgkI...) from Play Console XML export -->
+    <string name="ach_zubov_pumpkin" translatable="false">REPLACE_WITH_PLAY_ACH_ZUBOV_PUMPKIN</string>
+    <string name="ach_samovar_debate" translatable="false">REPLACE_WITH_PLAY_ACH_SAMOVAR_DEBATE</string>
+    <string name="ach_sviatyi_vechir" translatable="false">REPLACE_WITH_PLAY_ACH_SVIATYI_VECHIR</string>
+    <string name="ach_krutov_audit" translatable="false">REPLACE_WITH_PLAY_ACH_KRUTOV_AUDIT</string>
+    <string name="ach_sova_redeemed" translatable="false">REPLACE_WITH_PLAY_ACH_SOVA_REDEEMED</string>
+    <string name="ach_gena_math" translatable="false">REPLACE_WITH_PLAY_ACH_GENA_MATH</string>
+    <string name="ach_bimba_99" translatable="false">REPLACE_WITH_PLAY_ACH_BIMBA_99</string>
+    <string name="ach_klava_radio" translatable="false">REPLACE_WITH_PLAY_ACH_KLAVA_RADIO</string>
+    <string name="ach_max_love" translatable="false">REPLACE_WITH_PLAY_ACH_MAX_LOVE</string>
+    <string name="ach_ending_any" translatable="false">REPLACE_WITH_PLAY_ACH_ENDING_ANY</string>
+    <string name="ach_syndicate" translatable="false">REPLACE_WITH_PLAY_ACH_SYNDICATE</string>
+    <string name="ach_codex_8" translatable="false">REPLACE_WITH_PLAY_ACH_CODEX_8</string>
+    <string name="ach_no_interrogation" translatable="false">REPLACE_WITH_PLAY_ACH_NO_INTERROGATION</string>
+    <string name="ach_noir_national_dress" translatable="false">REPLACE_WITH_PLAY_ACH_NOIR_NATIONAL_DRESS</string>
+    <string name="ach_krutov_humiliated" translatable="false">REPLACE_WITH_PLAY_ACH_KRUTOV_HUMILIATED</string>
+    <string name="ach_ensemble_chains" translatable="false">REPLACE_WITH_PLAY_ACH_ENSEMBLE_CHAINS</string>
+</resources>

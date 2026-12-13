@@ -3,11 +3,20 @@
 (function () {
   const L = (uk, en) => (window.LANG === "uk" ? uk : en);
 
+  const hasAndroidBridge = typeof window !== "undefined" && !!window.ANDROID_BRIDGE;
+  const isAndroidDemo =
+    hasAndroidBridge && !!(window.ANDROID_BRIDGE.isDemo && window.ANDROID_BRIDGE.isDemo());
+  const isAndroidFreemiumLocked =
+    hasAndroidBridge &&
+    !!(window.ANDROID_BRIDGE.isFreemium && window.ANDROID_BRIDGE.isFreemium()) &&
+    !(window.ANDROID_BRIDGE.isFullUnlocked && window.ANDROID_BRIDGE.isFullUnlocked());
+
   window.STEAM_DEMO_MODE =
     (typeof window !== "undefined" &&
       window.location &&
       new URLSearchParams(window.location.search).get("demo") === "1") ||
-    !!(typeof window !== "undefined" && window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.isDemo && window.ANDROID_BRIDGE.isDemo());
+    isAndroidDemo ||
+    isAndroidFreemiumLocked;
 
   const ACHIEVEMENTS = {
     ACH_ZUBOV_PUMPKIN: { uk: "Гарбузовий атом", en: "Soviet Pumpkin Atom" },
@@ -49,8 +58,14 @@
       if (window.DESKTOP_BRIDGE && window.DESKTOP_BRIDGE.unlockAchievement) {
         try { window.DESKTOP_BRIDGE.unlockAchievement(id); } catch (_) {}
       }
+      if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.unlockAchievement) {
+        try { window.ANDROID_BRIDGE.unlockAchievement(id); } catch (_) {}
+      }
       if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.vibrate) {
         try { window.ANDROID_BRIDGE.vibrate(28); } catch (_) {}
+      }
+      if (window.syncNativeAndroidBackup) {
+        try { window.syncNativeAndroidBackup(); } catch (_) {}
       }
       if (typeof toastFn === "function") {
         const meta = ACHIEVEMENTS[id];
@@ -183,7 +198,18 @@
       </div>
 
       <div class="credits-section">
-        <h3>🏆 ${L(`ДОСЯГНЕННЯ STEAM (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`, `STEAM ACHIEVEMENTS (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`)}</h3>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 style="margin-bottom:0;">🏆 ${
+            window.ANDROID_BRIDGE
+              ? L(`ДОСЯГНЕННЯ GOOGLE PLAY ТА STEAM (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`, `GOOGLE PLAY & STEAM ACHIEVEMENTS (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`)
+              : L(`ДОСЯГНЕННЯ STEAM (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`, `STEAM ACHIEVEMENTS (${unlocked.length}/${Object.keys(ACHIEVEMENTS).length})`)
+          }</h3>
+          ${
+            window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.showAchievementsUI
+              ? `<button type="button" id="btn-open-play-games-ach" class="speed-pill active">🎮 ${L("Досягнення Google Play Ігор", "Google Play Games Achievements")}</button>`
+              : ""
+          }
+        </div>
         <div class="fc-end-grid">
           ${Object.entries(ACHIEVEMENTS)
             .map(([id, m]) => {
@@ -209,25 +235,118 @@
       </div>
     `;
     body.innerHTML = html;
+    const playAchBtn = body.querySelector("#btn-open-play-games-ach");
+    if (playAchBtn) {
+      playAchBtn.addEventListener("click", () => {
+        try { window.ANDROID_BRIDGE.showAchievementsUI(); } catch (_) {}
+      });
+    }
     modal.classList.remove("hidden");
   };
 
+  let iapButtonsBound = false;
   window.showSteamDemoEndModal = function () {
     const modal = document.getElementById("demo-end-modal");
     if (!modal) return;
+    const stampEl = document.getElementById("demo-end-stamp");
     const tEl = document.getElementById("demo-end-title");
     const dEl = document.getElementById("demo-end-desc");
-    if (tEl) {
-      tEl.textContent = L(
-        "Дякуємо за гру у безкоштовному демо!",
-        "Thank You for Playing the Free Steam Demo!"
-      );
+    const btnUnlock = document.getElementById("btn-iap-unlock");
+    const btnRestore = document.getElementById("btn-iap-restore");
+    const btnPortal = document.getElementById("btn-demo-portal");
+
+    const isFreemium = !!(
+      window.ANDROID_BRIDGE &&
+      window.ANDROID_BRIDGE.isFreemium &&
+      window.ANDROID_BRIDGE.isFreemium()
+    );
+    const isAndDemo = !!(
+      window.ANDROID_BRIDGE &&
+      window.ANDROID_BRIDGE.isDemo &&
+      window.ANDROID_BRIDGE.isDemo()
+    );
+    const priceLbl =
+      (window.ANDROID_BRIDGE &&
+        window.ANDROID_BRIDGE.getFullUnlockPrice &&
+        window.ANDROID_BRIDGE.getFullUnlockPrice()) ||
+      "$4.99";
+
+    if (isFreemium) {
+      if (stampEl) stampEl.textContent = L("БЕЗКОШТОВНІ ТИЖНІ 1–4 ЗАВЕРШЕНО • GOOGLE PLAY", "FREE CHAPTERS (WEEKS 1–4) COMPLETE • GOOGLE PLAY");
+      if (tEl) {
+        tEl.textContent = L(
+          "Відкрийте всі 28 тижнів Об'єкта-404!",
+          "Unlock the Full 28-Week Campaign!"
+        );
+      }
+      if (dEl) {
+        dEl.textContent = L(
+          "Ви завершили безкоштовний пролог Жовтня 1943 (Тижні 1–4)! Розблокуйте повну кампанію одним платежем назавжди (без реклами й підписок), щоб продовжити просто з цього збереження: Тижні 5–28, усі 8 рутів кохання із 100💗 CG, підпільний нуар-бар, розслідування «Сови» та всі 12 фіналів!",
+          "You have completed the free October 1943 chapters (Weeks 1–4)! Unlock the entire 28-week Director's Cut with a single one-time purchase (no ads, no subscriptions) and continue seamlessly from your current save: Weeks 5–28, all 8 romance routes with 100💗 CGs, the Velvet Speakeasy, the 'Sova' mystery, and all 12 endings!"
+        );
+      }
+      if (btnUnlock) {
+        btnUnlock.textContent = L(
+          `🔓 Відкрити повну гру — 28 тижнів (${priceLbl})`,
+          `🔓 Unlock Full 28-Week Campaign (${priceLbl})`
+        );
+        btnUnlock.classList.remove("hidden");
+      }
+      if (btnRestore) {
+        btnRestore.textContent = L("🔄 Відновити покупку", "🔄 Restore Purchase");
+        btnRestore.classList.remove("hidden");
+      }
+      if (btnPortal) {
+        btnPortal.textContent = L("🏠 До порталу", "🏠 Return to Portal");
+        btnPortal.classList.remove("primary");
+      }
+    } else {
+      if (stampEl) {
+        stampEl.textContent = isAndDemo
+          ? "GOOGLE PLAY • FREE 4-WEEK DEMO"
+          : "STEAM NEXT FEST • FREE 4-WEEK DEMO";
+      }
+      if (tEl) {
+        tEl.textContent = L(
+          "Дякуємо за гру у безкоштовному демо!",
+          isAndDemo ? "Thank You for Playing the Free Demo!" : "Thank You for Playing the Free Steam Demo!"
+        );
+      }
+      if (dEl) {
+        dEl.textContent = isAndDemo
+          ? L(
+              "Ви завершили Жовтень 1943 (Тижні 1–4), першу відсіч Крутову, Дебати біля самовара та ревізію генерала Зубова! Завантажте повне видання OBJECT-404 у Google Play (ви можете експортувати своє збереження .json і продовжити з Тижня 5!), щоб відкрити всі 28 тижнів, 8 рутів кохання та всі 12 фіналів!",
+              "You have completed October 1943 (Weeks 1–4), your first clash with Krutov, the Samovar Debate, and General Zubov's inspection! Get the Full Edition of OBJECT-404 on Google Play (export your .json save to continue right into Week 5!) for all 28 weeks, 8 romance routes, and all 12 endings!"
+            )
+          : L(
+              "Ви завершили Жовтень 1943 (Тижні 1–4), першу відсіч Крутову, Дебати біля самовара та ревізію генерала Зубова! Додайте повну версію у список бажаного в Steam, щоб відкрити всі 28 тижнів, 8 рутів кохання із 100💗 CG, підпільний нуар-бар, таємницю «Сови» та всі 12 фіналів!",
+              "You have completed October 1943 (Weeks 1–4), your first clash with Krutov, the Samovar Debate, and General Zubov's inspection! Wishlist the full edition on Steam to experience all 28 four-season weeks, 8 full romance routes with 100💗 CGs, the underground noir bar, the 'Sova' mystery, and all 12 endings!"
+            );
+      }
+      if (btnUnlock) btnUnlock.classList.add("hidden");
+      if (btnRestore) btnRestore.classList.add("hidden");
+      if (btnPortal) {
+        btnPortal.textContent = L("🏠 До порталу", "🏠 Return to Portal");
+        btnPortal.classList.add("primary");
+      }
     }
-    if (dEl) {
-      dEl.textContent = L(
-        "Ви завершили Жовтень 1943 (Тижні 1–4), першу відсіч Крутову, Дебати біля самовара та ревізію генерала Зубова! Додайте повну версію у список бажаного в Steam, щоб відкрити всі 28 тижнів, 8 рутів кохання із 100💗 CG, підпільний нуар-бар, таємницю «Сови» та всі 12 фіналів!",
-        "You have completed October 1943 (Weeks 1–4), your first clash with Krutov, the Samovar Debate, and General Zubov's inspection! Wishlist the full edition on Steam to experience all 28 four-season weeks, 8 full romance routes with 100💗 CGs, the underground noir bar, the 'Sova' mystery, and all 12 endings!"
-      );
+
+    if (!iapButtonsBound) {
+      iapButtonsBound = true;
+      if (btnUnlock) {
+        btnUnlock.addEventListener("click", () => {
+          if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.purchaseFullUnlock) {
+            window.ANDROID_BRIDGE.purchaseFullUnlock();
+          }
+        });
+      }
+      if (btnRestore) {
+        btnRestore.addEventListener("click", () => {
+          if (window.ANDROID_BRIDGE && window.ANDROID_BRIDGE.restorePurchases) {
+            window.ANDROID_BRIDGE.restorePurchases();
+          }
+        });
+      }
     }
     modal.classList.remove("hidden");
   };

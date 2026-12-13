@@ -45,7 +45,9 @@ Configure these 16 Achievement API IDs in Steamworks Partner -> *Stats & Achieve
 ## 4. Pricing & Festival Launch Strategy
 - **Base Price:** `$8.99 USD` (Launch Week Discount `-15%` -> `$7.64 USD`; Ukraine Regional Price `~₴189 UAH`).
 - **Free 4-Week Demo (`?demo=1` / `STEAM_DEMO=1`):** Covers Weeks 1–4 through the First Samovar Debate and General Zubov's Inspection (~35–45 mins). Submit to **Steam Next Fest** and the **Ukrainian Games Festival** on Steam!
-- **60-Second Trailer Beat Sheet (Music: Mykola Lysenko's *Zaporozhian March*):**
+- **Ready-to-Upload 1080p30 Official Gameplay & Story Trailer (`.mp4`):**
+  - Rendered and ready at `steam-release/OBJECT-404-Official-Trailer-1080p.mp4` (`1920×1080`, `30 fps`, H.264 `yuv420p` + AAC `192 kbps`, scored with Mykola Lysenko's *Zaporozhian Cossack March*) — drag and drop directly into **Steamworks → Edit Store Page → Trailers**!
+- **Trailer Beat Sheet (Music: Mykola Lysenko's *Zaporozhian March*):**
   - `0:00–0:10`: Animated Cherenkov glow & snow falling over St. Nicholas Monastery; Bolbochan meets Dr. Rajesh pouring masala chai & Nino holding molten khachapuri.
   - `0:10–0:24`: Rapid cuts of expressive heroine portraits smiling/blushing/debating (`Liberty 🗽 vs. Order 🏛️`).
   - `0:24–0:36`: Tactile gameplay flash — clicking Gena's `a - b = 0` blunder on the chalkboard, balancing Bimba-1 at `99.2%`, tuning Klava's shortwave radio, clicking the Interactive Map!

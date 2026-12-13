@@ -59,9 +59,11 @@
       : L("🌻 ЛІТО", "🌻 SUMMER");
 
     let html = `
-      <div class="map-canvas" style="background: url('${mapUrl}') center/cover no-repeat; box-shadow: inset 0 0 60px rgba(8,10,18,0.65);">
-        <div class="map-region-tag" style="left:3%;top:3%;">${L("⛪ МОНАСТИР ОБ'ЄКТ-404", "⛪ OBJECT-404 MONASTERY")} • ${seasonBadge}</div>
-        <div class="map-region-tag map-region-town" style="right:3%;top:3%;">${L("🚋 ЗАРІЧНИЙ-404 І ЧУСОВА", "🚋 ZARECHNY-404 & RIVER")}</div>
+      <div class="map-zoom-shell">
+        <div class="map-zoom-viewport" id="map-zoom-viewport">
+          <div class="map-canvas" id="map-zoom-canvas" style="background: url('${mapUrl}') center/cover no-repeat; box-shadow: inset 0 0 60px rgba(8,10,18,0.65);">
+            <div class="map-region-tag" style="left:3%;top:3%;">${L("⛪ МОНАСТИР ОБ'ЄКТ-404", "⛪ OBJECT-404 MONASTERY")} • ${seasonBadge}</div>
+            <div class="map-region-tag map-region-town" style="right:3%;top:3%;">${L("🚋 ЗАРІЧНИЙ-404 І ЧУСОВА", "🚋 ZARECHNY-404 & RIVER")}</div>
     `;
 
     const maxChMap = { bubnov: 4, cat: 3 };
@@ -127,19 +129,187 @@
       `;
     }
 
-    html += `</div>`;
+    html += `
+          </div>
+        </div>
+        <div class="zoom-floating-bar map-zoom-bar">
+          <button type="button" class="zoom-bar-btn" data-map-zoom="out" aria-label="Zoom Out">−</button>
+          <button type="button" class="zoom-bar-btn zoom-pct-btn" data-map-zoom="reset" id="map-zoom-pct">100%</button>
+          <button type="button" class="zoom-bar-btn" data-map-zoom="in" aria-label="Zoom In">+</button>
+        </div>
+      </div>
+    `;
     board.innerHTML = html;
+
+    // Pinch-to-Zoom, Drag-Pan, Double-Tap & Wheel Zoom on Interactive Map
+    const viewport = board.querySelector("#map-zoom-viewport");
+    const canvasEl = board.querySelector("#map-zoom-canvas");
+    const pctBtn = board.querySelector("#map-zoom-pct");
+    let mapScale = 1;
+    let mapPanX = 0;
+    let mapPanY = 0;
+    let suppressPinClick = false;
+
+    const clampMapTransform = () => {
+      if (!viewport || !canvasEl) return;
+      mapScale = Math.max(1, Math.min(2.6, mapScale));
+      if (mapScale <= 1.01) {
+        mapScale = 1;
+        mapPanX = 0;
+        mapPanY = 0;
+      } else {
+        const maxX = ((viewport.clientWidth || 640) * (mapScale - 1)) / 2;
+        const maxY = ((viewport.clientHeight || 360) * (mapScale - 1)) / 2;
+        mapPanX = Math.max(-maxX, Math.min(maxX, mapPanX));
+        mapPanY = Math.max(-maxY, Math.min(maxY, mapPanY));
+      }
+      canvasEl.style.transform = `translate3d(${mapPanX.toFixed(1)}px, ${mapPanY.toFixed(1)}px, 0) scale(${mapScale.toFixed(3)})`;
+      if (pctBtn) pctBtn.textContent = `${Math.round(mapScale * 100)}%`;
+      viewport.classList.toggle("is-zoomed", mapScale > 1.01);
+    };
+
+    board.querySelectorAll("[data-map-zoom]").forEach((zBtn) => {
+      zBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const act = zBtn.dataset.mapZoom;
+        if (act === "in") mapScale += 0.35;
+        else if (act === "out") mapScale -= 0.35;
+        else {
+          mapScale = 1;
+          mapPanX = 0;
+          mapPanY = 0;
+        }
+        clampMapTransform();
+      });
+    });
+
+    if (viewport) {
+      viewport.addEventListener(
+        "wheel",
+        (ev) => {
+          ev.preventDefault();
+          mapScale += ev.deltaY < 0 ? 0.22 : -0.22;
+          clampMapTransform();
+        },
+        { passive: false }
+      );
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let basePanX = 0;
+      let basePanY = 0;
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+      let lastTapMs = 0;
+
+      viewport.addEventListener("mousedown", (ev) => {
+        if (mapScale <= 1.01 || ev.button !== 0) return;
+        dragging = true;
+        suppressPinClick = false;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        basePanX = mapPanX;
+        basePanY = mapPanY;
+      });
+      window.addEventListener("mousemove", (ev) => {
+        if (!dragging) return;
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (Math.hypot(dx, dy) > 8) suppressPinClick = true;
+        mapPanX = basePanX + dx;
+        mapPanY = basePanY + dy;
+        clampMapTransform();
+      });
+      window.addEventListener("mouseup", () => {
+        if (dragging) {
+          dragging = false;
+          setTimeout(() => {
+            suppressPinClick = false;
+          }, 60);
+        }
+      });
+
+      viewport.addEventListener(
+        "touchstart",
+        (ev) => {
+          if (ev.touches.length === 2) {
+            dragging = false;
+            suppressPinClick = true;
+            pinchStartDist = Math.hypot(
+              ev.touches[0].clientX - ev.touches[1].clientX,
+              ev.touches[0].clientY - ev.touches[1].clientY
+            );
+            pinchStartScale = mapScale;
+          } else if (ev.touches.length === 1) {
+            const now = Date.now();
+            if (!ev.target.closest("button") && now - lastTapMs < 290) {
+              mapScale = mapScale > 1.2 ? 1 : 1.85;
+              clampMapTransform();
+              lastTapMs = 0;
+              return;
+            }
+            lastTapMs = now;
+            if (mapScale > 1.01) {
+              dragging = true;
+              suppressPinClick = false;
+              startX = ev.touches[0].clientX;
+              startY = ev.touches[0].clientY;
+              basePanX = mapPanX;
+              basePanY = mapPanY;
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      viewport.addEventListener(
+        "touchmove",
+        (ev) => {
+          if (ev.touches.length === 2 && pinchStartDist > 8) {
+            ev.preventDefault();
+            const dist = Math.hypot(
+              ev.touches[0].clientX - ev.touches[1].clientX,
+              ev.touches[0].clientY - ev.touches[1].clientY
+            );
+            mapScale = pinchStartScale * (dist / pinchStartDist);
+            clampMapTransform();
+          } else if (ev.touches.length === 1 && dragging && mapScale > 1.01) {
+            ev.preventDefault();
+            const dx = ev.touches[0].clientX - startX;
+            const dy = ev.touches[0].clientY - startY;
+            if (Math.hypot(dx, dy) > 9) suppressPinClick = true;
+            mapPanX = basePanX + dx;
+            mapPanY = basePanY + dy;
+            clampMapTransform();
+          }
+        },
+        { passive: false }
+      );
+
+      const endMapTouch = (ev) => {
+        if (!ev.touches || ev.touches.length === 0) {
+          dragging = false;
+          pinchStartDist = 0;
+          setTimeout(() => {
+            suppressPinClick = false;
+          }, 80);
+        }
+      };
+      viewport.addEventListener("touchend", endMapTouch, { passive: true });
+      viewport.addEventListener("touchcancel", endMapTouch, { passive: true });
+    }
 
     board.querySelectorAll("[data-map-char]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!isWeekdayHub) return;
+        if (suppressPinClick || !isWeekdayHub) return;
         modal.classList.add("hidden");
         onPickChar(btn.dataset.mapChar);
       });
     });
     board.querySelectorAll("[data-map-venue]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!isVenueHub) return;
+        if (suppressPinClick || !isVenueHub) return;
         if (btn.dataset.mapVenue === "river" && !isSummer) return;
         if (btn.dataset.mapVenue === "kalyna_sunset" && !isSpring) return;
         modal.classList.add("hidden");
@@ -149,6 +319,7 @@
     const cozyBtn = board.querySelector("[data-map-cozy]");
     if (cozyBtn && onPickCozy) {
       cozyBtn.addEventListener("click", () => {
+        if (suppressPinClick) return;
         modal.classList.add("hidden");
         onPickCozy(cozyBtn.dataset.mapCozy);
       });

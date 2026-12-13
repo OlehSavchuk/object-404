@@ -1,4 +1,5 @@
 *.zip
+*.mp4
 android-release/builds/
 .DS_Store
 .netlify/

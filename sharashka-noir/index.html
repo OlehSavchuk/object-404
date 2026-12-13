@@ -307,9 +307,17 @@
       </div>
     </div>
 
-    <!-- FULLSCREEN IMAGE LIGHTBOX -->
-    <div id="lightbox-modal" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
-      <img id="lightbox-img" src="" alt="Full Artwork" style="max-width:92vw;max-height:88vh;border:2px solid var(--gold);border-radius:10px;box-shadow:0 20px 60px #000;" />
+    <!-- FULLSCREEN IMAGE LIGHTBOX (Pinch-to-Zoom, Drag-Pan & Zoom Toolbar) -->
+    <div id="lightbox-modal" class="modal-backdrop hidden">
+      <div id="lightbox-viewport" class="lightbox-viewport">
+        <img id="lightbox-img" src="" alt="Full Artwork" draggable="false" />
+      </div>
+      <div class="zoom-floating-bar lightbox-zoom-bar">
+        <button type="button" id="lightbox-zoom-out" class="zoom-bar-btn" aria-label="Zoom Out">−</button>
+        <button type="button" id="lightbox-zoom-reset" class="zoom-bar-btn zoom-pct-btn">100%</button>
+        <button type="button" id="lightbox-zoom-in" class="zoom-bar-btn" aria-label="Zoom In">+</button>
+        <button type="button" id="lightbox-close" class="zoom-bar-btn zoom-close-btn" aria-label="Close">✕</button>
+      </div>
     </div>
 
     <!-- HISTORY / BACKLOG MODAL -->
@@ -361,6 +369,15 @@
               <button type="button" class="speed-pill active" data-speed="normal">Нормально</button>
               <button type="button" class="speed-pill" data-speed="fast">Швидко</button>
               <button type="button" class="speed-pill" data-speed="instant">Миттєво</button>
+            </div>
+          </div>
+          <div class="jukebox-control-group">
+            <span id="ui-jukebox-fontsize">🔤 Розмір шрифту:</span>
+            <div class="speed-btn-group" id="fontsize-btn-group">
+              <button type="button" class="speed-pill fontsize-pill" data-fontsize="compact">Компактний</button>
+              <button type="button" class="speed-pill fontsize-pill active" data-fontsize="normal">Звичайний</button>
+              <button type="button" class="speed-pill fontsize-pill" data-fontsize="large">Великий</button>
+              <button type="button" class="speed-pill fontsize-pill" data-fontsize="xlarge">Дуже великий</button>
             </div>
           </div>
         </div>
@@ -421,15 +438,17 @@
       </div>
     </div>
 
-    <!-- FREE 4-WEEK STEAM DEMO END MODAL -->
+    <!-- FREE 4-WEEK DEMO / GOOGLE PLAY FREEMIUM UNLOCK MODAL -->
     <div id="demo-end-modal" class="modal-backdrop hidden">
       <div class="modal-card ending-card">
-        <div class="stamp-secret">STEAM NEXT FEST • FREE 4-WEEK DEMO</div>
+        <div id="demo-end-stamp" class="stamp-secret">STEAM NEXT FEST • FREE 4-WEEK DEMO</div>
         <div class="ending-kicker">OBJECT-404: WINTER OF WARM HEARTS</div>
         <h2 id="demo-end-title">Дякуємо за гру у безкоштовному демо!</h2>
         <p id="demo-end-desc">Ви завершили Жовтень 1943 (Тижні 1–4), першу відсіч Крутову, Дебати біля самовара та ревізію генерала Зубова! Додайте повну версію у список бажаного в Steam, щоб відкрити всі 28 тижнів, 8 рутів кохання із 100💗 CG, підпільний нуар-бар, таємницю «Сови» та всі 12 фіналів!</p>
-        <div class="ending-actions">
-          <button class="menu-btn primary" data-close="demo-end-modal" onclick="document.getElementById('demo-end-modal').classList.add('hidden')">🏠 До порталу</button>
+        <div class="ending-actions" style="flex-wrap:wrap;justify-content:center;">
+          <button type="button" id="btn-iap-unlock" class="menu-btn primary hidden">🔓 Відкрити повну кампанію — 28 тижнів ($4.99)</button>
+          <button type="button" id="btn-iap-restore" class="menu-btn hidden">🔄 Відновити покупку</button>
+          <button type="button" id="btn-demo-portal" class="menu-btn primary" data-close="demo-end-modal" onclick="document.getElementById('demo-end-modal').classList.add('hidden')">🏠 До порталу</button>
         </div>
       </div>
     </div>

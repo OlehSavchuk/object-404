@@ -54,6 +54,12 @@ android {
         create("full") {
             dimension = "edition"
             buildConfigField("boolean", "IS_DEMO", "false")
+            buildConfigField("boolean", "IS_FREEMIUM", "false")
+        }
+        create("freemium") {
+            dimension = "edition"
+            buildConfigField("boolean", "IS_DEMO", "false")
+            buildConfigField("boolean", "IS_FREEMIUM", "true")
         }
         create("demo") {
             dimension = "edition"
@@ -61,6 +67,7 @@ android {
             versionNameSuffix = "-demo"
             resValue("string", "app_name", "OBJECT-404 Demo")
             buildConfigField("boolean", "IS_DEMO", "true")
+            buildConfigField("boolean", "IS_FREEMIUM", "false")
         }
     }
 
@@ -110,4 +117,6 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.webkit:webkit:1.12.1")
+    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    implementation("com.google.android.gms:play-services-games-v2:20.1.2")
 }

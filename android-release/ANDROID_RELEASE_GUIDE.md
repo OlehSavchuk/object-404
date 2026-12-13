@@ -1,14 +1,25 @@
 # 📱 Android APK & Complete Google Play Store Publishing Guide — OBJECT-404: Winter of Warm Hearts
 
-## 1. Where Your Ready-to-Use `.apk` & Google Play `.aab` Files Are Located
+## 1. Where Your Ready-to-Use `.apk`, Google Play `.aab` & Trailer Files Are Located
 
-All three signed release packages (`v1.0.0`, `versionCode 1`, `targetSdk 35` / Android 15) are already compiled on your computer inside `/home/olehs/Documents/GAMEDEV/android-release/builds/`:
+All five signed release packages (`v1.0.0`, `versionCode 1`, `targetSdk 35` / Android 15, signed with your private 4096-bit RSA upload key) are compiled inside `/home/olehs/Documents/GAMEDEV/android-release/builds/`:
 
 | File | Size | What to Use It For |
 | :--- | :--- | :--- |
-| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk`** | `66 MB` | **Install directly on any Android phone/tablet** (USB / Google Drive / Telegram) or upload to **itch.io (Android)** |
-| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore.aab`** | `66 MB` | **Upload to Google Play Console** (Google Play requires `.aab` App Bundles instead of `.apk`) |
-| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-demo.apk`** | `66 MB` | **Free 4-Week Demo APK** (`com.olehsavchuk.object404.winter.demo` — installs alongside the Full app!) |
+| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk`** | `66 MB` | **100% Unlocked Standalone APK** — install directly on any Android phone/tablet (USB / Google Drive / Telegram) or upload to **itch.io (Android)** |
+| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-freemium.aab`** | `66 MB` | **Google Play "Free-to-Try + $4.99 Full Unlock IAP" Bundle (Recommended!)** — players enjoy Weeks 1–4 free and unlock Weeks 5–28 seamlessly via Google Play Billing v7 (`full_campaign_unlock`) without losing their save |
+| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-paid.aab`** *(and `-playstore.aab`)* | `66 MB` | **Google Play Upfront Paid (`$4.99`) Bundle** — use this `.aab` instead if you prefer listing the app as a single upfront Paid download with zero in-app purchases |
+| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-freemium.apk`** | `66 MB` | **Signed Freemium Test APK** — sideload to inspect the Week 4 Google Play IAP unlock & restore flow |
+| **`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-demo.apk`** | `66 MB` | **Standalone Free 4-Week Demo APK** (`com.olehsavchuk.object404.winter.demo` — installs alongside the main app!) |
+
+Your **Official 1080p30 Gameplay & Story Trailer** (`.mp4`, H.264 + AAC, scored with Mykola Lysenko's *Zaporozhian Cossack March*) is ready at:
+- `/home/olehs/Documents/GAMEDEV/android-release/store-assets/OBJECT-404-Official-Trailer-1080p.mp4` *(upload to YouTube as Public or Unlisted and paste the YouTube URL into **Main store listing → Video** in Google Play Console!)*
+
+### Built-In Mobile & Play Store Features Included in `v1.0.0`
+- **Single-Button Noir-Gold Dropdown HUD (`☰ Меню ▾` / `☰ Menu ▾`)** + **4-Level Dialogue Font-Size Selector** (`Compact / Normal / Large / Extra-Large` in `🎵 Settings`).
+- **2-Finger Pinch-to-Zoom, Drag-Pan & Floating `− / 100% / +` Zoom Bar** on both the **Interactive Map** (23 Monastery & Zarechny-404 pins) and the **Fullscreen Art/CG Lightbox**.
+- **Automatic Native File-Backed Save Mirroring & Android 12–15 Cloud Auto-Backup** (`files/object404_dossier_backup.json` + `backup_rules.xml` & `data_extraction_rules.xml`): automatically backs up all saves, checkpoints, unlocked CGs, codex notes, endings, and achievements to Google Drive and restores them across phone upgrades or WebView cache clears.
+- **Google Play Billing v7 (`full_campaign_unlock`)** & **Google Play Games Services v2** (all 16 achievements pre-mapped in `android-app/app/src/main/res/values/games-ids.xml`).
 
 ### How to Install the `.apk` Directly on Your Own Android Phone Today
 1. Copy `OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk` to your phone (via USB cable, Google Drive, or sending it to your own Saved Messages in Telegram).
@@ -19,8 +30,8 @@ All three signed release packages (`v1.0.0`, `versionCode 1`, `targetSdk 35` / A
    ```
 
 > [!CAUTION]
-> **Back Up Your Signing Keystore Before Uploading to Google Play!**
-> Both the `.apk` and `.aab` were signed with `/home/olehs/Documents/GAMEDEV/android-app/release-keystore.jks` (configured in `android-app/keystore.properties`). Once you upload your first `.aab` to Google Play Console, Google locks that **Upload Key** forever for future updates (`versionCode 2, 3...`). Copy `android-app/release-keystore.jks` and `android-app/keystore.properties` to a safe private backup folder (or generate a custom-password keystore first—see Section 7).
+> **Back Up Your Private 4096-Bit Upload Keystore Before Uploading to Google Play!**
+> All `.apk` and `.aab` packages were signed with your newly generated private 4096-bit RSA upload keystore `/home/olehs/Documents/GAMEDEV/android-app/release-keystore.jks` (`alias: object404_upload`, SHA-1 `3F:8F:D5:FE:5A:53:75:BA:62:D8:E4:FE:20:58:80:40:51:90:A3:07`). Your randomly generated 32-character keystore password and certificate details are saved privately (and gitignored, `chmod 600`) in `/home/olehs/Documents/GAMEDEV/android-app/KEYSTORE_BACKUP_PRIVATE.txt` and `android-app/keystore.properties`. Copy `release-keystore.jks` and `KEYSTORE_BACKUP_PRIVATE.txt` to your password manager or offline encrypted drive before uploading your first `.aab` to Google Play Console!
 
 ---
 
@@ -151,7 +162,27 @@ Upload directly from `/home/olehs/Documents/GAMEDEV/android-release/store-assets
 
 ---
 
-## 3. Rebuilding Future Updates (`v1.0.1`, `v1.1.0`...)
+## 3. Enabling Freemium `$4.99` Full-Campaign IAP & Google Play Games Achievements
+
+### Option 1: Using the Freemium IAP Model (`OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-freemium.aab`)
+On mobile, **Free-to-Download (Weeks 1–4 Free) + One-Time `$4.99` Full Campaign Unlock IAP** typically achieves **8–15× more downloads** and higher total revenue than an upfront paid paywall:
+1. When creating the app in **Play Console → Create app**, set **Free or paid** = **`Free`**. *(In the IARC Content Rating questionnaire, select `Yes` for In-App Purchases since there is a one-time full-game unlock.)*
+2. Upload `OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-freemium.aab` to your Internal or Closed Testing track first (uploading a bundle with `com.android.vending.BILLING` unlocks the In-app products menu).
+3. Go to **Monetize with Play → Products → In-app products → Create product**:
+   - **Product ID**: `full_campaign_unlock` *(must match this exact ID!)*
+   - **Name**: `Full 28-Week Campaign Unlock (OBJECT-404 Director's Cut)`
+   - **Description**: `Permanently unlocks Weeks 5–28, all 8 romance routes, 904 scenes, and all 12 endings.`
+   - **Price**: Set default price to **`$4.99 USD`** (`~₴119–₴149 UAH` in Ukraine) → **Save** → click **Activate**!
+4. Add your Gmail under **Play Console → Settings → License testing** so you can test the one-tap unlock & restore flow for `$0.00` using Google Play's test card!
+
+### Option 2: Activating Google Play Games Services v2 (16 Cloud Achievements)
+1. In **Play Console → Grow users → Play Games Services → Setup and management → Configuration**, click **Create new Play Games Services project** and link your Android credential using package name `com.olehsavchuk.object404.winter` and your Upload Key SHA-1 (`3F:8F:D5:FE:5A:53:75:BA:62:D8:E4:FE:20:58:80:40:51:90:A3:07`, plus Google's App Signing SHA-1 once created).
+2. Under **Play Games Services → Achievements**, add the 16 achievements (listed in `steam-release/STEAM_RELEASE_GUIDE.md` & `android-app/app/src/main/res/values/games-ids.xml`), then click **Get resources** and paste the generated 12-digit `game_services_project_id` and 16 `CgkI...` achievement IDs into `android-app/app/src/main/res/values/games-ids.xml`.
+3. Run `./android-app/build-local.sh` — `MainActivity.kt` automatically detects the real IDs and activates live Google Play Games v2 achievement popups and the native Achievements overlay! *(Until configured, the game gracefully tracks all 16 achievements locally offline with zero errors.)*
+
+---
+
+## 4. Rebuilding Future Updates (`v1.0.1`, `v1.1.0`...)
 Whenever you update story scenes or artwork in `sharashka-noir/`:
 1. Increment `versionCode` (e.g. `1` → `2`) and `versionName` (`"1.0.0"` → `"1.0.1"`) in `android-app/app/build.gradle.kts` *(Google Play requires every new `.aab` upload to have a strictly higher integer `versionCode`)*.
 2. Run:

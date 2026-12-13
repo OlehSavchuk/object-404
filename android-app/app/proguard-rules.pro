@@ -4,3 +4,7 @@
 }
 -keep class com.olehsavchuk.object404.winter.MainActivity$AndroidJsBridge { *; }
 -keepattributes JavascriptInterface
+
+# Google Play Billing & Play Games Services safety rules
+-keep class com.android.vending.billing.** { *; }
+-dontwarn com.google.android.gms.**

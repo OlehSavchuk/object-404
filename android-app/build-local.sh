@@ -13,38 +13,36 @@ fi
 
 export GRADLE_USER_HOME="${GRADLE_USER_HOME:-$PWD/.gradle-home}"
 
-if [ ! -f keystore.properties ] && command -v keytool >/dev/null 2>&1; then
-  echo "[OBJECT-404] Generating local signing keystore (release-keystore.jks)..."
-  keytool -genkeypair -v \
-    -keystore release-keystore.jks \
-    -storetype PKCS12 \
-    -keyalg RSA \
-    -keysize 2048 \
-    -validity 10000 \
-    -alias object404 \
-    -storepass object404pass \
-    -keypass object404pass \
-    -dname "CN=Oleh Savchuk, OU=GameDev, O=Object404, L=Kyiv, C=UA"
-  cat > keystore.properties <<EOF
-storeFile=release-keystore.jks
-storePassword=object404pass
-keyAlias=object404
-keyPassword=object404pass
-EOF
+chmod +x ./generate-private-keystore.sh
+if [ ! -f keystore.properties ] || [ ! -f release-keystore.jks ]; then
+  ./generate-private-keystore.sh
 fi
 
+TASKS="assembleFullRelease bundleFullRelease assembleFreemiumRelease bundleFreemiumRelease assembleDemoRelease"
+
 if [ -x "$PWD/.tools/gradle-8.10.2/bin/gradle" ]; then
-  "$PWD/.tools/gradle-8.10.2/bin/gradle" --no-daemon assembleFullRelease bundleFullRelease assembleDemoRelease
+  "$PWD/.tools/gradle-8.10.2/bin/gradle" --no-daemon $TASKS
 elif [ -x ./gradlew ]; then
-  ./gradlew --no-daemon assembleFullRelease bundleFullRelease assembleDemoRelease
+  ./gradlew --no-daemon $TASKS
 elif command -v gradle >/dev/null 2>&1; then
-  gradle --no-daemon assembleFullRelease bundleFullRelease assembleDemoRelease
+  gradle --no-daemon $TASKS
 else
   echo "Please install Gradle 8.10+ / Android Studio, or trigger '.github/workflows/build-android.yml' on GitHub Actions!"
   exit 1
 fi
 
+OUT_DIR="../android-release/builds"
+mkdir -p "$OUT_DIR"
+cp app/build/outputs/apk/full/release/*.apk "$OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk"
+cp app/build/outputs/bundle/fullRelease/*.aab "$OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-paid.aab"
+cp app/build/outputs/bundle/fullRelease/*.aab "$OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore.aab"
+cp app/build/outputs/bundle/freemiumRelease/*.aab "$OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-freemium.aab"
+cp app/build/outputs/apk/freemium/release/*.apk "$OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-freemium.apk"
+cp app/build/outputs/apk/demo/release/*.apk "$OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-demo.apk"
+
 echo ""
-echo "✓ Full APK:        app/build/outputs/apk/full/release/"
-echo "✓ Google Play AAB: app/build/outputs/bundle/fullRelease/"
-echo "✓ Free Demo APK:   app/build/outputs/apk/demo/release/"
+echo "✓ Standalone Full APK:          $OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-full.apk"
+echo "✓ Google Play Paid AAB:         $OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-paid.aab"
+echo "✓ Google Play Freemium IAP AAB: $OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-playstore-freemium.aab"
+echo "✓ Freemium IAP Test APK:        $OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-freemium.apk"
+echo "✓ Standalone Free Demo APK:     $OUT_DIR/OBJECT-404-Winter-of-Warm-Hearts-v1.0.0-demo.apk"
