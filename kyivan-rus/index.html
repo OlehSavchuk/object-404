@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRIY: Chronicles of Kyivan Rus' — Valheim-Style Open-World Survival</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="hud" class="hidden">
+    <div class="hotbar" id="hotbar"></div>
+    <div class="status-bar" id="status-bar"></div>
+
+    <div id="boss-bar-wrap" class="hidden">
+      <div id="boss-title">TUR-VEPR</div>
+      <div class="boss-track"><div id="boss-hp-fill"></div></div>
+    </div>
+
+    <div class="minimap-panel">
+      <canvas id="minimap-canvas" width="136" height="136"></canvas>
+      <div class="biome-caption" id="biome-label">POLISSIA MEADOWS</div>
+      <div class="day-caption" id="day-label">DAY 1 • CLEAR</div>
+    </div>
+
+    <div id="crosshair"></div>
+    <div id="interact-prompt" class="hidden">[E] INTERACT</div>
+    <div id="toast" class="hidden"></div>
+
+    <!-- Valheim 3-Slot Food & Health/Stamina Vitals -->
+    <div class="vitals-wrap">
+      <div class="food-slots" id="food-slots"></div>
+      <div class="bar-track">
+        <div class="bar-fill-hp" id="hp-fill"></div>
+        <div class="bar-txt" id="hp-txt">35 / 35 HP</div>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill-stam" id="stam-fill"></div>
+        <div class="bar-txt" id="stam-txt">60 / 60 STAM</div>
+      </div>
+    </div>
+
+    <!-- Snap-Grid Zrub Building Bar (Hammer / [B]) -->
+    <div id="build-bar" class="hidden">
+      <div class="build-pieces" id="build-pieces"></div>
+      <div class="build-hint" id="build-hint">[LMB] Build • [R / Wheel] Rotate • [X / MMB] Demolish (100% Refund) • [B] Close</div>
+    </div>
+
+    <div class="controls-strip" id="controls-strip">
+      <b>[1-8]</b> Gear/Eat • <b>[TAB]</b> Craft &amp; Bag • <b>[B]</b> Build Zrub<br />
+      <b>[LMB]</b> Attack/Chop • <b>[RMB]</b> Shield/Parry • <b>[C]</b> Roll<br />
+      <b>[E]</b> Forage/Boat/Altar • <b>[M]</b> Map • <b>[F]</b> Perun Power • <b>[L]</b> УКР/ENG
+    </div>
+  </div>
+
+  <!-- ==================== TITLE SCREEN ==================== -->
+  <div class="modal-overlay" id="title-modal">
+    <div class="modal-box" style="text-align: center; max-width: 680px;">
+      <div class="eyebrow">A KYIVAN RUS’ OPEN-WORLD SURVIVAL CHRONICLE</div>
+      <h1 class="title-h1">⚡ VYRIY: REALM OF PERUN</h1>
+      <p class="lore-p" id="title-lore">
+        Borne upon the fiery wings of the Falcon <b>Raroh</b> to the banks of the mighty <b>Dnipro</b>, you stand before the sacred <b>Kapyshche of Perun</b>.<br />
+        Fell birch and ancient oak, feast upon Kalyna berries, wild honey, and roasted boar, raise a fortified timber <b>Zrub Horodyshche</b>, sail your crimson-shielded <b>Chaika</b> across four Rus' biomes, and slay the three Forsaken Beasts — <b>Tur-Vepr</b>, <b>Lisovyk-Chornohor</b>, and three-headed <b>Zmiy Horynych</b>!
+      </p>
+      <div style="margin-bottom: 14px; font-family: system-ui, sans-serif; font-size: 12.5px; color: var(--muted);">
+        WASD + Shift Move/Sprint • Space Jump • C Dodge Roll • LMB Chop/Mine/Combo • R Heavy Cleave • RMB Block/Timed Parry • TAB Craft • B Build • M World Map • L Toggle 🇺🇦 УКР / 🇬🇧 ENG
+      </div>
+      <button class="btn-rus" id="btn-start">ENTER THE LANDS OF RUS’</button>
+      <button class="btn-rus secondary" id="btn-lang-title">🇺🇦 УКР / 🇬🇧 ENG</button>
+    </div>
+  </div>
+
+  <!-- ==================== INVENTORY, CRAFTING & SKILLS [TAB] ==================== -->
+  <div class="modal-overlay hidden" id="inv-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="eyebrow" id="inv-stations-label">NEARBY STATIONS: HANDCRAFT</div>
+          <h2 class="title-h1" style="font-size:24px; margin:0;" id="inv-title">Druzhyna Pack &amp; Crafting</h2>
+        </div>
+        <div>
+          <button class="btn-rus secondary" id="btn-save" style="margin-top:0;">💾 Save Homestead</button>
+          <button class="btn-rus" id="btn-close-inv" style="margin-top:0;">Resume [TAB]</button>
+        </div>
+      </div>
+
+      <div class="inv-grid-layout">
+        <div>
+          <h3 class="sub-h" id="bag-heading">Satchel (Click Food/Gear to Eat or Equip)</h3>
+          <div class="bag-grid" id="bag-grid"></div>
+          <h3 class="sub-h" style="margin-top:16px;" id="skills-heading">Warrior Skills</h3>
+          <div id="skills-list" style="font-family:system-ui,sans-serif; font-size:12px; line-height:1.7; color:var(--muted);"></div>
+        </div>
+        <div>
+          <h3 class="sub-h" id="craft-heading">Crafting, Cooking &amp; Smelting</h3>
+          <div class="recipe-list" id="recipe-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WORLD MAP [M] ==================== -->
+  <div class="modal-overlay hidden" id="map-modal">
+    <div class="modal-box" style="max-width: 560px; text-align: center;">
+      <div class="eyebrow">CHRONICLE CHART OF THE DNIPRO LANDS</div>
+      <h2 class="title-h1" style="font-size:24px;">Realm Map</h2>
+      <canvas id="worldmap-canvas" width="420" height="420" style="border-radius:10px; border:1.5px solid var(--gold); max-width:100%;"></canvas>
+      <div style="margin-top:8px; font-family:system-ui,sans-serif; font-size:12px; color:var(--muted);">
+        ⭐ Kapyshche Spawn &nbsp;•&nbsp; ⛵ Chaika Boat &nbsp;•&nbsp; 💀 Forsaken Boss Altars &nbsp;•&nbsp; 🏠 Zrub Homestead
+      </div>
+      <button class="btn-rus" id="btn-close-map">Close Map [M]</button>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY OVERLAY (GATES OF VYRIY) ==================== -->
+  <div class="modal-overlay hidden" id="victory-modal">
+    <div class="modal-box" style="max-width: 620px; text-align: center;">
+      <div class="eyebrow">ALL THREE FORSAKEN TROPHIES HUNG AT THE KAPYSHCHE</div>
+      <h2 class="title-h1">⚡ PERUN OPENS THE GATES OF VYRIY!</h2>
+      <p class="lore-p">
+        Golden thunder splits the clouds above the Dnipro! Tur-Vepr, Lisovyk-Chornohor, and Zmiy Horynych have fallen before your blade, and your Zrub Horodyshche stands eternal in the chronicles of Kyivan Rus'.
+      </p>
+      <button class="btn-rus" id="btn-continue-freeplay">CONTINUE BUILDING &amp; EXPLORING RUS’</button>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/postfx.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/building.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

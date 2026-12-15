@@ -1,0 +1,213 @@
+/* VYRIY: CHRONICLES OF KYIVAN RUS' — Carved Oak, Gold Tryzub & Valheim Survival HUD */
+:root {
+  --bg-dark: rgba(16, 13, 10, 0.88);
+  --wood-panel: rgba(34, 24, 15, 0.92);
+  --gold: #f0c15a;
+  --amber: #e28732;
+  --crimson: #b82929;
+  --emerald: #52c46e;
+  --text: #f3ead8;
+  --muted: #b8ab96;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+body, html {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #0d1218; color: var(--text);
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+#game-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
+}
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+.hidden { display: none !important; }
+
+/* Top-Left Hotbar (Slots 1-8, Valheim style!) */
+.hotbar {
+  position: absolute; top: 16px; left: 18px;
+  display: flex; gap: 7px; pointer-events: auto;
+}
+.hot-slot {
+  width: 54px; height: 54px;
+  background: var(--wood-panel);
+  border: 1.5px solid rgba(240, 193, 90, 0.35);
+  border-radius: 8px;
+  position: relative; display: flex; align-items: center; justify-content: center;
+  font-size: 24px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.55);
+}
+.hot-slot.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(240, 193, 90, 0.55);
+  transform: translateY(-2px);
+}
+.hot-key {
+  position: absolute; top: 3px; left: 5px;
+  font-size: 10px; color: var(--gold); font-family: system-ui, sans-serif; font-weight: 700;
+}
+.hot-cnt {
+  position: absolute; bottom: 2px; right: 5px;
+  font-size: 11px; color: #fff; font-family: system-ui, sans-serif; font-weight: 700;
+}
+
+/* Status Buff Badges (Fire, Shelter, Rested, Wet, Sailing, Power) */
+.status-bar {
+  position: absolute; top: 78px; left: 18px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.badge {
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-family: system-ui, sans-serif; font-weight: 700;
+  letter-spacing: 0.05em; background: rgba(22, 18, 14, 0.85);
+  border: 1px solid rgba(240, 193, 90, 0.4); color: var(--gold);
+}
+.badge.rested { border-color: #63e685; color: #8ff5a8; }
+.badge.wet { border-color: #5bb3f5; color: #9ad4ff; }
+
+/* Bottom-Left Vitals & 3-Slot Valheim Stomach */
+.vitals-wrap {
+  position: absolute; bottom: 20px; left: 20px;
+  background: var(--wood-panel);
+  border: 1.5px solid rgba(240, 193, 90, 0.42);
+  border-radius: 12px; padding: 12px 15px; width: 295px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.65);
+}
+.food-slots { display: flex; gap: 8px; margin-bottom: 9px; align-items: center; }
+.food-slot {
+  width: 38px; height: 38px; border-radius: 7px;
+  background: rgba(12, 9, 7, 0.78);
+  border: 1px dashed rgba(240, 193, 90, 0.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 17px; position: relative;
+}
+.food-slot.filled { border-style: solid; border-color: var(--gold); }
+.food-timer { font-size: 9px; font-family: system-ui, sans-serif; color: var(--muted); }
+.bar-track {
+  width: 100%; height: 14px; background: rgba(10, 8, 6, 0.85);
+  border-radius: 6px; overflow: hidden; margin-bottom: 6px;
+  border: 1px solid rgba(255,255,255,0.12); position: relative;
+}
+.bar-fill-hp { height: 100%; background: linear-gradient(90deg, #991b1b, #dc3838); width: 100%; transition: width 0.15s; }
+.bar-fill-stam { height: 100%; background: linear-gradient(90deg, #b87a14, #f5c542); width: 100%; transition: width 0.1s; }
+.bar-txt {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-family: system-ui, sans-serif; font-weight: 800; text-shadow: 0 1px 2px #000;
+}
+
+/* Top-Right Minimap & Day/Biome Readout */
+.minimap-panel {
+  position: absolute; top: 16px; right: 18px;
+  background: var(--wood-panel);
+  border: 1.5px solid rgba(240, 193, 90, 0.48);
+  border-radius: 12px; padding: 8px; text-align: center;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.65);
+}
+#minimap-canvas { border-radius: 7px; display: block; background: #14222c; }
+.biome-caption {
+  margin-top: 5px; font-size: 11px; font-weight: 700; color: var(--gold);
+  letter-spacing: 0.06em; font-family: system-ui, sans-serif;
+}
+.day-caption { font-size: 10px; color: var(--muted); font-family: system-ui, sans-serif; margin-top: 2px; }
+
+/* Crosshair, Context Prompt, Boss Bar & Toast */
+#crosshair {
+  position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: rgba(255, 245, 215, 0.85); box-shadow: 0 0 6px #000;
+}
+#interact-prompt {
+  position: absolute; top: 56%; left: 50%; transform: translateX(-50%);
+  background: rgba(18, 13, 9, 0.88); border: 1px solid var(--gold);
+  padding: 6px 15px; border-radius: 8px; font-size: 13px;
+  font-family: system-ui, sans-serif; font-weight: 700; color: var(--gold);
+}
+#toast {
+  position: absolute; top: 122px; left: 50%; transform: translateX(-50%);
+  background: rgba(22, 16, 11, 0.92); border: 1px solid rgba(240, 193, 90, 0.6);
+  padding: 8px 18px; border-radius: 999px; font-size: 13px;
+  font-family: system-ui, sans-serif; font-weight: 700; color: #fff4d8;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+}
+#boss-bar-wrap {
+  position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+  width: min(460px, 52vw); text-align: center;
+}
+#boss-title {
+  font-size: 14px; font-weight: 800; letter-spacing: 0.14em;
+  color: var(--gold); text-shadow: 0 2px 8px #000; margin-bottom: 5px;
+}
+.boss-track {
+  height: 14px; background: rgba(12, 8, 8, 0.9);
+  border: 1.5px solid var(--gold); border-radius: 7px; overflow: hidden;
+}
+#boss-hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #8f1616, #e8452c); }
+
+/* Bottom-Center Build Palette (Visible when Hammer / [B] active) */
+#build-bar {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--wood-panel); border: 1.5px solid var(--gold);
+  border-radius: 12px; padding: 10px 14px; pointer-events: auto;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.75); text-align: center;
+}
+.build-pieces { display: flex; gap: 7px; margin-bottom: 6px; }
+.build-card {
+  width: 66px; padding: 6px 4px; border-radius: 8px; cursor: pointer;
+  background: rgba(14, 10, 7, 0.8); border: 1px solid rgba(240, 193, 90, 0.28);
+  font-family: system-ui, sans-serif; font-size: 10px; color: var(--text);
+}
+.build-card.active { border-color: var(--gold); background: rgba(95, 65, 24, 0.55); }
+.build-card .ico { font-size: 20px; display: block; margin-bottom: 2px; }
+.build-hint { font-size: 11px; color: var(--muted); font-family: system-ui, sans-serif; }
+
+/* Bottom-Right Controls Strip */
+.controls-strip {
+  position: absolute; bottom: 20px; right: 20px;
+  background: rgba(20, 15, 10, 0.82); border: 1px solid rgba(240, 193, 90, 0.32);
+  border-radius: 10px; padding: 9px 13px; font-size: 11px; line-height: 1.55;
+  font-family: system-ui, sans-serif; color: var(--muted);
+}
+.controls-strip b { color: var(--gold); }
+
+/* Overlays & Modals (Title, Inventory/Crafting, World Map, Victory) */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(8, 7, 6, 0.78); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-box {
+  background: linear-gradient(180deg, rgba(40, 28, 18, 0.97), rgba(22, 16, 11, 0.98));
+  border: 2px solid rgba(240, 193, 90, 0.62); border-radius: 16px;
+  padding: 26px 30px; max-width: 880px; width: 100%; max-height: 88vh;
+  overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.85);
+}
+.eyebrow {
+  font-family: system-ui, sans-serif; font-size: 11px; font-weight: 800;
+  letter-spacing: 0.2em; color: var(--amber); text-transform: uppercase; margin-bottom: 6px;
+}
+.title-h1 { font-size: clamp(28px, 4vw, 44px); color: var(--gold); margin-bottom: 10px; }
+.lore-p { color: #dfd4c1; font-size: 14.5px; line-height: 1.6; margin-bottom: 18px; }
+
+.inv-grid-layout { display: grid; grid-template-columns: 1.1fr 1.2fr; gap: 20px; margin-top: 12px; }
+@media (max-width: 720px) { .inv-grid-layout { grid-template-columns: 1fr; } }
+.sub-h { font-size: 14px; color: var(--gold); margin-bottom: 8px; border-bottom: 1px solid rgba(240,193,90,0.25); padding-bottom: 4px; }
+.bag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 7px; }
+.bag-item, .recipe-row {
+  background: rgba(14, 10, 7, 0.78); border: 1px solid rgba(240, 193, 90, 0.26);
+  border-radius: 8px; padding: 7px 10px; font-family: system-ui, sans-serif; font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+}
+.bag-item:hover, .recipe-row:hover { border-color: var(--gold); }
+.recipe-list { display: flex; flex-direction: column; gap: 7px; max-height: 330px; overflow-y: auto; }
+.recipe-row.locked { opacity: 0.45; cursor: not-allowed; }
+
+.btn-rus {
+  display: inline-block; padding: 11px 22px; border-radius: 10px; border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #9e221b, #6b130e); color: #fff6df;
+  font-weight: 800; font-size: 13px; letter-spacing: 0.08em; cursor: pointer;
+  font-family: system-ui, sans-serif; margin-right: 8px; margin-top: 8px;
+}
+.btn-rus:hover { filter: brightness(1.15); }
+.btn-rus.secondary { background: rgba(30, 22, 15, 0.9); }
